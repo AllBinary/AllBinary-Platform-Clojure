@@ -46,7 +46,7 @@
     
 (defn jm_toString_0 [this]
   (let []
-        (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "J2MEGameKey: ") :jm_append_1 (JR/to-string-of this)))))
+        (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "J2MEGameKey: ") :jm_append_1 (JR/invoke-super 'Input this :jm_toString_0)))))
 
     
 (defn jm_getString_1 [p_keyCode]

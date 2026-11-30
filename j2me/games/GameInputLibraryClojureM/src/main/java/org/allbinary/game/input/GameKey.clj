@@ -45,7 +45,7 @@
     
 (defn jm_toString_0 [this]
   (let []
-        (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "GameKey ") :jm_append_1 (JR/to-string-of this)))))
+        (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "GameKey ") :jm_append_1 (JR/invoke-super 'Input this :jm_toString_0)))))
 
 
 

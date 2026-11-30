@@ -63,6 +63,7 @@
 (defn jm_getInstance_1 [this p_instanceId]
   (let [ l_instanceId (volatile! p_instanceId)]
         (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 @l_instanceId)))
+(JR/signature 'BaseImageAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getImage_0 [this]
@@ -80,10 +81,11 @@
         (JR/fset this :scaleProperties @l_scaleProperties)
         (if (JR/fget (JR/fget this :scaleProperties) :shouldScale)
             (do
-            (JR/fset (JR/fget this :scaleProperties) :scaleWidth (JR/d2i (* (JR/f32 (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width)) (JR/fget (JR/fget this :scaleProperties) :scaleX))))
-            (JR/fset (JR/fget this :scaleProperties) :scaleHeight (JR/d2i (* (JR/f32 (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height)) (JR/fget (JR/fget this :scaleProperties) :scaleY)))))
+            (JR/fset (JR/fget this :scaleProperties) :scaleWidth (JR/i32 (* (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) (JR/fget (JR/fget this :scaleProperties) :scaleX))))
+            (JR/fset (JR/fget this :scaleProperties) :scaleHeight (JR/i32 (* (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height) (JR/fget (JR/fget this :scaleProperties) :scaleY)))))
             (do
             nil))))
+(JR/signature 'BaseImageAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 
     
 (defn jm_getAnimationFactoryInitializationVisitorP_0 [this]
@@ -101,7 +103,7 @@
         (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
         (vreset! l_commonLabels (JR/scall 'CommonLabels :jm_getInstance_0))
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of this))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke-super java.lang.Object this :jm_toString_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonLabels :HEIGHT_LABEL))
         (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/i32 (JR/invoke (JR/fget this :image) :jm_getHeight_0)))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))

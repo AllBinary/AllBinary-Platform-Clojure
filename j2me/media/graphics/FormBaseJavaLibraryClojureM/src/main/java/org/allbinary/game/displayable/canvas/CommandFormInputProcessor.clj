@@ -72,6 +72,7 @@
             (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
             (JR/jreturn (JR/invoke this :jm_processCommand_0)))))
         0)))
+(JR/signature 'CommandFormInputProcessor :jm_processInput_1 "I" 'jm_processInput_1)
 
     
 (defn jm_processCommand_0 [this]
@@ -105,7 +106,7 @@
                 (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_gameKeyEvent (JR/aget* (JR/fget @l_list :objectArray) @l_index))
                 (vreset! l_key (JR/invoke @l_gameKeyEvent :jm_getKey_0))
-                (if (not (== (JR/invoke @l_gameKeyEvent :jm_getSourceId_0) (JR/fget this :MOTION_GESTURE_SOURCE_ID)))
+                (if (not (JR/eq (JR/invoke @l_gameKeyEvent :jm_getSourceId_0) (JR/fget this :MOTION_GESTURE_SOURCE_ID)))
                     (do
                     (if (== (JR/invoke this :jm_processInput_1 @l_key) 1)
                         (do
@@ -146,7 +147,7 @@
                 (if (not (== @l_index (unchecked-int (unchecked-negate (JR/c2i 1)))))
                     (do
                     (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
-                    (if (== @l_index (JR/invoke (JR/fget this :form) :jm_getSelectedIndex_0))
+                    (if (JR/eq @l_index (JR/invoke (JR/fget this :form) :jm_getSelectedIndex_0))
                         (do
                         (if (JR/invoke (JR/fget this :clickTimeHelper) :jm_isTimeTNT_0)
                             (do
@@ -168,11 +169,12 @@
             (do
             (JR/fset (JR/fget this :doubleClickTimeHelper) :delay 0)
             (JR/fset this :hasPressed true))))))
+(JR/signature 'CommandFormInputProcessor :jm_processMotionInput_1 "Lorg/allbinary/input/motion/gesture/observer/MotionGestureEvent;" 'jm_processMotionInput_1)
 
     
 (defn jm_toString_0 [this]
   (let []
-        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/to-string-of this)) :jm_append_1 (JR/fget this :NAME_LABEL)) :jm_append_1 (JR/to-string-of (JR/fget this :form))))))
+        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke-super 'BasicMenuInputProcessor this :jm_toString_0)) :jm_append_1 (JR/fget this :NAME_LABEL)) :jm_append_1 (JR/to-string-of (JR/fget this :form))))))
 
 
 

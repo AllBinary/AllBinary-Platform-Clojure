@@ -55,6 +55,7 @@
         (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 @l_playerGameInput))
             (do
             (JR/invoke (JR/fget this :list) :jm_add_1 @l_playerGameInput)))))
+(JR/signature 'DownKeyEventHandlerBase :jm_addListener_1 "Lorg/allbinary/game/input/PlayerGameInput;" 'jm_addListener_1)
 
     
 (defn jm_removeAllListeners_0 [this]
@@ -67,12 +68,14 @@
   (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
         (JR/invoke (JR/fget this :list) :jm_remove_1 @l_eventListenerInterface)
         (JR/invoke-super 'BasicEventHandler this :jm_removeListenerSingleThreaded_1 @l_eventListenerInterface)))
+(JR/signature 'DownKeyEventHandlerBase :jm_removeListenerSingleThreaded_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListenerSingleThreaded_1)
 
     
 (defn jm_removeListener_1 [this p_eventListenerInterface]
-  (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
+  (locking this (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
         (JR/invoke (JR/fget this :list) :jm_remove_1 @l_eventListenerInterface)
-        (JR/invoke-super 'BasicEventHandler this :jm_removeListener_1 @l_eventListenerInterface)))
+        (JR/invoke-super 'BasicEventHandler this :jm_removeListener_1 @l_eventListenerInterface))))
+(JR/signature 'DownKeyEventHandlerBase :jm_removeListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListener_1)
 
     
 (defn jm_fireEventI_1 [this p_eventObject]
@@ -95,6 +98,7 @@
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :FIRE_EVENT) @l_e)) :else (throw jt)))))
             (JR/vinc l_index 1 :int false))))
+(JR/signature 'DownKeyEventHandlerBase :jm_fireEventI_1 "Ljava/lang/Integer;" 'jm_fireEventI_1)
 
     
 (defn jm_fireEventForGameKeyEvent_1 [this p_eventObject]
@@ -118,24 +122,27 @@
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :FIRE_EVENT) @l_e)) :else (throw jt)))))
             (JR/vinc l_index 1 :int false))))
+(JR/signature 'DownKeyEventHandlerBase :jm_fireEventForGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_fireEventForGameKeyEvent_1)
 
     
 (defn jm_processI_2 [this p_eventObject p_eventListenerInterface]
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_downKeyEventListenerInterface (volatile! nil)]
         (vreset! l_downKeyEventListenerInterface @l_eventListenerInterface)
         (JR/invoke @l_downKeyEventListenerInterface :jm_onDownKey_1 @l_eventObject)))
+(JR/signature 'DownKeyEventHandlerBase :jm_processI_2 "Ljava/lang/Integer;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_processI_2)
 
     
 (defn jm_processEvent_2 [this p_eventObject p_eventListenerInterface]
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_downKeyEventListenerInterface (volatile! nil)]
         (vreset! l_downKeyEventListenerInterface @l_eventListenerInterface)
         (JR/invoke @l_downKeyEventListenerInterface :jm_onDownKeyEvent_1 @l_eventObject)))
+(JR/signature 'DownKeyEventHandlerBase :jm_processEvent_2 "Lorg/allbinary/game/input/event/GameKeyEvent;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_processEvent_2)
 
     
 (defn jm_toString_0 [this]
   (let [ l_stringBuffer (volatile! nil) l_eventListenerInterface (volatile! nil) l_e (volatile! nil) l_index (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of this))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke-super 'BasicEventHandler this :jm_toString_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (DownKeyEventHandlerBase/jstatic_TOTAL_LISTENERS))
         (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/fget this :list) :jm_size_0))
         (vreset! l_eventListenerInterface nil)

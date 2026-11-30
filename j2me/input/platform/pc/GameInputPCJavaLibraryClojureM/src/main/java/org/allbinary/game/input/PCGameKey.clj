@@ -45,7 +45,7 @@
     
 (defn jm_toString_0 [this]
   (let []
-        (str (JR/s "PCGameKey: ") (JR/s (JR/to-string-of this)))))
+        (str (JR/s "PCGameKey: ") (JR/s (JR/invoke-super 'Input this :jm_toString_0)))))
 
     
 (defn jm_getString_1 [p_keyCode]

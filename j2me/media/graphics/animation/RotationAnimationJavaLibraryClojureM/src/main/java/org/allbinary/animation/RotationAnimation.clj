@@ -82,27 +82,32 @@
         (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)
         (vreset! l_newFrame (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
         (JR/invoke (JR/fget this :angleInfo) :jm_adjustAngle_1 @l_newFrame)))
+(JR/signature 'RotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_setFrameByDirection_1 [this p_direction]
   (let [ l_direction (volatile! p_direction) l_angle (volatile! nil)]
         (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getFrameAngle_1 @l_direction))
         (JR/invoke this :jm_adjustFrameToAngle_1 @l_angle)))
+(JR/signature 'RotationAnimation :jm_setFrameByDirection_1 "Lorg/allbinary/direction/Direction;" 'jm_setFrameByDirection_1)
 
     
 (defn jm_setFrameToAngle_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
         (JR/invoke this :jm_adjustFrameToAngle_1 @l_angle)))
+(JR/signature 'RotationAnimation :jm_setFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_setFrameToAngle_1)
 
     
 (defn jm_adjustFrameToAngle_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
         (JR/invoke this :jm_adjustFrame_1 (JR/invoke @l_angle :jm_getValue_0))))
+(JR/signature 'RotationAnimation :jm_adjustFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_adjustFrameToAngle_1)
 
     
 (defn jm_adjustFrame_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
-        (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 @l_angle (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0)))))
+        (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 @l_angle (JR/i32 (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0))))))
+(JR/signature 'RotationAnimation :jm_adjustFrame_1 "S" 'jm_adjustFrame_1)
 
     
 (defn jm_getFrame_0 [this]
@@ -122,7 +127,7 @@
     
 (defn jm_toString_0 [this]
   (let []
-        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/to-string-of this)) :jm_append_1 "circularIndexUtil: ") :jm_append_1 (JR/to-string-of (JR/fget this :circularIndexUtil))) :jm_append_1 "angleInfo: ") :jm_append_1 (JR/to-string-of (JR/fget this :angleInfo))))))
+        (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke-super 'IndexedAnimation this :jm_toString_0)) :jm_append_1 "circularIndexUtil: ") :jm_append_1 (JR/to-string-of (JR/fget this :circularIndexUtil))) :jm_append_1 "angleInfo: ") :jm_append_1 (JR/to-string-of (JR/fget this :angleInfo))))))
 
 
 

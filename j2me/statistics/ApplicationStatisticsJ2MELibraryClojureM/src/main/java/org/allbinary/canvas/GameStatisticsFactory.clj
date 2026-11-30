@@ -56,11 +56,12 @@
             (JR/invoke (JR/fget this :stringBuffer) :jm_delete_2 0 (JR/invoke (JR/fget this :stringBuffer) :jm_length_0))
             (JR/invoke (JR/fget this :stringBuffer) :jm_append_1 "Old Stats Cleared")))
         (JR/invoke (JR/fget this :stringBuffer) :jm_append_1 @l_string)))
+(JR/signature 'GameStatisticsFactory :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 
     
 (defn jm_toString_0 [this]
   (let []
-        (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/to-string-of this)) :jm_append_1 (JR/to-string-of (JR/fget this :stringBuffer))))))
+        (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke-super 'BaseGameStatistics this :jm_toString_0)) :jm_append_1 (JR/to-string-of (JR/fget this :stringBuffer))))))
 
 
 

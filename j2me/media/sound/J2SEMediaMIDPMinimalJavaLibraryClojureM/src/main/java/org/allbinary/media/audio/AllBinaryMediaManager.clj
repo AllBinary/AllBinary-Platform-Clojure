@@ -84,12 +84,12 @@
   (let [this nil l_resource (volatile! p_resource) l_inputStream (volatile! nil) l_bufferedInputStream (volatile! nil) l_logUtil (volatile! nil) l_commonString (volatile! nil) l_e (volatile! nil)](JR/method
         (if (JR/invoke @l_resource :jm_startsWith_1 (JR/sget 'Manager "TONE_DEVICE_LOCATOR"))
             (do
-            (AllBinaryMediaManager/jm_createPlayerFromInputStream_2 (new java.io.ByteArrayInputStream (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)) (JR/invoke (JR/fget (JR/scall 'AudioContentTypeDataFactory :jm_getInstance_0) :MIME_AUDIO_TONE) :jm_getName_0)))
+            (AllBinaryMediaManager/jm_createPlayerFromInputStream_2 (JR/jvm-new java.io.ByteArrayInputStream (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)) (JR/invoke (JR/fget (JR/scall 'AudioContentTypeDataFactory :jm_getInstance_0) :MIME_AUDIO_TONE) :jm_getName_0)))
             (if (JR/invoke (JR/scall 'Features :jm_getInstance_0) :jm_isFeature_1 (JR/fget (JR/scall 'GameFeatureFactory :jm_getInstance_0) :SOUND))
             (do
             (try (do
                 (vreset! l_inputStream (JR/invoke (JR/scall 'ResourceUtil :jm_getInstance_0) :jm_getResourceAsStream_1 @l_resource))
-                (vreset! l_bufferedInputStream (new java.io.BufferedInputStream @l_inputStream))
+                (vreset! l_bufferedInputStream (JR/jvm-new java.io.BufferedInputStream @l_inputStream))
                 (JR/jreturn (PCClipWavPlayer/jnew_1 @l_bufferedInputStream)))
                 (catch Throwable jt (let [je (JR/caught jt)] (cond
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -107,8 +107,8 @@
 
     
 (defn jm_playTone_3 [p_frequency p_time p_volume]
-  (let [this nil l_frequency (volatile! p_frequency) l_time (volatile! p_time) l_volume (volatile! p_volume)]
-        (JR/jthrow (MediaException/jnew_1 "No Impl"))))
+  (locking (the-ns 'AllBinaryMediaManager) (let [this nil l_frequency (volatile! p_frequency) l_time (volatile! p_time) l_volume (volatile! p_volume)]
+        (JR/jthrow (MediaException/jnew_1 "No Impl")))))
 
     
 (defn jm_isInitialized_0 []

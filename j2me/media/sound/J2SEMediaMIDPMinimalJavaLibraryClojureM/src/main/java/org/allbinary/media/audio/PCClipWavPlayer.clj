@@ -37,15 +37,15 @@
 (defn jinit_1 [this p_inputStream]
   (let [ l_inputStream (volatile! p_inputStream) l_audioInputStream (volatile! nil) l_clip (volatile! nil) l_e (volatile! nil)]
     (BasicPlayer/jinit_0 this) (jinitfields this)
-        (vreset! l_audioInputStream (new javax.sound.sampled.AudioInputStream (new java.io.ByteArrayInputStream (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)) (JR/sget 'NullAudioFormat "NULL_AUDIO_FORMAT") 0))
+        (vreset! l_audioInputStream (JR/jvm-new javax.sound.sampled.AudioInputStream (JR/jvm-new java.io.ByteArrayInputStream (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)) (JR/sget 'NullAudioFormat "NULL_AUDIO_FORMAT") 0))
         (vreset! l_clip (NullClip/jnew_0))
         (try (do
             (vreset! l_audioInputStream (javax.sound.sampled.AudioSystem/getAudioInputStream @l_inputStream))
             (vreset! l_clip (JR/invoke this :jm_create_1 @l_audioInputStream))
             (if (nil? @l_clip)
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Clip was null" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) (new java.lang.Exception))
-                (JR/jthrow (new java.lang.RuntimeException)))))
+                (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Clip was null" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) (JR/jvm-new java.lang.Exception))
+                (JR/jthrow (JR/jvm-new java.lang.RuntimeException)))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) @l_e)) :else (throw jt)))))
@@ -81,14 +81,14 @@
 
     
 (defn jm_start_0 [this]
-  (let []
+  (locking this (let []
         (JR/invoke (JR/scall 'MusicThreadPool :jm_getInstance_0) :jm_runTask_1 (let [] (JR/anon 'ARunnable this {
             :jm_run_0 (fn [jthis] (let [ l_e (volatile! nil)]
                 (try (do
                     (JR/invoke jthis :jm_start2_0))
                     (catch Throwable jt (let [je (JR/caught jt)] (cond
                         (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-                    (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))} [])))))
+                    (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))} []))))))
 
     
 (defn jm_start2_0 [this]
@@ -105,17 +105,18 @@
         (JR/invoke @l_clip :jm_addLineListener_1 this)
         (JR/invoke @l_clip :jm_open_1 @l_audioInputStream)
         @l_clip))
+(JR/signature 'PCClipWavPlayer :jm_create_1 "Ljavax/sound/sampled/AudioInputStream;" 'jm_create_1)
 
     
 (defn jm_stop_0 [this]
-  (let []
+  (locking this (let []
         (JR/invoke (JR/scall 'MusicThreadPool :jm_getInstance_0) :jm_runTask_1 (let [] (JR/anon 'ARunnable this {
             :jm_run_0 (fn [jthis] (let [ l_e (volatile! nil)]
                 (try (do
                     (JR/invoke jthis :jm_stop2_0))
                     (catch Throwable jt (let [je (JR/caught jt)] (cond
                         (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-                    (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))} [])))))
+                    (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget (JR/fget jthis :commonStrings) :EXCEPTION) jthis (JR/fget (JR/fget jthis :commonStrings) :PROCESS) @l_e)) :else (throw jt)))))))} []))))))
 
     
 (defn jm_stop2_0 [this]
@@ -127,6 +128,7 @@
 (defn jm_getControl_1 [this p_controlType]
   (let [ l_controlType (volatile! p_controlType)]
         (NullControl/jnew_0)))
+(JR/signature 'PCClipWavPlayer :jm_getControl_1 "Ljava/lang/String;" 'jm_getControl_1)
 
     
 (defn jm_getControls_0 [this]
@@ -137,6 +139,7 @@
 (defn jm_setVolume_2 [this p_leftVolume p_rightVolume]
   (let [ l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
         (JR/invoke this :jm_setVolumeF_1 (/ (double (JR/f32 @l_leftVolume)) 100.0))))
+(JR/signature 'PCClipWavPlayer :jm_setVolume_2 "II" 'jm_setVolume_2)
 
     
 (defn jm_getVolume_0 [this]
@@ -149,14 +152,15 @@
   (let [ l_volume (volatile! p_volume) l_masterGainFloatControl (volatile! nil)]
         (if (or (< @l_volume 0.0) (> @l_volume 1.0))
             (do
-            (JR/jthrow (new java.lang.IllegalArgumentException (str (JR/s "Volume: ") (JR/s @l_volume))))))
+            (JR/jthrow (JR/jvm-new java.lang.IllegalArgumentException (str (JR/s "Volume: ") (JR/s @l_volume))))))
         (vreset! l_masterGainFloatControl (JR/invoke (JR/fget this :clip) :jm_getControl_1 javax.sound.sampled.FloatControl$Type/MASTER_GAIN))
         (JR/invoke @l_masterGainFloatControl :jm_setValue_1 (* 20.0 (JR/f32 (java.lang.Math/log10 (double @l_volume)))))))
+(JR/signature 'PCClipWavPlayer :jm_setVolumeF_1 "F" 'jm_setVolumeF_1)
 
     
 (defn jm_getDuration_0 [this]
   (let []
-        (JR/ldiv (JR/invoke (JR/fget this :clip) :jm_getMicrosecondLength_0) 1000)))
+        (JR/div (JR/invoke (JR/fget this :clip) :jm_getMicrosecondLength_0) 1000)))
 
     
 (defn jm_update_1 [this p_event]
@@ -168,6 +172,7 @@
                 (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_listener (JR/invoke (JR/fget this :listenersList) :jm_get_1 @l_size))
                 (JR/invoke @l_listener :jm_playerUpdate_3 this (JR/sget 'PlayerListener "END_OF_MEDIA") nil)))))))
+(JR/signature 'PCClipWavPlayer :jm_update_1 "Ljavax/sound/sampled/LineEvent;" 'jm_update_1)
 
 
 

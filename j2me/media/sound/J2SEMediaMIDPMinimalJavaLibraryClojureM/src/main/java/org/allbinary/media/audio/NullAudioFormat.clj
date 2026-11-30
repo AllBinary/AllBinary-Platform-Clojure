@@ -25,7 +25,7 @@
 
 (defn jclinit_p1 []
   (let [this nil]
-    (reset! jsv_NULL_AUDIO_FORMAT (new javax.sound.sampled.AudioFormat javax.sound.sampled.AudioFormat$Encoding/PCM_UNSIGNED 0.0 0 0 0 0.0 false))
+    (reset! jsv_NULL_AUDIO_FORMAT (JR/jvm-new javax.sound.sampled.AudioFormat javax.sound.sampled.AudioFormat$Encoding/PCM_UNSIGNED 0.0 0 0 0 0.0 false))
     nil))
 
 (defn jclinit [] (jclinit_p1) nil)
