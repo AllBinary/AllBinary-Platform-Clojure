@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :loopCount 0)
-  (JR/fset this :loopCountTotal 0)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :loopCount 0)
+  (JR/fdefault this :loopCountTotal 0)
     (JR/fset this :timeDelayHelper (TimeDelayHelper/jnew_1 270))
     (JR/fset this :loopCount 0)
     (JR/fset this :loopCountTotal 1)

@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :VIBRATING nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :anchor 0)
-  (JR/fset this :width 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :VIBRATING nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :anchor 0)
+  (JR/fdefault this :width 0)
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :timeDelayHelper (TimeDelayHelper/jnew_1 java.lang.Integer/MAX_VALUE))
     (JR/fset this :VIBRATING "Vibrating")

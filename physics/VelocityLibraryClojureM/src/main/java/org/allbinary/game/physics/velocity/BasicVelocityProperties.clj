@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :velocityXBasicDecimal nil)
-  (JR/fset this :velocityYBasicDecimal nil)
-  (JR/fset this :velocityZBasicDecimal nil)
-  (JR/fset this :axisMathVectorUtil nil)
-  (JR/fset this :directionUtil nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :velocityXBasicDecimal nil)
+  (JR/fdefault this :velocityYBasicDecimal nil)
+  (JR/fdefault this :velocityZBasicDecimal nil)
+  (JR/fdefault this :axisMathVectorUtil nil)
+  (JR/fdefault this :directionUtil nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :axisMathVectorUtil (JR/scall 'AxisMathVectorUtil :jm_getInstance_0))
     (JR/fset this :directionUtil (JR/scall 'DirectionUtil :jm_getInstance_0))

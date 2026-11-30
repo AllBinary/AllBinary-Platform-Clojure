@@ -23,14 +23,16 @@
 (defn jstatic_NULL_GAME_NOTIFICATION [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_GAME_NOTIFICATION)
 (defn jstatic_set_NULL_GAME_NOTIFICATION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_GAME_NOTIFICATION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_GAME_NOTIFICATION (GameNotificationHud/jnew_4 (JR/fget (JR/scall 'BasicHudFactory :jm_getInstance_0) :TOPCENTER) (JR/fget (JR/scall 'BasicHudFactory :jm_getInstance_0) :HORIZONTAL) 0 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :RED)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :METHOD_NAME nil)
-  (JR/fset this :lastGameNotificationEvent nil)
+  (JR/fdefault this :METHOD_NAME nil)
+  (JR/fdefault this :lastGameNotificationEvent nil)
     (JR/fset this :METHOD_NAME "onGameNotificationEvent")
     (JR/fset this :lastGameNotificationEvent (JR/sget 'GameNotification "NULL_GAME_NOTIFICATION_EVENT"))
   this)

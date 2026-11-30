@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LicenseInitInfoUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :INITFILENAME nil)
-  (JR/fset this :ABOUT nil)
-  (JR/fset this :PRIVACY_POLICY nil)
-  (JR/fset this :OFFICIAL_ALLBINARY_SERVICES_SERVER nil)
+  (JR/fdefault this :INITFILENAME nil)
+  (JR/fdefault this :ABOUT nil)
+  (JR/fdefault this :PRIVACY_POLICY nil)
+  (JR/fdefault this :OFFICIAL_ALLBINARY_SERVICES_SERVER nil)
     (JR/fset this :INITFILENAME "licenseinitdata.dat")
     (JR/fset this :ABOUT "about")
     (JR/fset this :PRIVACY_POLICY "privacy_policy")

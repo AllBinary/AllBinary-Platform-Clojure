@@ -11,13 +11,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (MathUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ACCURACY 0)
+  (JR/fdefault this :ACCURACY 0)
     (JR/fset this :ACCURACY 100)
   this)
 
@@ -67,7 +69,7 @@
         (vreset! l_result (double (JR/c2i @l_x)))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :ACCURACY)) (do (JR/vinc l_index 1 :int false))
-            (vreset! l_result (/ (double (+ @l_result (/ (double (double (JR/c2i @l_x))) @l_result))) 2.0))))
+            (vreset! l_result (/ (double (JR/add @l_result (/ (double (double (JR/c2i @l_x))) @l_result))) 2.0))))
         @l_result)))
 
     

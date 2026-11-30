@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (RendererStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ON_SURFACE_CREATED nil)
-  (JR/fset this :ON_SURFACE_CHANGED nil)
-  (JR/fset this :ON_DRAW_FRAME nil)
-  (JR/fset this :ON_DRAW_FRAME_THREED nil)
-  (JR/fset this :ON_DRAW_FRAME_2D nil)
+  (JR/fdefault this :ON_SURFACE_CREATED nil)
+  (JR/fdefault this :ON_SURFACE_CHANGED nil)
+  (JR/fdefault this :ON_DRAW_FRAME nil)
+  (JR/fdefault this :ON_DRAW_FRAME_THREED nil)
+  (JR/fdefault this :ON_DRAW_FRAME_2D nil)
     (JR/fset this :ON_SURFACE_CREATED "onSurfaceCreated")
     (JR/fset this :ON_SURFACE_CHANGED "onSurfaceChanged")
     (JR/fset this :ON_DRAW_FRAME "onDrawFrame")

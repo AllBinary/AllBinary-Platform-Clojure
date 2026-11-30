@@ -23,13 +23,15 @@
 (defn jstatic_NULL_ICON_LAYER [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ICON_LAYER)
 (defn jstatic_set_NULL_ICON_LAYER [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ICON_LAYER v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ICON_LAYER (IconLayer/jnew_3 (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0) 0 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :animationInterface nil)
+  (JR/fdefault this :animationInterface nil)
   this)
 
     

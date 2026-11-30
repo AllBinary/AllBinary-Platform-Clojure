@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :currentPoints nil)
-  (JR/fset this :circularIndexUtil nil)
+  (JR/fdefault this :currentPoints nil)
+  (JR/fdefault this :circularIndexUtil nil)
     (JR/fset this :currentPoints (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY_ARRAY_ARRAY))
     (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 0))
   this)

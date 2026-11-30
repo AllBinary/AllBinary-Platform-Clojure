@@ -23,10 +23,12 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameSpeed/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -42,7 +44,7 @@
 (defn jm_getSpeed_0 [this]
   (let [ l_speedGameConfiguration (volatile! nil)]
         (vreset! l_speedGameConfiguration (JR/fget (JR/scall 'GameConfigurationCentral :jm_getInstance_0) :SPEED))
-        (+ (- (JR/invoke (JR/invoke @l_speedGameConfiguration :jm_getMaxValue_0) :jm_intValue_0) (JR/invoke (JR/invoke @l_speedGameConfiguration :jm_getValue_0) :jm_intValue_0)) 1)))
+        (JR/add (- (JR/invoke (JR/invoke @l_speedGameConfiguration :jm_getMaxValue_0) :jm_intValue_0) (JR/invoke (JR/invoke @l_speedGameConfiguration :jm_getValue_0) :jm_intValue_0)) 1)))
 
     
 (defn jm_getDelay_0 [this]

@@ -29,16 +29,18 @@
 (defn jstatic_LISTENER_LABEL [] (JR/ensure-init jclinit-state jclinit) @jsv_LISTENER_LABEL)
 (defn jstatic_set_LISTENER_LABEL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_LISTENER_LABEL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (RawKeyEventHandler/jnew_0))
     (reset! jsv_TOTAL_LISTENERS "Total Listeners: ")
     (reset! jsv_LISTENER_LABEL " Listener: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :eventListenerInterfaceList nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :eventListenerInterfaceList nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 

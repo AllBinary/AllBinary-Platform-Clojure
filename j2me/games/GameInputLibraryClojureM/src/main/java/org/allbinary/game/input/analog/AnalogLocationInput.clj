@@ -11,17 +11,19 @@
 (defn jstatic_NULL_ANALOG_LOCATION_INPUT [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ANALOG_LOCATION_INPUT)
 (defn jstatic_set_NULL_ANALOG_LOCATION_INPUT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ANALOG_LOCATION_INPUT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ANALOG_LOCATION_INPUT (AnalogLocationInput/jnew_1 (unchecked-int (unchecked-negate (JR/c2i 1)))))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :playerId 0)
-  (JR/fset this :customGPoint nil)
-  (JR/fset this :rz 0)
-  (JR/fset this :rightTrigger 0)
-  (JR/fset this :leftTrigger 0)
+  (JR/fdefault this :playerId 0)
+  (JR/fdefault this :customGPoint nil)
+  (JR/fdefault this :rz 0)
+  (JR/fdefault this :rightTrigger 0)
+  (JR/fdefault this :leftTrigger 0)
   this)
 
     

@@ -23,13 +23,15 @@
 (defn jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_COUNTED_PICKUP_LAYER_FACTORY)
 (defn jstatic_set_NULL_COUNTED_PICKUP_LAYER_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_COUNTED_PICKUP_LAYER_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COUNTED_PICKUP_LAYER_FACTORY (CountedPickedUpLayerInterfaceFactory/jnew_3 (JR/fget (JR/scall 'PickedUpLayerTypeFactory :jm_getInstance_0) :NONE) (JR/sget 'IconLayer "NULL_ICON_LAYER") (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :id 0)
+  (JR/fdefault this :id 0)
   this)
 
     

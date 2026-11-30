@@ -23,13 +23,15 @@
 (defn jstatic_instanceC [] (JR/ensure-init jclinit-state jclinit) @jsv_instanceC)
 (defn jstatic_set_instanceC [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instanceC v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instanceC (CollidableAlwaysPickupNeverCollideBehaviorFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :instance nil)
+  (JR/fdefault this :instance nil)
     (JR/fset this :instance (CollidableAlwaysPickupNeverCollideBehavior/jnew_0))
   this)
 

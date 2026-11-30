@@ -26,16 +26,18 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NONE (Orientation/jnew_3 0 0 0))
     (reset! jsv_SINGLETON (Orientation/jnew_3 0 0 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :yaw nil)
-  (JR/fset this :pitch nil)
-  (JR/fset this :roll nil)
+  (JR/fdefault this :yaw nil)
+  (JR/fdefault this :pitch nil)
+  (JR/fdefault this :roll nil)
     (JR/fset this :yaw (BasicDecimal/jnew_1 0))
     (JR/fset this :pitch (BasicDecimal/jnew_1 0))
     (JR/fset this :roll (BasicDecimal/jnew_1 0))

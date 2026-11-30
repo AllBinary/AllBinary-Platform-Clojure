@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :enabled false)
-  (JR/fset this :timeElapsedHelper nil)
-  (JR/fset this :intermissionEnableListener nil)
+  (JR/fdefault this :enabled false)
+  (JR/fdefault this :timeElapsedHelper nil)
+  (JR/fdefault this :intermissionEnableListener nil)
     (JR/fset this :timeElapsedHelper (TimeDelayHelper/jnew_1 0))
     (JR/fset this :intermissionEnableListener (JR/scall 'NullIntermissionEnableListener :jm_getInstance_0))
   this)

@@ -23,14 +23,16 @@
 (defn jstatic_NULL_HUD_GRAPHICS_POSITION [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_HUD_GRAPHICS_POSITION)
 (defn jstatic_set_NULL_HUD_GRAPHICS_POSITION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_HUD_GRAPHICS_POSITION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_HUD_GRAPHICS_POSITION (HudGraphicsPosition/jnew_2 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) 9))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :anchor 0)
-  (JR/fset this :point nil)
+  (JR/fdefault this :anchor 0)
+  (JR/fdefault this :point nil)
     (JR/fset this :point (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO))
   this)
 

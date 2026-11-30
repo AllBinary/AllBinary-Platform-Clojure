@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :selectedHighScores nil)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :selectedHighScores nil)
     (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstanceAt_2 0 0))
     (JR/fset this :selectedHighScores (JR/scall 'NullHighScoresSingletonFactory :jm_getInstance_0))
   this)

@@ -23,10 +23,12 @@
 (defn jstatic_RESOURCE_TITLE [] (JR/ensure-init jclinit-state jclinit) @jsv_RESOURCE_TITLE)
 (defn jstatic_set_RESOURCE_TITLE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_RESOURCE_TITLE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_RESOURCE_TITLE "/title_sprite_100_by_100.png")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

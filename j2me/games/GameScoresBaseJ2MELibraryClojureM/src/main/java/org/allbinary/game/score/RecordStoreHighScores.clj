@@ -23,21 +23,23 @@
 (defn jstatic_hashTable [] (JR/ensure-init jclinit-state jclinit) @jsv_hashTable)
 (defn jstatic_set_hashTable [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_hashTable v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_hashTable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :platformRecordIdUtil nil)
-  (JR/fset this :tsUtil nil)
-  (JR/fset this :RECORD_ID nil)
-  (JR/fset this :MAXHIGHSCORES 0)
-  (JR/fset this :gameInfo nil)
-  (JR/fset this :abeClientInformation nil)
-  (JR/fset this :recordComparatorInterface nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :platformRecordIdUtil nil)
+  (JR/fdefault this :tsUtil nil)
+  (JR/fdefault this :RECORD_ID nil)
+  (JR/fdefault this :MAXHIGHSCORES 0)
+  (JR/fdefault this :gameInfo nil)
+  (JR/fdefault this :abeClientInformation nil)
+  (JR/fdefault this :recordComparatorInterface nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :platformRecordIdUtil (JR/scall 'PlatformRecordIdUtil :jm_getInstance_0))

@@ -8,17 +8,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :rectPaintable nil)
-  (JR/fset this :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable nil)
-  (JR/fset this :backgroundColor 0)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :logged false)
-  (JR/fset this :fontHeight 0)
+  (JR/fdefault this :rectPaintable nil)
+  (JR/fdefault this :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable nil)
+  (JR/fdefault this :backgroundColor 0)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :logged false)
+  (JR/fdefault this :fontHeight 0)
     (JR/fset this :rectPaintable (JR/scall 'NullPaintable :jm_getInstance_0))
     (JR/fset this :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable (JR/scall 'ItemIndexPaintable :jm_getInstance_0))
     (JR/fset this :backgroundColor (JR/invoke (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :TRANSPARENT_GREY) :jm_intValue_0))
@@ -81,7 +83,7 @@
     
 (defn jm_paintHorizontal_5 [this p_graphics p_index p_item p_dx p_dy]
   (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy) l_dx2 (volatile! nil)]
-        (vreset! l_dx2 (+ (JR/invoke this :jm_paintItem_5 @l_graphics @l_index @l_item @l_dx @l_dy) (JR/fget this :border)))
+        (vreset! l_dx2 (JR/add (JR/invoke this :jm_paintItem_5 @l_graphics @l_index @l_item @l_dx @l_dy) (JR/fget this :border)))
         (JR/invoke (JR/fget this :paintable) :jm_paint_4 @l_graphics @l_index @l_dx @l_dy)
         (vreset! l_dx @l_dx2)
         @l_dx))

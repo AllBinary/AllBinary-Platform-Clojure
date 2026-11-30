@@ -23,16 +23,18 @@
 (defn jstatic_directionArray [] (JR/ensure-init jclinit-state jclinit) @jsv_directionArray)
 (defn jstatic_set_directionArray [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_directionArray v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_directionArray (JR/anew "Object" 1 13))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :name nil)
-  (JR/fset this :otherName nil)
-  (JR/fset this :value 0)
-  (JR/fset this :frameFactor 0)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :otherName nil)
+  (JR/fdefault this :value 0)
+  (JR/fdefault this :frameFactor 0)
   this)
 
     

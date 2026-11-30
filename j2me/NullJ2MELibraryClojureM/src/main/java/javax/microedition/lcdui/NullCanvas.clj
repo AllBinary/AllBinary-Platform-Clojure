@@ -11,10 +11,12 @@
 (defn jstatic_NULL_CANVAS [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_CANVAS)
 (defn jstatic_set_NULL_CANVAS [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_CANVAS v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_CANVAS (NullCanvas/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

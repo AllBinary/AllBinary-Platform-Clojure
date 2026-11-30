@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (IntermissionFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :START_LEVEL_INTERMISSION_GAME_STATE nil)
-  (JR/fset this :WAIT_LEVEL_INTERMISSION_GAME_STATE nil)
-  (JR/fset this :SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE nil)
-  (JR/fset this :SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE nil)
+  (JR/fdefault this :START_LEVEL_INTERMISSION_GAME_STATE nil)
+  (JR/fdefault this :WAIT_LEVEL_INTERMISSION_GAME_STATE nil)
+  (JR/fdefault this :SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE nil)
+  (JR/fdefault this :SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE nil)
     (JR/fset this :START_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (JR/scall 'GameStateFactory :jm_getInstance_0) :jm_createGameState_1 "START_LEVEL_INTERMISSION_GAME_STATE"))
     (JR/fset this :WAIT_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (JR/scall 'GameStateFactory :jm_getInstance_0) :jm_createGameState_1 "WAIT_LEVEL_INTERMISSION_GAME_STATE"))
     (JR/fset this :SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE (JR/invoke (JR/scall 'GameStateFactory :jm_getInstance_0) :jm_createGameState_1 "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"))

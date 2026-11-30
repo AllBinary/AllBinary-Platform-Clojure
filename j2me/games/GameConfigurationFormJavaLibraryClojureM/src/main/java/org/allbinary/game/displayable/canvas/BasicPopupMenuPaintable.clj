@@ -23,22 +23,24 @@
 (defn jstatic_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_NAME)
 (defn jstatic_set_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NAME "MENU")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicSetColorUtil nil)
-  (JR/fset this :drawStringUtil nil)
-  (JR/fset this :label nil)
-  (JR/fset this :foregroundBasicColor nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :rectangle nil)
-  (JR/fset this :BORDER 0)
-  (JR/fset this :heightOffset 0)
-  (JR/fset this :offset 0)
-  (JR/fset this :animationInterface nil)
+  (JR/fdefault this :basicSetColorUtil nil)
+  (JR/fdefault this :drawStringUtil nil)
+  (JR/fdefault this :label nil)
+  (JR/fdefault this :foregroundBasicColor nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :rectangle nil)
+  (JR/fdefault this :BORDER 0)
+  (JR/fdefault this :heightOffset 0)
+  (JR/fdefault this :offset 0)
+  (JR/fdefault this :animationInterface nil)
     (JR/fset this :basicSetColorUtil (JR/scall 'BasicColorSetUtil :jm_getInstance_0))
     (JR/fset this :drawStringUtil (JR/scall 'DrawVerticalStringUtil :jm_getInstance_0))
     (JR/fset this :myFontProcessor (UpdateMyFontProcessor/jnew_1 this))

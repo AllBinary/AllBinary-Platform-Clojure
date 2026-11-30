@@ -24,10 +24,12 @@
 (defn jstatic_THIS [] (JR/ensure-init jclinit-state jclinit) @jsv_THIS)
 (defn jstatic_set_THIS [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_THIS v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_THIS "AllBinaryMediaManagerNoMIPD2")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

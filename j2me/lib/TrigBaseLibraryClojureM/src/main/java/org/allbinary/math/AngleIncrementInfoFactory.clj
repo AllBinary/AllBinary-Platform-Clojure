@@ -23,13 +23,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (AngleIncrementInfoFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :angleIncrementInfo nil)
+  (JR/fdefault this :angleIncrementInfo nil)
     (JR/fset this :angleIncrementInfo (JR/anew "Object" 1 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :TOTAL_ANGLE)))
   this)
 

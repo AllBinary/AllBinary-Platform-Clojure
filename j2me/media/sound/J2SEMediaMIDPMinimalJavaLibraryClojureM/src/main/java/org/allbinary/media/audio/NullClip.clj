@@ -148,7 +148,7 @@
     
 (defn jm_getLineInfo_0 [this]
   (let []
-        (new javax.sound.sampled.DataLine.Info (JR/class-name this) (JR/sget 'NullAudioFormat "NULL_AUDIO_FORMAT"))))
+        (new javax.sound.sampled.DataLine$Info (JR/class-name this) (JR/sget 'NullAudioFormat "NULL_AUDIO_FORMAT"))))
 
     
 (defn jm_open_0 [this]

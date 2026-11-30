@@ -23,10 +23,12 @@
 (defn jstatic_RESOURCE [] (JR/ensure-init jclinit-state jclinit) @jsv_RESOURCE)
 (defn jstatic_set_RESOURCE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_RESOURCE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_RESOURCE "/character_message_bubbled_box.png")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

@@ -24,10 +24,12 @@
 (defn jstatic_applet [] (JR/ensure-init jclinit-state jclinit) @jsv_applet)
 (defn jstatic_set_applet [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_applet v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_applet false)
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

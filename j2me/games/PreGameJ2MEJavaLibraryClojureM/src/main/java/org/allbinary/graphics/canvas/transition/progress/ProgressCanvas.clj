@@ -20,32 +20,34 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :hasPainted false)
-  (JR/fset this :backgroundBasicColor nil)
-  (JR/fset this :GAUGE_PAINTABLE nil)
-  (JR/fset this :maxValue 0.0)
-  (JR/fset this :gauge nil)
-  (JR/fset this :TEXT nil)
-  (JR/fset this :updateMyFontProcessor nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :allbinaryMidlet nil)
-  (JR/fset this :value 0.0)
-  (JR/fset this :text nil)
-  (JR/fset this :background false)
-  (JR/fset this :paintable nil)
-  (JR/fset this :inProgress false)
-  (JR/fset this :IN_GAME_PROCESSOR nil)
-  (JR/fset this :inGameProcessor nil)
-  (JR/fset this :progressEndListener nil)
-  (JR/fset this :backgroundLabel nil)
-  (JR/fset this :START_BACKGROUND nil)
-  (JR/fset this :ADD_PORTION nil)
-  (JR/fset this :ADD_EARLY_PORTION nil)
+  (JR/fdefault this :hasPainted false)
+  (JR/fdefault this :backgroundBasicColor nil)
+  (JR/fdefault this :GAUGE_PAINTABLE nil)
+  (JR/fdefault this :maxValue 0.0)
+  (JR/fdefault this :gauge nil)
+  (JR/fdefault this :TEXT nil)
+  (JR/fdefault this :updateMyFontProcessor nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :allbinaryMidlet nil)
+  (JR/fdefault this :value 0.0)
+  (JR/fdefault this :text nil)
+  (JR/fdefault this :background false)
+  (JR/fdefault this :paintable nil)
+  (JR/fdefault this :inProgress false)
+  (JR/fdefault this :IN_GAME_PROCESSOR nil)
+  (JR/fdefault this :inGameProcessor nil)
+  (JR/fdefault this :progressEndListener nil)
+  (JR/fdefault this :backgroundLabel nil)
+  (JR/fdefault this :START_BACKGROUND nil)
+  (JR/fdefault this :ADD_PORTION nil)
+  (JR/fdefault this :ADD_EARLY_PORTION nil)
     (JR/fset this :GAUGE_PAINTABLE (ProgressPaintable/jnew_1 this))
     (JR/fset this :maxValue 100.0)
     (JR/fset this :TEXT (JR/fget (JR/fget this :commonStrings) :LOADING))
@@ -175,14 +177,14 @@
 (defn jm_addEarlyPortion_3 [this p_value p_text p_index]
   (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index)]
         (JR/invoke this :jm_setText_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_text) :jm_append_1 (JR/to-string-of (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 @l_index)))))
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (+ (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
 
     
 (defn jm_addPortion_3 [this p_value p_text p_index]
   (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index)]
         (JR/invoke this :jm_setText_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_text) :jm_append_1 (JR/to-string-of (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 @l_index)))))
         (JR/scall 'PreLogUtil :jm_put_3 (JR/fget this :text) this (JR/fget this :ADD_PORTION))
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (+ (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
 
     
 (defn jm_addNormalPortion_2 [this p_value p_text]
@@ -191,7 +193,7 @@
             (do
             (JR/scall 'PreLogUtil :jm_put_3 @l_text this (JR/fget this :ADD_PORTION))))
         (JR/invoke this :jm_setText_1 @l_text)
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (+ (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
 
     
 (defn jm_setValue_1 [this p_value]

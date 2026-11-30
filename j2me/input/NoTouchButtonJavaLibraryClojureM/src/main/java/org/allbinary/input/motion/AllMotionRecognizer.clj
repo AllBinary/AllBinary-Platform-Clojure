@@ -23,13 +23,15 @@
 (defn jstatic_index [] (JR/ensure-init jclinit-state jclinit) @jsv_index)
 (defn jstatic_set_index [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_index v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_index 0)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :id 0)
+  (JR/fdefault this :id 0)
   this)
 
     

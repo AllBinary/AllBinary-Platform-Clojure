@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (NoDecimalTrigTable/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :mathUtil nil)
-  (JR/fset this :noDecimalSin nil)
-  (JR/fset this :noDecimalCos nil)
-  (JR/fset this :noDecimalTan nil)
-  (JR/fset this :SCALE 0)
+  (JR/fdefault this :mathUtil nil)
+  (JR/fdefault this :noDecimalSin nil)
+  (JR/fdefault this :noDecimalCos nil)
+  (JR/fdefault this :noDecimalTan nil)
+  (JR/fdefault this :SCALE 0)
     (JR/fset this :mathUtil (JR/scall 'MathUtil :jm_getInstance_0))
     (JR/fset this :SCALE 10000)
   this)

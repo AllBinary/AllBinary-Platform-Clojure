@@ -23,15 +23,17 @@
 (defn jstatic_pickedUpLayerInterfaceFactoryInterface [] (JR/ensure-init jclinit-state jclinit) @jsv_pickedUpLayerInterfaceFactoryInterface)
 (defn jstatic_set_pickedUpLayerInterfaceFactoryInterface [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_pickedUpLayerInterfaceFactoryInterface v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_pickedUpLayerInterfaceFactoryInterface (JR/sget 'CountedPickedUpLayerInterfaceFactory "NULL_COUNTED_PICKUP_LAYER_FACTORY"))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :weaponLayerCircularStaticPool nil)
-  (JR/fset this :weaponProperties nil)
-  (JR/fset this :smallIntegerSingletonFactory nil)
+  (JR/fdefault this :weaponLayerCircularStaticPool nil)
+  (JR/fdefault this :weaponProperties nil)
+  (JR/fdefault this :smallIntegerSingletonFactory nil)
     (JR/fset this :weaponLayerCircularStaticPool (JR/scall 'MineLayerCircularStaticPool :jm_getInstance_0))
     (JR/fset this :weaponProperties (WeaponProperties/jnew_5 (unchecked-negate 1) (unchecked-negate 1) 0 8000 (JR/i16 10)))
     (JR/fset this :smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))

@@ -20,12 +20,14 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :tsUtil nil)
+  (JR/fdefault this :tsUtil nil)
     (JR/fset this :tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
   this)
 

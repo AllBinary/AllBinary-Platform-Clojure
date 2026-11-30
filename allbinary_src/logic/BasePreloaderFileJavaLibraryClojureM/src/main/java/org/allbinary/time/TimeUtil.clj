@@ -26,11 +26,13 @@
 (defn jstatic_calendar [] (JR/ensure-init jclinit-state jclinit) @jsv_calendar)
 (defn jstatic_set_calendar [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_calendar v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (TimeUtil/jnew_0))
     (reset! jsv_calendar (java.util.Calendar/getInstance))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -70,12 +72,12 @@
     
 (defn jm_setExpirationCalendar_7 [this p_calendar p_yearsString p_monthsString p_daysString p_hoursString p_minutesString p_secondsString]
   (let [ l_calendar (volatile! p_calendar) l_yearsString (volatile! p_yearsString) l_monthsString (volatile! p_monthsString) l_daysString (volatile! p_daysString) l_hoursString (volatile! p_hoursString) l_minutesString (volatile! p_minutesString) l_secondsString (volatile! p_secondsString) l_year (volatile! nil) l_month (volatile! nil) l_day (volatile! nil) l_hour (volatile! nil) l_minute (volatile! nil) l_second (volatile! nil)]
-        (vreset! l_year (+ (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/YEAR) (JR/invoke (long @l_yearsString) :jm_intValue_0)))
-        (vreset! l_month (+ (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/MONTH) (JR/invoke (long @l_monthsString) :jm_intValue_0)))
-        (vreset! l_day (+ (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/DAY_OF_MONTH) (JR/invoke (long @l_daysString) :jm_intValue_0)))
-        (vreset! l_hour (+ (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/HOUR) (JR/invoke (long @l_hoursString) :jm_intValue_0)))
-        (vreset! l_minute (+ (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/MINUTE) (JR/invoke (long @l_minutesString) :jm_intValue_0)))
-        (vreset! l_second (+ (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/SECOND) (JR/invoke (long @l_secondsString) :jm_intValue_0)))
+        (vreset! l_year (JR/add (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/YEAR) (JR/invoke (long @l_yearsString) :jm_intValue_0)))
+        (vreset! l_month (JR/add (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/MONTH) (JR/invoke (long @l_monthsString) :jm_intValue_0)))
+        (vreset! l_day (JR/add (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/DAY_OF_MONTH) (JR/invoke (long @l_daysString) :jm_intValue_0)))
+        (vreset! l_hour (JR/add (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/HOUR) (JR/invoke (long @l_hoursString) :jm_intValue_0)))
+        (vreset! l_minute (JR/add (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/MINUTE) (JR/invoke (long @l_minutesString) :jm_intValue_0)))
+        (vreset! l_second (JR/add (JR/invoke @l_calendar :jm_get_1 java.util.Calendar/SECOND) (JR/invoke (long @l_secondsString) :jm_intValue_0)))
         (JR/invoke @l_calendar :jm_set_6 @l_year @l_month @l_day @l_hour @l_minute @l_second)))
 
     

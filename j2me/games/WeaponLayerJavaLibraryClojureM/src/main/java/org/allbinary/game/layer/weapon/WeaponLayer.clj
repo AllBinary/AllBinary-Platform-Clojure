@@ -20,23 +20,25 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :animationInterface nil)
-  (JR/fset this :initAnimationInterface nil)
-  (JR/fset this :destroyedAnimationInterface nil)
-  (JR/fset this :sourceLayerInterface nil)
-  (JR/fset this :totalDamage 0)
-  (JR/fset this :initDamage 0)
-  (JR/fset this :destroyed false)
-  (JR/fset this :scoreableInterface nil)
-  (JR/fset this :movement nil)
-  (JR/fset this :weaponProperties nil)
-  (JR/fset this :multiPlayerType 0)
-  (JR/fset this :collidableWeaponBehavior nil)
+  (JR/fdefault this :animationInterface nil)
+  (JR/fdefault this :initAnimationInterface nil)
+  (JR/fdefault this :destroyedAnimationInterface nil)
+  (JR/fdefault this :sourceLayerInterface nil)
+  (JR/fdefault this :totalDamage 0)
+  (JR/fdefault this :initDamage 0)
+  (JR/fdefault this :destroyed false)
+  (JR/fdefault this :scoreableInterface nil)
+  (JR/fdefault this :movement nil)
+  (JR/fdefault this :weaponProperties nil)
+  (JR/fdefault this :multiPlayerType 0)
+  (JR/fdefault this :collidableWeaponBehavior nil)
     (JR/fset this :animationInterface (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0))
     (JR/fset this :sourceLayerInterface (JR/sget 'AllBinaryLayer "NULL_ALLBINARY_LAYER"))
     (JR/fset this :destroyed true)

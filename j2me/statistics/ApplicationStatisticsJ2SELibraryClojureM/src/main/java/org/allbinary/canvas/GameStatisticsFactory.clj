@@ -24,13 +24,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameStatisticsFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :stringBuffer nil)
+  (JR/fdefault this :stringBuffer nil)
     (JR/fset this :stringBuffer (StringMaker/jnew_0))
   this)
 

@@ -21,21 +21,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MOTION_GESTURE_SOURCE_ID 0)
-  (JR/fset this :CLICK_DELAY 0)
-  (JR/fset this :clickTimeHelper nil)
-  (JR/fset this :DOUBLE_CLICK_DELAY 0)
-  (JR/fset this :doubleClickTimeHelper nil)
-  (JR/fset this :isSingleKeyProcessing false)
-  (JR/fset this :form nil)
-  (JR/fset this :hasPressed false)
-  (JR/fset this :PROCESS_COMMAND nil)
-  (JR/fset this :NAME_LABEL nil)
+  (JR/fdefault this :MOTION_GESTURE_SOURCE_ID 0)
+  (JR/fdefault this :CLICK_DELAY 0)
+  (JR/fdefault this :clickTimeHelper nil)
+  (JR/fdefault this :DOUBLE_CLICK_DELAY 0)
+  (JR/fdefault this :doubleClickTimeHelper nil)
+  (JR/fdefault this :isSingleKeyProcessing false)
+  (JR/fdefault this :form nil)
+  (JR/fdefault this :hasPressed false)
+  (JR/fdefault this :PROCESS_COMMAND nil)
+  (JR/fdefault this :NAME_LABEL nil)
     (JR/fset this :MOTION_GESTURE_SOURCE_ID (JR/fget (JR/scall 'GameKeyEventFactory :jm_getInstance_0) :MOTION_GESTURE_SOURCE_ID))
     (JR/fset this :CLICK_DELAY 150)
     (JR/fset this :clickTimeHelper (TimeDelayHelper/jnew_1 (JR/fget this :CLICK_DELAY)))

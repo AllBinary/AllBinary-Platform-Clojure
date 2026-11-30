@@ -23,26 +23,28 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (DirectionFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NAME nil)
-  (JR/fset this :LEFT nil)
-  (JR/fset this :RIGHT nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :UP nil)
-  (JR/fset this :UP_LEFT nil)
-  (JR/fset this :UP_RIGHT nil)
-  (JR/fset this :DOWN_LEFT nil)
-  (JR/fset this :DOWN_RIGHT nil)
-  (JR/fset this :NOT_BORDERED_WITH nil)
-  (JR/fset this :NO_DIRECTION nil)
-  (JR/fset this :TOP nil)
-  (JR/fset this :BOTTOM nil)
-  (JR/fset this :ALL_DIRECTION nil)
+  (JR/fdefault this :NAME nil)
+  (JR/fdefault this :LEFT nil)
+  (JR/fdefault this :RIGHT nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :UP nil)
+  (JR/fdefault this :UP_LEFT nil)
+  (JR/fdefault this :UP_RIGHT nil)
+  (JR/fdefault this :DOWN_LEFT nil)
+  (JR/fdefault this :DOWN_RIGHT nil)
+  (JR/fdefault this :NOT_BORDERED_WITH nil)
+  (JR/fdefault this :NO_DIRECTION nil)
+  (JR/fdefault this :TOP nil)
+  (JR/fdefault this :BOTTOM nil)
+  (JR/fdefault this :ALL_DIRECTION nil)
     (JR/fset this :NAME "DIRECTION")
     (JR/fset this :LEFT (Direction/jnew_4 (JR/fget (JR/scall 'CommonPhoneStrings :jm_getInstance_0) :LEFT) "WEST" 0 1))
     (JR/fset this :RIGHT (Direction/jnew_4 (JR/fget (JR/scall 'CommonPhoneStrings :jm_getInstance_0) :RIGHT) "EAST" 1 0))

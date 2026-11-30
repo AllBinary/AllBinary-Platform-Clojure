@@ -29,15 +29,17 @@
 (defn jstatic_TYPE [] (JR/ensure-init jclinit-state jclinit) @jsv_TYPE)
 (defn jstatic_set_TYPE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_TYPE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     (reset! jsv_NO_GAME "No Background Game")
     (reset! jsv_TYPE 1)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :runningNull false)
+  (JR/fdefault this :runningNull false)
     (JR/fset this :runningNull true)
   this)
 

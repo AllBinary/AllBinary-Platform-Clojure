@@ -23,21 +23,23 @@
 (defn jstatic_NULL_BASE_GAME_INITIALIZATION [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_BASE_GAME_INITIALIZATION)
 (defn jstatic_set_NULL_BASE_GAME_INITIALIZATION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_BASE_GAME_INITIALIZATION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_BASE_GAME_INITIALIZATION (BaseGameInitialization/jnew_2 (JR/anew "Object" 1 0) 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :resourceInitializationArray nil)
-  (JR/fset this :portion 0)
-  (JR/fset this :initialized false)
-  (JR/fset this :EARLY_RESOURCES 0)
-  (JR/fset this :GAME_RESOURCES 0)
-  (JR/fset this :EARLY_CHANGABLE_RESOURCES 0)
-  (JR/fset this :GAME_CHANGABLE_RESOURCES 0)
-  (JR/fset this :gameInitialized false)
-  (JR/fset this :allLoaded false)
+  (JR/fdefault this :resourceInitializationArray nil)
+  (JR/fdefault this :portion 0)
+  (JR/fdefault this :initialized false)
+  (JR/fdefault this :EARLY_RESOURCES 0)
+  (JR/fdefault this :GAME_RESOURCES 0)
+  (JR/fdefault this :EARLY_CHANGABLE_RESOURCES 0)
+  (JR/fdefault this :GAME_CHANGABLE_RESOURCES 0)
+  (JR/fdefault this :gameInitialized false)
+  (JR/fdefault this :allLoaded false)
     (JR/fset this :EARLY_RESOURCES 0)
     (JR/fset this :GAME_RESOURCES 1)
     (JR/fset this :EARLY_CHANGABLE_RESOURCES 2)

@@ -23,10 +23,12 @@
 (defn jstatic_threedResources [] (JR/ensure-init jclinit-state jclinit) @jsv_threedResources)
 (defn jstatic_set_threedResources [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_threedResources v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_threedResources (ThreedResources/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

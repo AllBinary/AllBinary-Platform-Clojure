@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (VectorExplosionGenerator/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :RANDOM nil)
-  (JR/fset this :ROTATION nil)
-  (JR/fset this :vectorAnimationUtil nil)
-  (JR/fset this :randomRotationFactory nil)
+  (JR/fdefault this :RANDOM nil)
+  (JR/fdefault this :ROTATION nil)
+  (JR/fdefault this :vectorAnimationUtil nil)
+  (JR/fdefault this :randomRotationFactory nil)
     (JR/fset this :RANDOM (VectorExplosionType/jnew_0))
     (JR/fset this :ROTATION (VectorExplosionType/jnew_0))
     (JR/fset this :vectorAnimationUtil (JR/scall 'VectorAnimationUtil :jm_getInstance_0))

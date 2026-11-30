@@ -23,14 +23,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (OrderedObjectArrayPermutationUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :TOTAL_ITERATIONS_TABLE nil)
-  (JR/fset this :FINISHED nil)
+  (JR/fdefault this :TOTAL_ITERATIONS_TABLE nil)
+  (JR/fdefault this :FINISHED nil)
     (JR/fset this :TOTAL_ITERATIONS_TABLE "Total Iterations: ")
     (JR/fset this :FINISHED "\nFINISHED")
   this)

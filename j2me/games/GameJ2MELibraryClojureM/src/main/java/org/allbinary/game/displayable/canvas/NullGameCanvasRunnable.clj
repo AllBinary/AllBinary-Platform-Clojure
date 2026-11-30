@@ -23,13 +23,15 @@
 (defn jstatic_NULL_GAME_CANVAS_RUNNABLE [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_GAME_CANVAS_RUNNABLE)
 (defn jstatic_set_NULL_GAME_CANVAS_RUNNABLE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_GAME_CANVAS_RUNNABLE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_GAME_CANVAS_RUNNABLE (NullGameCanvasRunnable/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameStateFactory nil)
+  (JR/fdefault this :gameStateFactory nil)
     (JR/fset this :gameStateFactory (JR/scall 'GameStateFactory :jm_getInstance_0))
   this)
 

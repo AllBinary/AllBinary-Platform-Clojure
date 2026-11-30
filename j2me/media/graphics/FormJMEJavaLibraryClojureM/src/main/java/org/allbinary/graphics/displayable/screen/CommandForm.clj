@@ -23,16 +23,18 @@
 (defn jstatic_NULL_COMMAND_FORM [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_COMMAND_FORM)
 (defn jstatic_set_NULL_COMMAND_FORM [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_COMMAND_FORM v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COMMAND_FORM (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :repaintProcessor nil)
-  (JR/fset this :commandStack nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :repaintProcessor nil)
+  (JR/fdefault this :commandStack nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :repaintProcessor (JR/invoke (JR/scall 'ScreenRepaintProcessorFactory :jm_getInstance_0) :jm_create_1 this))

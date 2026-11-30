@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ItemColorFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :INVERT_PAINT 0)
-  (JR/fset this :PAINT 0)
-  (JR/fset this :TEXT_FIELD_NO_FOCUS 0)
+  (JR/fdefault this :INVERT_PAINT 0)
+  (JR/fdefault this :PAINT 0)
+  (JR/fdefault this :TEXT_FIELD_NO_FOCUS 0)
     (JR/fset this :INVERT_PAINT (unchecked-int 0xFF000000))
     (JR/fset this :PAINT (unchecked-int 0xFFe07718))
     (JR/fset this :TEXT_FIELD_NO_FOCUS (unchecked-int 0x7F7F7F))

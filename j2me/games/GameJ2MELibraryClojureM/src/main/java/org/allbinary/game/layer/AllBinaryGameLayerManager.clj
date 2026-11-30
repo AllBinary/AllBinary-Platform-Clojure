@@ -26,17 +26,19 @@
 (defn jstatic_ID [] (JR/ensure-init jclinit-state jclinit) @jsv_ID)
 (defn jstatic_set_ID [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ID v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ALLBINARY_LAYER_MANAGER (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     (reset! jsv_ID (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 22))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :backgroundBasicColor nil)
-  (JR/fset this :foregroundBasicColor nil)
-  (JR/fset this :gameInfo nil)
-  (JR/fset this :playerGameInputCompositeInterface nil)
+  (JR/fdefault this :backgroundBasicColor nil)
+  (JR/fdefault this :foregroundBasicColor nil)
+  (JR/fdefault this :gameInfo nil)
+  (JR/fdefault this :playerGameInputCompositeInterface nil)
     (JR/fset this :playerGameInputCompositeInterface (JR/sget 'NullPlayerGameInputComposite "NULL_PLAYER_GAME_INPUT_COMPOSITE"))
   this)
 

@@ -23,10 +23,12 @@
 (defn jstatic_allBinaryGyroSensor [] (JR/ensure-init jclinit-state jclinit) @jsv_allBinaryGyroSensor)
 (defn jstatic_set_allBinaryGyroSensor [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_allBinaryGyroSensor v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_allBinaryGyroSensor (JR/sget 'AllBinaryOrientationSensor "NULL_ALLBINARY_ORIENTATION_SENSOR"))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

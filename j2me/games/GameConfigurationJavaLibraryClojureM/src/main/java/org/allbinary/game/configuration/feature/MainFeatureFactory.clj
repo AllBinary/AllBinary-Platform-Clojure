@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (MainFeatureFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :FULL_SCREEN nil)
-  (JR/fset this :TITLE_BAR nil)
-  (JR/fset this :STATIC nil)
-  (JR/fset this :LOAD_ONDEMAND nil)
-  (JR/fset this :LOAD_ALL nil)
+  (JR/fdefault this :FULL_SCREEN nil)
+  (JR/fdefault this :TITLE_BAR nil)
+  (JR/fdefault this :STATIC nil)
+  (JR/fdefault this :LOAD_ONDEMAND nil)
+  (JR/fdefault this :LOAD_ALL nil)
     (JR/fset this :FULL_SCREEN (Feature/jnew_1 "Full Screen"))
     (JR/fset this :TITLE_BAR (Feature/jnew_1 "Title Bar"))
     (JR/fset this :STATIC (Feature/jnew_1 "Static Dependent Feature"))

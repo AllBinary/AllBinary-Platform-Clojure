@@ -23,13 +23,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PointFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ZERO_ZERO nil)
+  (JR/fdefault this :ZERO_ZERO nil)
     (JR/fset this :ZERO_ZERO (JR/invoke this :jm_createXYZ_3 0 0 0))
   this)
 

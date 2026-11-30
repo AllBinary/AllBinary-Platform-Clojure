@@ -24,14 +24,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LogUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logFormatUtil nil)
-  (JR/fset this :LOG_SUCCESS nil)
+  (JR/fdefault this :logFormatUtil nil)
+  (JR/fdefault this :LOG_SUCCESS nil)
     (JR/fset this :logFormatUtil (JR/scall 'LogFormatUtil :jm_getInstance_0))
     (JR/fset this :LOG_SUCCESS "org.allbinary: ")
   this)

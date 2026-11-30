@@ -23,19 +23,21 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (SmallLongFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NEGATIVE_MAX 0)
-  (JR/fset this :POSITIVE_MAX 0)
-  (JR/fset this :INTEGER_ARRAY nil)
-  (JR/fset this :STRING_ARRAY nil)
-  (JR/fset this :MIN 0)
-  (JR/fset this :lastMin 0)
-  (JR/fset this :lastNegativeMin 0)
+  (JR/fdefault this :NEGATIVE_MAX 0)
+  (JR/fdefault this :POSITIVE_MAX 0)
+  (JR/fdefault this :INTEGER_ARRAY nil)
+  (JR/fdefault this :STRING_ARRAY nil)
+  (JR/fdefault this :MIN 0)
+  (JR/fdefault this :lastMin 0)
+  (JR/fdefault this :lastNegativeMin 0)
     (JR/fset this :NEGATIVE_MAX 500)
     (JR/fset this :POSITIVE_MAX (unchecked-int 0x2D1))
     (JR/fset this :INTEGER_ARRAY (JR/anew "Object" 1 (unchecked-int (unchecked-add (JR/fget this :NEGATIVE_MAX) (JR/fget this :POSITIVE_MAX)))))

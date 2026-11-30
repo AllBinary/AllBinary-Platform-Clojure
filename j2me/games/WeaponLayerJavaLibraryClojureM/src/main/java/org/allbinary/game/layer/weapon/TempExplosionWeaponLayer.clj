@@ -8,13 +8,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :weaponProperties nil)
-  (JR/fset this :timeDelayHelper nil)
+  (JR/fdefault this :weaponProperties nil)
+  (JR/fdefault this :timeDelayHelper nil)
     (JR/fset this :weaponProperties (WeaponProperties/jnew_5 (unchecked-negate 1) (unchecked-negate 1) 0 1000 (JR/i16 0)))
     (JR/fset this :timeDelayHelper (TimeDelayHelper/jnew_1 0))
   this)

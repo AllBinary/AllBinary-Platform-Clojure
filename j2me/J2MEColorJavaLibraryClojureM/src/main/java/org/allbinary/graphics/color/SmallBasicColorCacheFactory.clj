@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (SmallBasicColorCacheFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SIZE 0)
-  (JR/fset this :INDEX_TO_COLOR nil)
-  (JR/fset this :BASIC_COLOR_ARRAY nil)
-  (JR/fset this :colorIndex 0)
+  (JR/fdefault this :SIZE 0)
+  (JR/fdefault this :INDEX_TO_COLOR nil)
+  (JR/fdefault this :BASIC_COLOR_ARRAY nil)
+  (JR/fdefault this :colorIndex 0)
     (JR/fset this :SIZE 255)
     (JR/fset this :INDEX_TO_COLOR (JR/anew "INT" 1 (JR/fget this :SIZE)))
     (JR/fset this :BASIC_COLOR_ARRAY (JR/anew "Object" 1 (JR/fget this :SIZE)))

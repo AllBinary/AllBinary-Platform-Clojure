@@ -26,14 +26,16 @@
 (defn jstatic_instanceArray [] (JR/ensure-init jclinit-state jclinit) @jsv_instanceArray)
 (defn jstatic_set_instanceArray [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instanceArray v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (DownGameKeyEventHandler/jnew_0))
     (reset! jsv_instanceArray (JR/afrom "Object" 1 [(DownGameKeyEventHandlerBase/jnew_0) (DownGameKeyEventHandlerBase/jnew_0) (DownGameKeyEventHandlerBase/jnew_0) (DownGameKeyEventHandlerBase/jnew_0) (DownGameKeyEventHandlerBase/jnew_0) (DownGameKeyEventHandlerBase/jnew_0)]))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :playerInputIdFactory nil)
+  (JR/fdefault this :playerInputIdFactory nil)
     (JR/fset this :playerInputIdFactory (JR/scall 'LocalPlayerInputIdFactory :jm_getInstance_0))
   this)
 

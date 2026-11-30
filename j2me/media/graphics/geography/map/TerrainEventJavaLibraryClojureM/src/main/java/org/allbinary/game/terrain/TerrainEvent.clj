@@ -20,12 +20,14 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicTerrainInfo nil)
+  (JR/fdefault this :basicTerrainInfo nil)
     (JR/fset this :basicTerrainInfo (JR/sget 'BasicTerrainInfo "NULL_BASIC_TERRAIN_INFO"))
   this)
 

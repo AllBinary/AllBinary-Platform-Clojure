@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (TouchFeatureFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :TOUCH_ENABLED nil)
-  (JR/fset this :SHOW_SCREEN_BUTTONS nil)
-  (JR/fset this :AUTO_HIDE_SHOW_SCREEN_BUTTONS nil)
-  (JR/fset this :HIDE_SCREEN_BUTTONS nil)
+  (JR/fdefault this :TOUCH_ENABLED nil)
+  (JR/fdefault this :SHOW_SCREEN_BUTTONS nil)
+  (JR/fdefault this :AUTO_HIDE_SHOW_SCREEN_BUTTONS nil)
+  (JR/fdefault this :HIDE_SCREEN_BUTTONS nil)
     (JR/fset this :TOUCH_ENABLED (TouchFeature/jnew_1 "Touch Enabled"))
     (JR/fset this :SHOW_SCREEN_BUTTONS (TouchFeature/jnew_1 "Show"))
     (JR/fset this :AUTO_HIDE_SHOW_SCREEN_BUTTONS (TouchFeature/jnew_1 "Auto Hide (One Level)"))

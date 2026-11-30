@@ -23,19 +23,21 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :KEY_CODE_LABEL nil)
-  (JR/fset this :DEVICE_ID_LABEL nil)
-  (JR/fset this :MAX 0)
-  (JR/fset this :inputIntegerArray nil)
-  (JR/fset this :NO_INPUT nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :KEY_CODE_LABEL nil)
+  (JR/fdefault this :DEVICE_ID_LABEL nil)
+  (JR/fdefault this :MAX 0)
+  (JR/fdefault this :inputIntegerArray nil)
+  (JR/fdefault this :NO_INPUT nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :KEY_CODE_LABEL "KeyCode: ")

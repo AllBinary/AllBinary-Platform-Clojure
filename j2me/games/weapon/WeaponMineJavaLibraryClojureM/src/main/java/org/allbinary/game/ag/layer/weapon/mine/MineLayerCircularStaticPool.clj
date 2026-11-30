@@ -23,10 +23,12 @@
 (defn jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL [] (JR/ensure-init jclinit-state jclinit) @jsv_WEAPON_LAYER_CIRCULAR_STATIC_POOL)
 (defn jstatic_set_WEAPON_LAYER_CIRCULAR_STATIC_POOL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_WEAPON_LAYER_CIRCULAR_STATIC_POOL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_WEAPON_LAYER_CIRCULAR_STATIC_POOL (WeaponLayerCircularPool/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :resourceLoadingLevel nil)
-  (JR/fset this :level 0)
+  (JR/fdefault this :resourceLoadingLevel nil)
+  (JR/fdefault this :level 0)
     (JR/fset this :resourceLoadingLevel (JR/fget (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0) :LEVEL))
   this)
 

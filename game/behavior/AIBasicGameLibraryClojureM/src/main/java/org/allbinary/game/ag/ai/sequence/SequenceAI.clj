@@ -23,13 +23,15 @@
 (defn jstatic_SEQUENCE_AI [] (JR/ensure-init jclinit-state jclinit) @jsv_SEQUENCE_AI)
 (defn jstatic_set_SEQUENCE_AI [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SEQUENCE_AI v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SEQUENCE_AI "Sequence AI")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :index 0)
+  (JR/fdefault this :index 0)
   this)
 
     

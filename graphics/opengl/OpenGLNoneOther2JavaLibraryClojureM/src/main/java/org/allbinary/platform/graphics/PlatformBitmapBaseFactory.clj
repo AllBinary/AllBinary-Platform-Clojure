@@ -23,10 +23,12 @@
 (defn jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_PLATFORM_BITMAP_BASE_FACTORY)
 (defn jstatic_set_NULL_PLATFORM_BITMAP_BASE_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_PLATFORM_BITMAP_BASE_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_PLATFORM_BITMAP_BASE_FACTORY (PlatformBitmapBaseFactory/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

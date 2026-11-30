@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :virtualKeyboardEventHandler nil)
-  (JR/fset this :highScoreUtil nil)
-  (JR/fset this :pleaseWait nil)
-  (JR/fset this :paintable nil)
-  (JR/fset this :submitted false)
+  (JR/fdefault this :virtualKeyboardEventHandler nil)
+  (JR/fdefault this :highScoreUtil nil)
+  (JR/fdefault this :pleaseWait nil)
+  (JR/fdefault this :paintable nil)
+  (JR/fdefault this :submitted false)
     (JR/fset this :virtualKeyboardEventHandler (JR/scall 'VirtualKeyboardEventHandler :jm_getInstance_0))
     (JR/fset this :pleaseWait (SimpleTextPaintable/jnew_2 (JR/fget (JR/fget this :commonStrings) :PLEASE_WAIT) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)))
     (JR/fset this :paintable (JR/scall 'NullPaintable :jm_getInstance_0))

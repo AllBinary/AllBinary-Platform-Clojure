@@ -23,10 +23,12 @@
 (defn jstatic_NULL_SPECIAL_ANIMATION [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_SPECIAL_ANIMATION)
 (defn jstatic_set_NULL_SPECIAL_ANIMATION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_SPECIAL_ANIMATION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_SPECIAL_ANIMATION (SpecialAnimation/jnew_1 (IndexedAnimationBehavior/jnew_2 1 250)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

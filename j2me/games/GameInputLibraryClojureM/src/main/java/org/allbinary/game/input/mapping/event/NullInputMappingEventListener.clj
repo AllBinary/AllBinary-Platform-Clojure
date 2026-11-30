@@ -23,10 +23,12 @@
 (defn jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_INPUT_MAPPING_EVENT_LISTENER)
 (defn jstatic_set_NULL_INPUT_MAPPING_EVENT_LISTENER [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_INPUT_MAPPING_EVENT_LISTENER v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_INPUT_MAPPING_EVENT_LISTENER (NullInputMappingEventListener/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

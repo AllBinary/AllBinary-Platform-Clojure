@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :bannerList nil)
-  (JR/fset this :pageList nil)
-  (JR/fset this :myRandomFactory nil)
+  (JR/fdefault this :bannerList nil)
+  (JR/fdefault this :pageList nil)
+  (JR/fdefault this :myRandomFactory nil)
     (JR/fset this :bannerList (BasicArrayListD/jnew_0))
     (JR/fset this :pageList (BasicArrayListD/jnew_0))
     (JR/fset this :myRandomFactory (JR/scall 'MyRandomFactory :jm_getInstance_0))

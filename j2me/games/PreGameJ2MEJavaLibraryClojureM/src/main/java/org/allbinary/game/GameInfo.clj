@@ -26,23 +26,25 @@
 (defn jstatic_LEVEL_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_LEVEL_NAME)
 (defn jstatic_set_LEVEL_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_LEVEL_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NONE (GameInfo/jnew_5 (JR/fget (JR/scall 'GameTypeFactory :jm_getInstance_0) :NONE) (JR/sget 'GameMode "NONE") (JR/fget (JR/scall 'PlayerTypesFactory :jm_getInstance_0) :PLAYER_TYPE_ONE) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1)))))
     (reset! jsv_LEVEL_NAME "LEVEL")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :gameInfoData nil)
-  (JR/fset this :gameType nil)
-  (JR/fset this :gameMode nil)
-  (JR/fset this :playerType nil)
-  (JR/fset this :highestLevel 0)
-  (JR/fset this :currentLevel 0)
-  (JR/fset this :NEW_LEVEL nil)
-  (JR/fset this :SET_CURRENT_LEVEL nil)
-  (JR/fset this :NEXT_GAME_LEVEL nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :gameInfoData nil)
+  (JR/fdefault this :gameType nil)
+  (JR/fdefault this :gameMode nil)
+  (JR/fdefault this :playerType nil)
+  (JR/fdefault this :highestLevel 0)
+  (JR/fdefault this :currentLevel 0)
+  (JR/fdefault this :NEW_LEVEL nil)
+  (JR/fdefault this :SET_CURRENT_LEVEL nil)
+  (JR/fdefault this :NEXT_GAME_LEVEL nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :gameInfoData (JR/scall 'GameInfoData :jm_getInstance_0))
     (JR/fset this :NEW_LEVEL "New Level: ")

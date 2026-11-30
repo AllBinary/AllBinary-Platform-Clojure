@@ -20,9 +20,11 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -48,10 +50,10 @@
             (vreset! l_pointFactory (JR/scall 'PointFactory :jm_getInstance_0))
             (vreset! l_x (unchecked-int (unchecked-multiply (JR/invoke (JR/fget this :rawRectangle) :jm_getWidth_0) (JR/invoke (JR/fget this :cellPositionP) :jm_getColumn_0))))
             (vreset! l_y (unchecked-int (unchecked-multiply (JR/invoke (JR/fget this :rawRectangle) :jm_getHeight_0) (JR/invoke (JR/fget this :cellPositionP) :jm_getRow_0))))
-            (JR/fset this :rectangleP (Rectangle/jnew_3 (JR/invoke @l_pointFactory :jm_createXY_2 @l_x @l_y) (+ (JR/invoke (JR/fget this :rawRectangle) :jm_getWidth_0) (* 2 (JR/fget this :xBorder))) (+ (JR/invoke (JR/fget this :rawRectangle) :jm_getHeight_0) (* 2 (JR/fget this :yBorder)))))
+            (JR/fset this :rectangleP (Rectangle/jnew_3 (JR/invoke @l_pointFactory :jm_createXY_2 @l_x @l_y) (JR/add (JR/invoke (JR/fget this :rawRectangle) :jm_getWidth_0) (* 2 (JR/fget this :xBorder))) (JR/add (JR/invoke (JR/fget this :rawRectangle) :jm_getHeight_0) (* 2 (JR/fget this :yBorder)))))
             (vreset! l_point (JR/invoke (JR/fget this :rectangleP) :jm_getPoint_0))
-            (JR/fset this :animationX (+ (JR/invoke @l_point :jm_getX_0) (JR/fget this :xBorder)))
-            (JR/fset this :animationY (+ (JR/invoke @l_point :jm_getY_0) (JR/fget this :yBorder)))
+            (JR/fset this :animationX (JR/add (JR/invoke @l_point :jm_getX_0) (JR/fget this :xBorder)))
+            (JR/fset this :animationY (JR/add (JR/invoke @l_point :jm_getY_0) (JR/fget this :yBorder)))
             (JR/fset this :hintAnimationY (JR/ishr (- (JR/fget this :animationY) (JR/invoke (JR/fget this :rectangleP) :jm_getHeight_0)) 1)))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

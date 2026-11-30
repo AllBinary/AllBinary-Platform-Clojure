@@ -23,24 +23,26 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (CommonStateStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :CONTEXT nil)
-  (JR/fset this :FINISH nil)
-  (JR/fset this :CREATE nil)
-  (JR/fset this :START nil)
-  (JR/fset this :RESTART nil)
-  (JR/fset this :RESUME nil)
-  (JR/fset this :PAUSE nil)
-  (JR/fset this :STOP nil)
-  (JR/fset this :DESTROY nil)
-  (JR/fset this :BIND nil)
-  (JR/fset this :ON_SAVE_INSTANCE_STATE nil)
-  (JR/fset this :ON_START_COMMAND nil)
+  (JR/fdefault this :CONTEXT nil)
+  (JR/fdefault this :FINISH nil)
+  (JR/fdefault this :CREATE nil)
+  (JR/fdefault this :START nil)
+  (JR/fdefault this :RESTART nil)
+  (JR/fdefault this :RESUME nil)
+  (JR/fdefault this :PAUSE nil)
+  (JR/fdefault this :STOP nil)
+  (JR/fdefault this :DESTROY nil)
+  (JR/fdefault this :BIND nil)
+  (JR/fdefault this :ON_SAVE_INSTANCE_STATE nil)
+  (JR/fdefault this :ON_START_COMMAND nil)
     (JR/fset this :CONTEXT "Context: ")
     (JR/fset this :FINISH "finish")
     (JR/fset this :CREATE "onCreate")

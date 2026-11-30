@@ -23,10 +23,12 @@
 (defn jstatic_LOGGING [] (JR/ensure-init jclinit-state jclinit) @jsv_LOGGING)
 (defn jstatic_set_LOGGING [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_LOGGING v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_LOGGING (BasicArrayListD/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

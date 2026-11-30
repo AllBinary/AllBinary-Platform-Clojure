@@ -23,10 +23,12 @@
 (defn jstatic_NULL_AI [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_AI)
 (defn jstatic_set_NULL_AI [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_AI v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_AI (NullAI/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

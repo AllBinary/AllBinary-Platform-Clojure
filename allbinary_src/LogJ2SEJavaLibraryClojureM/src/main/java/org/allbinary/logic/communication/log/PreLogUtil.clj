@@ -24,10 +24,12 @@
 (defn jstatic_LOG_SUCCESS [] (JR/ensure-init jclinit-state jclinit) @jsv_LOG_SUCCESS)
 (defn jstatic_set_LOG_SUCCESS [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_LOG_SUCCESS v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_LOG_SUCCESS "org.allbinary: ")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

@@ -23,14 +23,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (NoGameNotificationHudSingleton/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :gameNotificationHud nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :gameNotificationHud nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :gameNotificationHud (JR/sget 'GameNotificationHud "NULL_GAME_NOTIFICATION"))
   this)

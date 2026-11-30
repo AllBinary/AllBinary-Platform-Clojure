@@ -8,15 +8,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :accumulatedX 0)
-  (JR/fset this :accumulatedY 0)
-  (JR/fset this :accumulatedZ 0)
-  (JR/fset this :factorValue 0)
+  (JR/fdefault this :accumulatedX 0)
+  (JR/fdefault this :accumulatedY 0)
+  (JR/fdefault this :accumulatedZ 0)
+  (JR/fdefault this :factorValue 0)
     (JR/fset this :factorValue (JR/fget (JR/scall 'ScaleFactorFactory :jm_getInstance_0) :DEFAULT_SCALE_VALUE))
   this)
 

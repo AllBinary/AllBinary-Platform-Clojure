@@ -23,13 +23,15 @@
 (defn jstatic_instanceC [] (JR/ensure-init jclinit-state jclinit) @jsv_instanceC)
 (defn jstatic_set_instanceC [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instanceC v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instanceC (CompositeShaderUpdater/jnew_4 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getArrayInstance_0) (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getArrayInstance_0) (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getArrayInstance_0) (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonSeps nil)
+  (JR/fdefault this :commonSeps nil)
     (JR/fset this :commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
   this)
 

@@ -20,21 +20,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :name nil)
-  (JR/fset this :value 0)
-  (JR/fset this :redComponent 0.0)
-  (JR/fset this :greenComponent 0.0)
-  (JR/fset this :blueComponent 0.0)
-  (JR/fset this :alphaComponent 0.0)
-  (JR/fset this :red 0)
-  (JR/fset this :green 0)
-  (JR/fset this :blue 0)
-  (JR/fset this :alpha 0)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :value 0)
+  (JR/fdefault this :redComponent 0.0)
+  (JR/fdefault this :greenComponent 0.0)
+  (JR/fdefault this :blueComponent 0.0)
+  (JR/fdefault this :alphaComponent 0.0)
+  (JR/fdefault this :red 0)
+  (JR/fdefault this :green 0)
+  (JR/fdefault this :blue 0)
+  (JR/fdefault this :alpha 0)
   this)
 
     

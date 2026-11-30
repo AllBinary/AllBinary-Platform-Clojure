@@ -23,19 +23,21 @@
 (defn jstatic_ID [] (JR/ensure-init jclinit-state jclinit) @jsv_ID)
 (defn jstatic_set_ID [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ID v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_ID (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :x 0)
-  (JR/fset this :y 0)
-  (JR/fset this :z 0)
-  (JR/fset this :width 0)
-  (JR/fset this :height 0)
-  (JR/fset this :visible false)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :x 0)
+  (JR/fdefault this :y 0)
+  (JR/fdefault this :z 0)
+  (JR/fdefault this :width 0)
+  (JR/fdefault this :height 0)
+  (JR/fdefault this :visible false)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :z 3)
     (JR/fset this :visible true)

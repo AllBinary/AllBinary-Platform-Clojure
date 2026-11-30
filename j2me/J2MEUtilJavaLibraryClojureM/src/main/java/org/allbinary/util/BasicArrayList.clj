@@ -12,15 +12,17 @@
 (defn jstatic_SIZE [] (JR/ensure-init jclinit-state jclinit) @jsv_SIZE)
 (defn jstatic_set_SIZE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SIZE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SIZE ", Size: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :arrayUtil nil)
-  (JR/fset this :objectArray nil)
-  (JR/fset this :currentIndex 0)
+  (JR/fdefault this :arrayUtil nil)
+  (JR/fdefault this :objectArray nil)
+  (JR/fdefault this :currentIndex 0)
     (JR/fset this :arrayUtil (JR/scall 'ArrayUtil :jm_getInstance_0))
     (JR/fset this :currentIndex 0)
   this)
@@ -122,7 +124,7 @@
     
 (defn jm_addAll2_1 [this p_list]
   (let [ l_list (volatile! p_list) l_listSize (volatile! nil) l_index (volatile! nil)]
-        (JR/invoke this :jm_ensureCapacity_1 (+ (JR/fget this :currentIndex) (JR/fget @l_list :currentIndex)))
+        (JR/invoke this :jm_ensureCapacity_1 (JR/add (JR/fget this :currentIndex) (JR/fget @l_list :currentIndex)))
         (vreset! l_listSize (JR/fget @l_list :currentIndex))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_listSize) (do (JR/vinc l_index 1 :int false))

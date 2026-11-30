@@ -21,13 +21,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :allBinaryImageRotationAnimationInfo nil)
-  (JR/fset this :animationBehaviorFactory nil)
+  (JR/fdefault this :allBinaryImageRotationAnimationInfo nil)
+  (JR/fdefault this :animationBehaviorFactory nil)
     (JR/fset this :allBinaryImageRotationAnimationInfo (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
   this)
 

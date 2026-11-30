@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (KeySpecFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :DES nil)
-  (JR/fset this :DESEDE nil)
-  (JR/fset this :BLOWFISH nil)
+  (JR/fdefault this :DES nil)
+  (JR/fdefault this :DESEDE nil)
+  (JR/fdefault this :BLOWFISH nil)
     (JR/fset this :DES "DES")
     (JR/fset this :DESEDE "DESede")
     (JR/fset this :BLOWFISH "Blowfish")

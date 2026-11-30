@@ -23,15 +23,17 @@
 (defn jstatic_ANGLE [] (JR/ensure-init jclinit-state jclinit) @jsv_ANGLE)
 (defn jstatic_set_ANGLE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ANGLE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_ANGLE "Angle: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :angleIncrementInfo nil)
-  (JR/fset this :angle 0)
-  (JR/fset this :frameUtil nil)
+  (JR/fdefault this :angleIncrementInfo nil)
+  (JR/fdefault this :angle 0)
+  (JR/fdefault this :frameUtil nil)
     (JR/fset this :angle 0)
     (JR/fset this :frameUtil (JR/scall 'FrameUtil :jm_getInstance_0))
   this)

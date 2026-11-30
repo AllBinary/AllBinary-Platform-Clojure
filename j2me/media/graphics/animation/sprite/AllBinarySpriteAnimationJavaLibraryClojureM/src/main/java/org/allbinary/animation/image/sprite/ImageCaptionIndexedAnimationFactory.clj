@@ -20,25 +20,27 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :animationFactoryImageScaleUtil nil)
-  (JR/fset this :animationFactorySpriteScaleUtil nil)
-  (JR/fset this :captionImage nil)
-  (JR/fset this :spriteMovieImage nil)
-  (JR/fset this :frameWidth 0)
-  (JR/fset this :frameHeight 0)
-  (JR/fset this :captionDx 0)
-  (JR/fset this :captionDy 0)
-  (JR/fset this :dx 0)
-  (JR/fset this :dy 0)
-  (JR/fset this :time 0)
-  (JR/fset this :soundInterface nil)
-  (JR/fset this :scaleProperties nil)
-  (JR/fset this :animationBehaviorFactory nil)
+  (JR/fdefault this :animationFactoryImageScaleUtil nil)
+  (JR/fdefault this :animationFactorySpriteScaleUtil nil)
+  (JR/fdefault this :captionImage nil)
+  (JR/fdefault this :spriteMovieImage nil)
+  (JR/fdefault this :frameWidth 0)
+  (JR/fdefault this :frameHeight 0)
+  (JR/fdefault this :captionDx 0)
+  (JR/fdefault this :captionDy 0)
+  (JR/fdefault this :dx 0)
+  (JR/fdefault this :dy 0)
+  (JR/fdefault this :time 0)
+  (JR/fdefault this :soundInterface nil)
+  (JR/fdefault this :scaleProperties nil)
+  (JR/fdefault this :animationBehaviorFactory nil)
     (JR/fset this :animationFactoryImageScaleUtil (JR/scall 'AnimationFactoryImageScaleUtil :jm_getInstance_0))
     (JR/fset this :animationFactorySpriteScaleUtil (JR/scall 'AnimationFactorySpriteScaleUtil :jm_getInstance_0))
     (JR/fset this :scaleProperties (JR/sget 'ScaleProperties "instance"))

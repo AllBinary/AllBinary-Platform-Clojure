@@ -23,15 +23,17 @@
 (defn jstatic_NULL_CUSTOM_POINT [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_CUSTOM_POINT)
 (defn jstatic_set_NULL_CUSTOM_POINT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_CUSTOM_POINT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_CUSTOM_POINT (CustomGPoint/jnew_3 0 0 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :cx 0)
-  (JR/fset this :cy 0)
-  (JR/fset this :cz 0)
+  (JR/fdefault this :cx 0)
+  (JR/fdefault this :cy 0)
+  (JR/fdefault this :cz 0)
   this)
 
     

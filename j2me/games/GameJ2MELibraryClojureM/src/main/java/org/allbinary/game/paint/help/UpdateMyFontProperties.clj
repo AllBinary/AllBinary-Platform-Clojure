@@ -20,18 +20,20 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :actionStringArray nil)
-  (JR/fset this :keymappingBeginWidthArray nil)
-  (JR/fset this :actionStringDeltaXArray nil)
-  (JR/fset this :inputDeltaXArray nil)
-  (JR/fset this :sepArray nil)
-  (JR/fset this :sepWidthArray nil)
-  (JR/fset this :charHeight 0)
+  (JR/fdefault this :actionStringArray nil)
+  (JR/fdefault this :keymappingBeginWidthArray nil)
+  (JR/fdefault this :actionStringDeltaXArray nil)
+  (JR/fdefault this :inputDeltaXArray nil)
+  (JR/fdefault this :sepArray nil)
+  (JR/fdefault this :sepWidthArray nil)
+  (JR/fdefault this :charHeight 0)
     (JR/fset this :actionStringArray (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_getArrayInstance_0))
     (JR/fset this :keymappingBeginWidthArray (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY))
     (JR/fset this :actionStringDeltaXArray (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY))

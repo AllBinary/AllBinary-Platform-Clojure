@@ -23,10 +23,12 @@
 (defn jstatic_GAME_PERSISTANCE [] (JR/ensure-init jclinit-state jclinit) @jsv_GAME_PERSISTANCE)
 (defn jstatic_set_GAME_PERSISTANCE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_GAME_PERSISTANCE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_GAME_PERSISTANCE (GameConfigurationPersistanceSingleton/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

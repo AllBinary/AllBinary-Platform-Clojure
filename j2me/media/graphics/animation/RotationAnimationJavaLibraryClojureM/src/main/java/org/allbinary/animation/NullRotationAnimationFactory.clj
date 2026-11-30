@@ -23,14 +23,16 @@
 (defn jstatic_NULL_ROTATION_ANIMATION_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ROTATION_ANIMATION_FACTORY)
 (defn jstatic_set_NULL_ROTATION_ANIMATION_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ROTATION_ANIMATION_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ROTATION_ANIMATION_FACTORY (NullRotationAnimationFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NULL_ROTATION_ANIMATION_ARRAY nil)
-  (JR/fset this :NULL_ANIMATION nil)
+  (JR/fdefault this :NULL_ROTATION_ANIMATION_ARRAY nil)
+  (JR/fdefault this :NULL_ANIMATION nil)
     (JR/fset this :NULL_ROTATION_ANIMATION_ARRAY (JR/anew "Object" 1 0))
     (JR/fset this :NULL_ANIMATION (NullRotationAnimation2/jnew_0))
   this)

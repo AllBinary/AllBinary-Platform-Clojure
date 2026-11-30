@@ -29,27 +29,29 @@
 (defn jstatic_MORE_THAN_TWO_IN_LIST_AND [] (JR/ensure-init jclinit-state jclinit) @jsv_MORE_THAN_TWO_IN_LIST_AND)
 (defn jstatic_set_MORE_THAN_TWO_IN_LIST_AND [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_MORE_THAN_TWO_IN_LIST_AND v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_AND " and ")
     (reset! jsv_SEP ", ")
     (reset! jsv_MORE_THAN_TWO_IN_LIST_AND ", and ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :commonSeps nil)
-  (JR/fset this :stringUtil nil)
-  (JR/fset this :basicColorFactory nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :EMPTY_STRING nil)
-  (JR/fset this :gameInputMappingArray nil)
-  (JR/fset this :keyMappingArray nil)
-  (JR/fset this :actionBasicColor nil)
-  (JR/fset this :inputBasicColorArray nil)
-  (JR/fset this :selectedBasicColor nil)
-  (JR/fset this :updateMyFontProperties nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :commonSeps nil)
+  (JR/fdefault this :stringUtil nil)
+  (JR/fdefault this :basicColorFactory nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :EMPTY_STRING nil)
+  (JR/fdefault this :gameInputMappingArray nil)
+  (JR/fdefault this :keyMappingArray nil)
+  (JR/fdefault this :actionBasicColor nil)
+  (JR/fdefault this :inputBasicColorArray nil)
+  (JR/fdefault this :selectedBasicColor nil)
+  (JR/fdefault this :updateMyFontProperties nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))

@@ -23,15 +23,17 @@
 (defn jstatic_NULL_COMBAT_BEHAVIOR [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_COMBAT_BEHAVIOR)
 (defn jstatic_set_NULL_COMBAT_BEHAVIOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_COMBAT_BEHAVIOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COMBAT_BEHAVIOR (CombatBaseBehavior/jnew_2 (JR/scall 'DamageableBaseBehavior :jm_getInstance_0) (JR/scall 'DestroyableBaseBehavior :jm_getInstance_0)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :damageableBaseBehavior nil)
-  (JR/fset this :destroyableBaseBehavior nil)
-  (JR/fset this :readyForExplosion false)
+  (JR/fdefault this :damageableBaseBehavior nil)
+  (JR/fdefault this :destroyableBaseBehavior nil)
+  (JR/fdefault this :readyForExplosion false)
   this)
 
     

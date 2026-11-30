@@ -23,10 +23,12 @@
 (defn jstatic_NULL_EMULATOR_VIEW [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_EMULATOR_VIEW)
 (defn jstatic_set_NULL_EMULATOR_VIEW [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_EMULATOR_VIEW v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_EMULATOR_VIEW (NullEmulatorView/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

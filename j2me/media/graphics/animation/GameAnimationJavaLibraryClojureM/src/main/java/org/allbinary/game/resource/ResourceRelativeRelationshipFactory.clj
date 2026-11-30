@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicArrayListUtil nil)
-  (JR/fset this :hashtable nil)
-  (JR/fset this :initialized false)
+  (JR/fdefault this :basicArrayListUtil nil)
+  (JR/fdefault this :hashtable nil)
+  (JR/fdefault this :initialized false)
     (JR/fset this :basicArrayListUtil (JR/scall 'BasicArrayListUtil :jm_getInstance_0))
     (JR/fset this :hashtable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
   this)

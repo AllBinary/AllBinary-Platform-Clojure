@@ -35,7 +35,7 @@
 (defn jstatic_GET_SELECTED_INDEX [] (JR/ensure-init jclinit-state jclinit) @jsv_GET_SELECTED_INDEX)
 (defn jstatic_set_GET_SELECTED_INDEX [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_GET_SELECTED_INDEX v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_SCROLL_SELECTION_FORM (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     (reset! jsv_NULL_SCROLL_SELECTION_HORIZONTAL_FORM (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
@@ -44,15 +44,17 @@
     (reset! jsv_GET_SELECTED_INDEX "getSelectedIndexForPoint")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :rectangleCollisionUtil nil)
-  (JR/fset this :border 0)
-  (JR/fset this :halfBorder 0)
-  (JR/fset this :buttonBasicColor nil)
-  (JR/fset this :scrollSelectionFormFormTypeItemIndexPaintable nil)
-  (JR/fset this :formTypeItemIndexDx nil)
-  (JR/fset this :paintable nil)
-  (JR/fset this :adjustedExtraBorder 0)
+  (JR/fdefault this :rectangleCollisionUtil nil)
+  (JR/fdefault this :border 0)
+  (JR/fdefault this :halfBorder 0)
+  (JR/fdefault this :buttonBasicColor nil)
+  (JR/fdefault this :scrollSelectionFormFormTypeItemIndexPaintable nil)
+  (JR/fdefault this :formTypeItemIndexDx nil)
+  (JR/fdefault this :paintable nil)
+  (JR/fdefault this :adjustedExtraBorder 0)
     (JR/fset this :rectangleCollisionUtil (JR/scall 'RectangleCollisionUtil :jm_getInstance_0))
     (JR/fset this :scrollSelectionFormFormTypeItemIndexPaintable (JR/scall 'ItemIndexPaintable :jm_getInstance_0))
     (JR/fset this :formTypeItemIndexDx (JR/scall 'ItemIndexDx :jm_getInstance_0))

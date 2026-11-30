@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (AnimationFactorySpriteScaleUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :imageCache nil)
-  (JR/fset this :imageScaleUtil nil)
-  (JR/fset this :openGLUtil nil)
-  (JR/fset this :j2seMath nil)
-  (JR/fset this :openGLESImageExclusionUtil nil)
+  (JR/fdefault this :imageCache nil)
+  (JR/fdefault this :imageScaleUtil nil)
+  (JR/fdefault this :openGLUtil nil)
+  (JR/fdefault this :j2seMath nil)
+  (JR/fdefault this :openGLESImageExclusionUtil nil)
     (JR/fset this :imageCache (JR/scall 'ImageCacheFactory :jm_getInstance_0))
     (JR/fset this :imageScaleUtil (JR/scall 'ImageScaleUtil :jm_getInstance_0))
     (JR/fset this :openGLUtil (JR/scall 'OpenGLUtil :jm_getInstance_0))

@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PlayerStateUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :UNREALIZED nil)
-  (JR/fset this :REALIZED nil)
-  (JR/fset this :PREFETCHED nil)
-  (JR/fset this :STARTED nil)
-  (JR/fset this :CLOSED nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :UNREALIZED nil)
+  (JR/fdefault this :REALIZED nil)
+  (JR/fdefault this :PREFETCHED nil)
+  (JR/fdefault this :STARTED nil)
+  (JR/fdefault this :CLOSED nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :UNREALIZED "UNREALIZED")
     (JR/fset this :REALIZED "REALIZED")

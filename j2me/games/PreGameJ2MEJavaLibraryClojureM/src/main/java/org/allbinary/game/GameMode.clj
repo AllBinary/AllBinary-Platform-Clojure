@@ -29,15 +29,17 @@
 (defn jstatic_CLIENT [] (JR/ensure-init jclinit-state jclinit) @jsv_CLIENT)
 (defn jstatic_set_CLIENT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CLIENT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NONE (GameMode/jnew_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING)))
     (reset! jsv_SERVER (GameMode/jnew_1 "Server"))
     (reset! jsv_CLIENT (GameMode/jnew_1 "Client"))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :name nil)
+  (JR/fdefault this :name nil)
     (JR/fset this :name (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
   this)
 

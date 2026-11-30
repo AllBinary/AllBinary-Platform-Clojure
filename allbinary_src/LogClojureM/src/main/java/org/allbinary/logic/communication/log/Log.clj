@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logFormatUtil nil)
-  (JR/fset this :specialMessage nil)
-  (JR/fset this :anyType nil)
-  (JR/fset this :functionName nil)
-  (JR/fset this :exception nil)
+  (JR/fdefault this :logFormatUtil nil)
+  (JR/fdefault this :specialMessage nil)
+  (JR/fdefault this :anyType nil)
+  (JR/fdefault this :functionName nil)
+  (JR/fdefault this :exception nil)
     (JR/fset this :logFormatUtil (JR/scall 'LogFormatUtil :jm_getInstance_0))
   this)
 

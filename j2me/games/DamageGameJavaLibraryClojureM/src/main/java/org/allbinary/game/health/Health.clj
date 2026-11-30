@@ -32,7 +32,7 @@
 (defn jstatic_MAX_HEALTH_LABEL [] (JR/ensure-init jclinit-state jclinit) @jsv_MAX_HEALTH_LABEL)
 (defn jstatic_set_MAX_HEALTH_LABEL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_MAX_HEALTH_LABEL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_HEALTH (Health/jnew_1 0))
     (reset! jsv_NAME "Health Resource")
@@ -40,10 +40,12 @@
     (reset! jsv_MAX_HEALTH_LABEL " Max: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :health 0)
-  (JR/fset this :maxHealth 0)
-  (JR/fset this :healthListenerInterface nil)
+  (JR/fdefault this :health 0)
+  (JR/fdefault this :maxHealth 0)
+  (JR/fdefault this :healthListenerInterface nil)
     (JR/fset this :healthListenerInterface (JR/sget 'NullHealthListener "NULL_HEALTH_LISTENER"))
   this)
 

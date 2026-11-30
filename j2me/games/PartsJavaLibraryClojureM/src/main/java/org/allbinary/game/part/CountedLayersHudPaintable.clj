@@ -23,20 +23,22 @@
 (defn jstatic_XXStringWidth [] (JR/ensure-init jclinit-state jclinit) @jsv_XXStringWidth)
 (defn jstatic_set_XXStringWidth [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_XXStringWidth v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_XXStringWidth 0)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :partInterfaceArray nil)
-  (JR/fset this :countedTotalStringColor 0)
-  (JR/fset this :countedPartsBorder 0)
-  (JR/fset this :startIndex 0)
-  (JR/fset this :dropSize 0)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :height 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :partInterfaceArray nil)
+  (JR/fdefault this :countedTotalStringColor 0)
+  (JR/fdefault this :countedPartsBorder 0)
+  (JR/fdefault this :startIndex 0)
+  (JR/fdefault this :dropSize 0)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :height 0)
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
   this)

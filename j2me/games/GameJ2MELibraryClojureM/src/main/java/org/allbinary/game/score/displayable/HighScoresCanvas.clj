@@ -23,23 +23,25 @@
 (defn jstatic_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_NAME)
 (defn jstatic_set_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NAME "HighScoresCanvas")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :paintable nil)
-  (JR/fset this :highScoreCommandsFactory nil)
-  (JR/fset this :waitPaintable nil)
-  (JR/fset this :highScoresPaintable nil)
-  (JR/fset this :highScoresFactoryInterface nil)
-  (JR/fset this :colorFillPaintable nil)
-  (JR/fset this :highScoresHelper nil)
-  (JR/fset this :gameInfo nil)
-  (JR/fset this :highScoresCanvasInputProcessor nil)
-  (JR/fset this :currentCommand nil)
-  (JR/fset this :hasPainted false)
+  (JR/fdefault this :paintable nil)
+  (JR/fdefault this :highScoreCommandsFactory nil)
+  (JR/fdefault this :waitPaintable nil)
+  (JR/fdefault this :highScoresPaintable nil)
+  (JR/fdefault this :highScoresFactoryInterface nil)
+  (JR/fdefault this :colorFillPaintable nil)
+  (JR/fdefault this :highScoresHelper nil)
+  (JR/fdefault this :gameInfo nil)
+  (JR/fdefault this :highScoresCanvasInputProcessor nil)
+  (JR/fdefault this :currentCommand nil)
+  (JR/fdefault this :hasPainted false)
     (JR/fset this :paintable (JR/scall 'NullPaintable :jm_getInstance_0))
     (JR/fset this :highScoreCommandsFactory (JR/scall 'HighScoreCommandsFactory :jm_getInstance_0))
     (JR/fset this :waitPaintable (SimpleTextPaintable/jnew_2 (JR/fget (JR/fget this :commonStrings) :PLEASE_WAIT_FOR_SERVER) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)))

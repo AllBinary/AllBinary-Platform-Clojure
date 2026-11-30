@@ -23,13 +23,15 @@
 (defn jstatic_FORM [] (JR/ensure-init jclinit-state jclinit) @jsv_FORM)
 (defn jstatic_set_FORM [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_FORM v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_FORM (JR/scall 'CommandForm :jm_getNullCommandForm_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :meUtil nil)
+  (JR/fdefault this :meUtil nil)
     (JR/fset this :meUtil (JR/scall 'MIDPUtil :jm_getInstance_0))
   this)
 

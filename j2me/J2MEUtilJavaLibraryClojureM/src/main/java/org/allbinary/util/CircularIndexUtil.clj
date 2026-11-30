@@ -23,15 +23,17 @@
 (defn jstatic_NULL_CIRCULAR_INDEX_UTIL [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_CIRCULAR_INDEX_UTIL)
 (defn jstatic_set_NULL_CIRCULAR_INDEX_UTIL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_CIRCULAR_INDEX_UTIL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_CIRCULAR_INDEX_UTIL (CircularIndexUtil/jnew_2 0 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :index 0)
-  (JR/fset this :lastIndex 0)
-  (JR/fset this :size 0)
+  (JR/fdefault this :index 0)
+  (JR/fdefault this :lastIndex 0)
+  (JR/fdefault this :size 0)
     (JR/fset this :index 0)
     (JR/fset this :lastIndex 0)
     (JR/fset this :size 0)

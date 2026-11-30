@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :newLine nil)
-  (JR/fset this :tempLine nil)
-  (JR/fset this :line nil)
+  (JR/fdefault this :newLine nil)
+  (JR/fdefault this :tempLine nil)
+  (JR/fdefault this :line nil)
     (JR/fset this :newLine (JR/anew "INT" 2 2 2))
     (JR/fset this :tempLine (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY_ARRAY))
     (JR/fset this :line (JR/anew "INT" 2 2 2))

@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :layerInterface nil)
-  (JR/fset this :animationInterfaceArray nil)
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :dx 0)
-  (JR/fset this :dy 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :layerInterface nil)
+  (JR/fdefault this :animationInterfaceArray nil)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :dx 0)
+  (JR/fdefault this :dy 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 

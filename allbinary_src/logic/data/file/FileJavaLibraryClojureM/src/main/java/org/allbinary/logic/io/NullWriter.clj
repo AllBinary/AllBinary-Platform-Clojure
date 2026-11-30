@@ -23,10 +23,12 @@
 (defn jstatic_NULL_WRITER [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_WRITER)
 (defn jstatic_set_NULL_WRITER [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_WRITER v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_WRITER (NullWriter/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -39,22 +41,30 @@
   (let [o (JR/alloc 'NullWriter)] (jinit_0 o) o))
 
     
-(defn jm_write_1 [this p_c]
+(defn jm_write_1_oI [this p_c]
   (let [ l_c (volatile! p_c)]
         nil))
 
+(declare jm_write_1_oI jm_write_1_oLjava_lang_String_)
+(defn jm_write_1 [& jargs]
+  (JR/overload "jm_write_1" [["I" jm_write_1_oI]["Ljava/lang/String;" jm_write_1_oLjava_lang_String_]] (rest jargs) jargs))
+
     
-(defn jm_write_3 [this p_cbuf p_off p_len]
+(defn jm_write_3_oACII [this p_cbuf p_off p_len]
   (let [ l_cbuf (volatile! p_cbuf) l_off (volatile! p_off) l_len (volatile! p_len)]
         nil))
 
+(declare jm_write_3_oACII jm_write_3_oLjava_lang_String_II)
+(defn jm_write_3 [& jargs]
+  (JR/overload "jm_write_3" [["[CII" jm_write_3_oACII]["Ljava/lang/String;II" jm_write_3_oLjava_lang_String_II]] (rest jargs) jargs))
+
     
-(defn jm_write_1 [this p_str]
+(defn jm_write_1_oLjava_lang_String_ [this p_str]
   (let [ l_str (volatile! p_str)]
         nil))
 
     
-(defn jm_write_3 [this p_str p_off p_len]
+(defn jm_write_3_oLjava_lang_String_II [this p_str p_off p_len]
   (let [ l_str (volatile! p_str) l_off (volatile! p_off) l_len (volatile! p_len)]
         nil))
 

@@ -23,10 +23,12 @@
 (defn jstatic_NO_SPECIAL_GAME_INPUT [] (JR/ensure-init jclinit-state jclinit) @jsv_NO_SPECIAL_GAME_INPUT)
 (defn jstatic_set_NO_SPECIAL_GAME_INPUT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NO_SPECIAL_GAME_INPUT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NO_SPECIAL_GAME_INPUT (SpecialGameInput/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :startTime 0)
-  (JR/fset this :elapsedTimeAtPause 0)
-  (JR/fset this :delay 0)
+  (JR/fdefault this :startTime 0)
+  (JR/fdefault this :elapsedTimeAtPause 0)
+  (JR/fdefault this :delay 0)
     (JR/fset this :startTime (unchecked-int (unchecked-negate (JR/c2i 1))))
     (JR/fset this :elapsedTimeAtPause java.lang.Long/MIN_VALUE)
   this)

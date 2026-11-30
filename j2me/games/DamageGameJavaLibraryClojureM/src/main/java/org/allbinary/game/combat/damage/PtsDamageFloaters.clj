@@ -23,20 +23,22 @@
 (defn jstatic_basicColorArrayIndexer [] (JR/ensure-init jclinit-state jclinit) @jsv_basicColorArrayIndexer)
 (defn jstatic_set_basicColorArrayIndexer [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_basicColorArrayIndexer v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_basicColorArrayIndexer (BasicColorArrayIndexer/jnew_1 (JR/afrom "Object" 1 [(JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :RED) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :YELLOW) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLUE)])))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicSetColorUtil nil)
-  (JR/fset this :layerInterface nil)
-  (JR/fset this :lastDamage nil)
-  (JR/fset this :lastDamageString nil)
-  (JR/fset this :lastDamageStringSizeArray nil)
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :primitiveLongUtil nil)
-  (JR/fset this :myRandomFactory nil)
+  (JR/fdefault this :basicSetColorUtil nil)
+  (JR/fdefault this :layerInterface nil)
+  (JR/fdefault this :lastDamage nil)
+  (JR/fdefault this :lastDamageString nil)
+  (JR/fdefault this :lastDamageStringSizeArray nil)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :primitiveLongUtil nil)
+  (JR/fdefault this :myRandomFactory nil)
     (JR/fset this :basicSetColorUtil (JR/scall 'BasicColorSetUtil :jm_getInstance_0))
     (JR/fset this :lastDamage (JR/anew "INT" 1 5))
     (JR/fset this :lastDamageString (JR/anew "CHAR" 2 5 0))

@@ -23,24 +23,26 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (OperatingSystems/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :LINUX nil)
-  (JR/fset this :WINDOWS nil)
-  (JR/fset this :SOLARIS nil)
-  (JR/fset this :WINDOWS2000 nil)
-  (JR/fset this :WINDOWS_NT nil)
-  (JR/fset this :WINDOWS_10 nil)
-  (JR/fset this :WINDOWS_11 nil)
-  (JR/fset this :WINDOWS_VISTA nil)
-  (JR/fset this :WINDOWS_XP nil)
-  (JR/fset this :ANDROID nil)
-  (JR/fset this :HARMONY nil)
-  (JR/fset this :unknownSpecificOSAllowed false)
+  (JR/fdefault this :LINUX nil)
+  (JR/fdefault this :WINDOWS nil)
+  (JR/fdefault this :SOLARIS nil)
+  (JR/fdefault this :WINDOWS2000 nil)
+  (JR/fdefault this :WINDOWS_NT nil)
+  (JR/fdefault this :WINDOWS_10 nil)
+  (JR/fdefault this :WINDOWS_11 nil)
+  (JR/fdefault this :WINDOWS_VISTA nil)
+  (JR/fdefault this :WINDOWS_XP nil)
+  (JR/fdefault this :ANDROID nil)
+  (JR/fdefault this :HARMONY nil)
+  (JR/fdefault this :unknownSpecificOSAllowed false)
     (JR/fset this :LINUX "Linux")
     (JR/fset this :WINDOWS "Windows")
     (JR/fset this :SOLARIS "Solaris")

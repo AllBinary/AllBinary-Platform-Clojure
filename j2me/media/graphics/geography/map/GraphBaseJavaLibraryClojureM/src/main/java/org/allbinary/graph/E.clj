@@ -11,10 +11,12 @@
 (defn jstatic_e [] (JR/ensure-init jclinit-state jclinit) @jsv_e)
 (defn jstatic_set_e [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_e v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_e (E/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

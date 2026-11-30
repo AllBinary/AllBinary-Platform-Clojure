@@ -20,19 +20,21 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :moveForSmallScreen false)
-  (JR/fset this :updateMyFontProcessor nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :processor nil)
-  (JR/fset this :preItemIndexDx nil)
-  (JR/fset this :dx 0)
-  (JR/fset this :dy 0)
-  (JR/fset this :maxWidth 0)
+  (JR/fdefault this :moveForSmallScreen false)
+  (JR/fdefault this :updateMyFontProcessor nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :processor nil)
+  (JR/fdefault this :preItemIndexDx nil)
+  (JR/fdefault this :dx 0)
+  (JR/fdefault this :dy 0)
+  (JR/fdefault this :maxWidth 0)
     (JR/fset this :updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))
     (JR/fset this :processor (JR/scall 'Processor :jm_getInstance_0))
@@ -82,7 +84,7 @@
     
 (defn jm_processTempHorizontalForm_0 [this]
   (let []
-        (JR/fset this :dx (+ (- (JR/fget this :x) 30) (JR/ishr (JR/invoke (JR/fget this :rectangle) :jm_getWidth_0) 1)))
+        (JR/fset this :dx (JR/add (- (JR/fget this :x) 30) (JR/ishr (JR/invoke (JR/fget this :rectangle) :jm_getWidth_0) 1)))
         (JR/fset this :dy (JR/fget this :y))))
 
     
@@ -94,9 +96,9 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_item (JR/invoke this :jm_get_1 @l_index))
-            (vreset! l_totalWidth (unchecked-int (unchecked-add @l_totalWidth (+ (JR/invoke @l_item :jm_getMinimumWidth_0) (JR/fget this :border)))))))
-        (JR/fset this :dx (- (+ (JR/fget this :x) (JR/ishr (JR/invoke (JR/fget this :rectangle) :jm_getWidth_0) 1)) (JR/ishr @l_totalWidth 1)))
-        (JR/fset this :dy (+ (JR/fget this :y) (JR/ishr (JR/invoke (JR/fget this :rectangle) :jm_getHeight_0) 1)))
+            (vreset! l_totalWidth (unchecked-int (unchecked-add @l_totalWidth (JR/add (JR/invoke @l_item :jm_getMinimumWidth_0) (JR/fget this :border)))))))
+        (JR/fset this :dx (- (JR/add (JR/fget this :x) (JR/ishr (JR/invoke (JR/fget this :rectangle) :jm_getWidth_0) 1)) (JR/ishr @l_totalWidth 1)))
+        (JR/fset this :dy (JR/add (JR/fget this :y) (JR/ishr (JR/invoke (JR/fget this :rectangle) :jm_getHeight_0) 1)))
         (if (JR/fget this :moveForSmallScreen)
             (do
             (vreset! l_maxTitleHeight 175)
@@ -116,11 +118,11 @@
             (if (< (JR/fget this :maxWidth) (JR/invoke @l_item2 :jm_getMinimumWidth_0))
                 (do
                 (JR/fset this :maxWidth (JR/invoke @l_item2 :jm_getMinimumWidth_0))))
-            (vreset! l_totalHeight (unchecked-int (unchecked-add @l_totalHeight (+ (JR/invoke @l_item2 :jm_getMinimumHeight_0) (JR/fget this :border)))))))
+            (vreset! l_totalHeight (unchecked-int (unchecked-add @l_totalHeight (JR/add (JR/invoke @l_item2 :jm_getMinimumHeight_0) (JR/fget this :border)))))))
         (JR/fset this :dx (JR/idiv (unchecked-int (unchecked-subtract (JR/invoke (JR/fget this :rectangle) :jm_getWidth_0) (JR/fget this :maxWidth))) 2))
         (if (> (JR/invoke this :jm_size_0) 0)
             (do
-            (JR/fset this :dy (+ (JR/fget this :y) (JR/idiv (unchecked-int (unchecked-subtract (JR/invoke (JR/fget this :rectangle) :jm_getHeight_0) @l_totalHeight)) 2)))
+            (JR/fset this :dy (JR/add (JR/fget this :y) (JR/idiv (unchecked-int (unchecked-subtract (JR/invoke (JR/fget this :rectangle) :jm_getHeight_0) @l_totalHeight)) 2)))
             (if (JR/fget this :moveForSmallScreen)
                 (do
                 (vreset! l_maxTitleHeight 175)
@@ -143,7 +145,7 @@
     
 (defn jm_getXVerticalForm_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
-        (+ (JR/invoke this :jm_getDiffX_1 @l_item) (JR/fget this :halfBorder))))
+        (JR/add (JR/invoke this :jm_getDiffX_1 @l_item) (JR/fget this :halfBorder))))
 
     
 (defn jm_getDiffX_1 [this p_item]

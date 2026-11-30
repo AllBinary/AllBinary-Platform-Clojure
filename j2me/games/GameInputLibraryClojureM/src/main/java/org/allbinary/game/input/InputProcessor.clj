@@ -20,12 +20,14 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameInputStrings nil)
+  (JR/fdefault this :gameInputStrings nil)
     (JR/fset this :gameInputStrings (JR/scall 'GameInputStrings :jm_getInstance_0))
   this)
 

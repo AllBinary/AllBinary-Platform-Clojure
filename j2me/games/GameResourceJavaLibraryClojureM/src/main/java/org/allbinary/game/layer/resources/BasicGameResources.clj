@@ -23,15 +23,17 @@
 (defn jstatic_stringBuffer [] (JR/ensure-init jclinit-state jclinit) @jsv_stringBuffer)
 (defn jstatic_set_stringBuffer [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_stringBuffer v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_stringBuffer (StringMaker/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :RESOURCE nil)
-  (JR/fset this :RESOURCE_DESTROY nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :RESOURCE nil)
+  (JR/fdefault this :RESOURCE_DESTROY nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :RESOURCE (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :RESOURCE_DESTROY (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))

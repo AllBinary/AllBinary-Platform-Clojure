@@ -23,18 +23,20 @@
 (defn jstatic_INCREMENT [] (JR/ensure-init jclinit-state jclinit) @jsv_INCREMENT)
 (defn jstatic_set_INCREMENT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_INCREMENT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_INCREMENT "Inc: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :angleIncrement 0)
-  (JR/fset this :DOWN_FRAME nil)
-  (JR/fset this :UP_FRAME nil)
-  (JR/fset this :LEFT_FRAME nil)
-  (JR/fset this :RIGHT_FRAME nil)
-  (JR/fset this :frameUtil nil)
+  (JR/fdefault this :angleIncrement 0)
+  (JR/fdefault this :DOWN_FRAME nil)
+  (JR/fdefault this :UP_FRAME nil)
+  (JR/fdefault this :LEFT_FRAME nil)
+  (JR/fdefault this :RIGHT_FRAME nil)
+  (JR/fdefault this :frameUtil nil)
     (JR/fset this :frameUtil (JR/scall 'FrameUtil :jm_getInstance_0))
   this)
 

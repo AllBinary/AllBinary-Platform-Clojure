@@ -23,21 +23,23 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LogConfigTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NO_DESCRIPTION nil)
-  (JR/fset this :OS nil)
-  (JR/fset this :FACTORYERROR nil)
-  (JR/fset this :FILE nil)
-  (JR/fset this :FILEERROR nil)
-  (JR/fset this :IDLOGGING nil)
-  (JR/fset this :REPLACE nil)
-  (JR/fset this :REPLACE_INFO nil)
-  (JR/fset this :REPLACEERROR nil)
+  (JR/fdefault this :NO_DESCRIPTION nil)
+  (JR/fdefault this :OS nil)
+  (JR/fdefault this :FACTORYERROR nil)
+  (JR/fdefault this :FILE nil)
+  (JR/fdefault this :FILEERROR nil)
+  (JR/fdefault this :IDLOGGING nil)
+  (JR/fdefault this :REPLACE nil)
+  (JR/fdefault this :REPLACE_INFO nil)
+  (JR/fdefault this :REPLACEERROR nil)
     (JR/fset this :NO_DESCRIPTION "No Description")
     (JR/fset this :OS (LogConfigType/jnew_2 "Operating System" (JR/fget this :NO_DESCRIPTION)))
     (JR/fset this :FACTORYERROR (LogConfigType/jnew_2 "Factory Error" (JR/fget this :NO_DESCRIPTION)))

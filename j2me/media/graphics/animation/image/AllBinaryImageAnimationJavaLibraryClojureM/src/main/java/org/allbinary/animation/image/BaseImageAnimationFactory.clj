@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :animationFactoryImageScaleUtil nil)
-  (JR/fset this :image nil)
-  (JR/fset this :animationBehaviorFactory nil)
-  (JR/fset this :sequenceArray nil)
-  (JR/fset this :animationFactoryInitializationVisitor nil)
-  (JR/fset this :scaleProperties nil)
+  (JR/fdefault this :animationFactoryImageScaleUtil nil)
+  (JR/fdefault this :image nil)
+  (JR/fdefault this :animationBehaviorFactory nil)
+  (JR/fdefault this :sequenceArray nil)
+  (JR/fdefault this :animationFactoryInitializationVisitor nil)
+  (JR/fdefault this :scaleProperties nil)
     (JR/fset this :animationFactoryImageScaleUtil (JR/scall 'AnimationFactoryImageScaleUtil :jm_getInstance_0))
     (JR/fset this :scaleProperties (JR/sget 'ScaleProperties "instance"))
   this)

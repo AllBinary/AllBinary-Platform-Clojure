@@ -23,20 +23,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (TouchScreenTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
   this)
-
-(defn jinit_0 [this]
-  nil
-  (jinitfields this))
-
-(defn jnew_0 []
-  (let [o (JR/alloc 'TouchScreenTypeFactory)] (jinit_0 o) o))
 
     
 (defn jm_getInstance_0 []
@@ -44,10 +39,15 @@
         (TouchScreenTypeFactory/jstatic_instance)))
 
     
-(defn jm_TouchScreenTypeFactory_0 [this]
+(defn jinit_0 [this]
   (let [ l_touchScreenFactory (volatile! nil)]
+    nil (jinitfields this)
         (vreset! l_touchScreenFactory (JR/scall 'TouchScreenFactory :jm_getInstance_0))
-        (JR/invoke @l_touchScreenFactory :jm_setTouch_1 false)))
+        (JR/invoke @l_touchScreenFactory :jm_setTouch_1 false))
+  this)
+
+(defn jnew_0 []
+  (let [o (JR/alloc 'TouchScreenTypeFactory)] (jinit_0 o) o))
 
 
 

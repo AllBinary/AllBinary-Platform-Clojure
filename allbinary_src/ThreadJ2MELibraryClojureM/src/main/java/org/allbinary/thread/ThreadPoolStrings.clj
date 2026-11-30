@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ThreadPoolStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ADD_TASK nil)
-  (JR/fset this :START_TASK nil)
-  (JR/fset this :COMPLETE_TASK nil)
+  (JR/fdefault this :ADD_TASK nil)
+  (JR/fdefault this :START_TASK nil)
+  (JR/fdefault this :COMPLETE_TASK nil)
     (JR/fset this :ADD_TASK "addTask")
     (JR/fset this :START_TASK "Started Task: ")
     (JR/fset this :COMPLETE_TASK "Completed Task: ")

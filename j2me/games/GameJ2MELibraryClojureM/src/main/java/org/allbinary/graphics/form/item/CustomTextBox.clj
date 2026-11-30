@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :textFieldItem nil)
-  (JR/fset this :inputFactory nil)
+  (JR/fdefault this :textFieldItem nil)
+  (JR/fdefault this :inputFactory nil)
     (JR/fset this :inputFactory (JR/scall 'InputFactory :jm_getInstance_0))
   this)
 

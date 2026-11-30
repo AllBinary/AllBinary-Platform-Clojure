@@ -23,10 +23,12 @@
 (defn jstatic_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_NAME)
 (defn jstatic_set_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NAME "FallingPickupLayer")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -43,7 +45,7 @@
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
-        (JR/invoke this :jm_setPosition_3 (JR/fget this :x) (+ (JR/fget this :y) 1) (JR/fget this :z))))
+        (JR/invoke this :jm_setPosition_3 (JR/fget this :x) (JR/add (JR/fget this :y) 1) (JR/fget this :z))))
 
     
 (defn jm_implmentsTickableInterface_0 [this]

@@ -23,16 +23,18 @@
 (defn jstatic_INPUT_PROBABILITY [] (JR/ensure-init jclinit-state jclinit) @jsv_INPUT_PROBABILITY)
 (defn jstatic_set_INPUT_PROBABILITY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_INPUT_PROBABILITY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_INPUT_PROBABILITY (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :likelyhoodIntegerArray nil)
-  (JR/fset this :repeatLikelyhoodIntegerArray nil)
-  (JR/fset this :max 0)
-  (JR/fset this :timeDelayHelper nil)
+  (JR/fdefault this :likelyhoodIntegerArray nil)
+  (JR/fdefault this :repeatLikelyhoodIntegerArray nil)
+  (JR/fdefault this :max 0)
+  (JR/fdefault this :timeDelayHelper nil)
   this)
 
     

@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :imageArray nil)
-  (JR/fset this :totalFrames 0)
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :anchor 0)
+  (JR/fdefault this :imageArray nil)
+  (JR/fdefault this :totalFrames 0)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :anchor 0)
     (JR/fset this :imageArray (JR/sget 'NullImage "NULL_IMAGE_ARRAY"))
     (JR/fset this :circularIndexUtil (JR/sget 'CircularIndexUtil "NULL_CIRCULAR_INDEX_UTIL"))
     (JR/fset this :anchor (JR/sget 'Anchor "TOP_LEFT"))

@@ -23,10 +23,12 @@
 (defn jstatic_NULL_MULTIPLAYER_BEHAVIOR [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_MULTIPLAYER_BEHAVIOR)
 (defn jstatic_set_NULL_MULTIPLAYER_BEHAVIOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_MULTIPLAYER_BEHAVIOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_MULTIPLAYER_BEHAVIOR (MultiplayerBehavior/jnew_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

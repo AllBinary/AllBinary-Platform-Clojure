@@ -24,15 +24,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (StdUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :EMPTY_VECTOR nil)
-  (JR/fset this :NULL_TABLE nil)
-  (JR/fset this :NULL_MAP nil)
+  (JR/fdefault this :EMPTY_VECTOR nil)
+  (JR/fdefault this :NULL_TABLE nil)
+  (JR/fdefault this :NULL_MAP nil)
     (JR/fset this :EMPTY_VECTOR (JR/invoke this :jm_createVector_0))
     (JR/fset this :NULL_TABLE (JR/invoke this :jm_createHashtable_0))
     (JR/fset this :NULL_MAP (JR/invoke this :jm_createHashMap_0))

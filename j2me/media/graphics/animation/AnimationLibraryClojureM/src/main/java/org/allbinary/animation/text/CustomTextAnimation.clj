@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :fontDebugFactory nil)
-  (JR/fset this :fontSize 0)
-  (JR/fset this :font nil)
-  (JR/fset this :lastText nil)
-  (JR/fset this :hasChanged false)
-  (JR/fset this :textWidth 0)
+  (JR/fdefault this :fontDebugFactory nil)
+  (JR/fdefault this :fontSize 0)
+  (JR/fdefault this :font nil)
+  (JR/fdefault this :lastText nil)
+  (JR/fdefault this :hasChanged false)
+  (JR/fdefault this :textWidth 0)
     (JR/fset this :fontDebugFactory (JR/scall 'FontDebugFactory :jm_getInstance_0))
     (JR/fset this :lastText (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :INIT_STRING))
     (JR/fset this :hasChanged true)

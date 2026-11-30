@@ -11,16 +11,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ScreenInfo/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SMALL_WIDTH 0)
-  (JR/fset this :SMALL_HEIGHT 0)
-  (JR/fset this :MEDIUM_WIDTH 0)
-  (JR/fset this :MEDIUM_HEIGHT 0)
+  (JR/fdefault this :SMALL_WIDTH 0)
+  (JR/fdefault this :SMALL_HEIGHT 0)
+  (JR/fdefault this :MEDIUM_WIDTH 0)
+  (JR/fdefault this :MEDIUM_HEIGHT 0)
     (JR/fset this :SMALL_WIDTH 320)
     (JR/fset this :SMALL_HEIGHT 240)
     (JR/fset this :MEDIUM_WIDTH 800)

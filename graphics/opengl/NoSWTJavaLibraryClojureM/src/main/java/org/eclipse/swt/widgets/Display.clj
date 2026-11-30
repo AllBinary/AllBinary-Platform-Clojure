@@ -17,12 +17,16 @@
 
 (JR/register 'Display nil '[])
 
+(JR/jni-fields 'Display "org/eclipse/swt/widgets/Display" nil [])
+
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

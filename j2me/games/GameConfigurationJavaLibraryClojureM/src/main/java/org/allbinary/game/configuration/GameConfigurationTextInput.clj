@@ -29,16 +29,18 @@
 (defn jstatic_SIMULATOR_PORT [] (JR/ensure-init jclinit-state jclinit) @jsv_SIMULATOR_PORT)
 (defn jstatic_set_SIMULATOR_PORT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SIMULATOR_PORT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_hashtable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
     (reset! jsv_SIMULATOR_IP (GameConfigurationTextInput/jnew_2 "IP: " "192.168.1.3"))
     (reset! jsv_SIMULATOR_PORT (GameConfigurationTextInput/jnew_2 "Port: " "8010"))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :label nil)
-  (JR/fset this :text nil)
+  (JR/fdefault this :label nil)
+  (JR/fdefault this :text nil)
     (JR/fset this :label (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :text (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
   this)

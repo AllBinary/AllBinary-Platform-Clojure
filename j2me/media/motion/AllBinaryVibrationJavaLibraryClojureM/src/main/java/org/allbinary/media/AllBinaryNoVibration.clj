@@ -23,10 +23,12 @@
 (defn jstatic_NO_VIBRATION [] (JR/ensure-init jclinit-state jclinit) @jsv_NO_VIBRATION)
 (defn jstatic_set_NO_VIBRATION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NO_VIBRATION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NO_VIBRATION (AllBinaryNoVibration/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

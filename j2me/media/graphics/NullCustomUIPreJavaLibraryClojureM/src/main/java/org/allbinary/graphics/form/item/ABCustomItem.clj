@@ -11,10 +11,12 @@
 (defn jstatic_NULL_CUSTOM_ITEM [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_CUSTOM_ITEM)
 (defn jstatic_set_NULL_CUSTOM_ITEM [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_CUSTOM_ITEM v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_CUSTOM_ITEM (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

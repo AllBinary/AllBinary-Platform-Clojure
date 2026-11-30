@@ -23,24 +23,26 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (OpenGLCapabilities/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :CUSTOM_GL_SURFACE_VIEW false)
-  (JR/fset this :VERSION_1_0 nil)
-  (JR/fset this :VERSION_1_1 nil)
-  (JR/fset this :VERSION_2_0 nil)
-  (JR/fset this :VERSION_3_0 nil)
-  (JR/fset this :VERSION_3_1 nil)
-  (JR/fset this :VERSION_3_2 nil)
-  (JR/fset this :VERSION_HIGHER_THAN_EXISTS nil)
-  (JR/fset this :glVersion nil)
-  (JR/fset this :shaderVersion 0)
-  (JR/fset this :glInstanceVersion nil)
-  (JR/fset this :maxTextureSize 0)
+  (JR/fdefault this :CUSTOM_GL_SURFACE_VIEW false)
+  (JR/fdefault this :VERSION_1_0 nil)
+  (JR/fdefault this :VERSION_1_1 nil)
+  (JR/fdefault this :VERSION_2_0 nil)
+  (JR/fdefault this :VERSION_3_0 nil)
+  (JR/fdefault this :VERSION_3_1 nil)
+  (JR/fdefault this :VERSION_3_2 nil)
+  (JR/fdefault this :VERSION_HIGHER_THAN_EXISTS nil)
+  (JR/fdefault this :glVersion nil)
+  (JR/fdefault this :shaderVersion 0)
+  (JR/fdefault this :glInstanceVersion nil)
+  (JR/fdefault this :maxTextureSize 0)
     (JR/fset this :CUSTOM_GL_SURFACE_VIEW true)
     (JR/fset this :VERSION_1_0 "1.0")
     (JR/fset this :VERSION_1_1 "1.1")

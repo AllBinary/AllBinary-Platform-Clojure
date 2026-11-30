@@ -23,14 +23,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (VectorMirrorGenerator/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :vectorAnimationUtil nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :vectorAnimationUtil nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :vectorAnimationUtil (JR/scall 'VectorAnimationUtil :jm_getInstance_0))
   this)
@@ -51,7 +53,7 @@
   (let [o (JR/alloc 'VectorMirrorGenerator)] (jinit_0 o) o))
 
     
-(defn jm_getInstance_2 [this p_points p_width]
+(defn jm_getInstance_2_oAAAII [this p_points p_width]
   (let [ l_points (volatile! p_points) l_width (volatile! p_width) l_pointFactory (volatile! nil) l_pointBasicArrayList (volatile! nil) l_nextPoints (volatile! nil) l_size2 (volatile! nil) l_size (volatile! nil) l_pointsBasicArrayList (volatile! nil) l_index (volatile! nil) l_frame (volatile! nil) l_newPoints (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_pointFactory (JR/scall 'PointFactory :jm_getInstance_0))
@@ -80,8 +82,12 @@
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :GET_INSTANCE) @l_e)
             (JR/jreturn (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY_ARRAY_ARRAY))) :else (throw jt))))))))
 
+(declare jm_getInstance_2_oAAAII jm_getInstance_2_oLorg_allbinary_util_BasicArrayList_I)
+(defn jm_getInstance_2 [& jargs]
+  (JR/overload "jm_getInstance_2" [["[[[II" jm_getInstance_2_oAAAII]["Lorg/allbinary/util/BasicArrayList;I" jm_getInstance_2_oLorg_allbinary_util_BasicArrayList_I]] (rest jargs) jargs))
+
     
-(defn jm_getInstance_2 [this p_pointBasicArrayList p_width]
+(defn jm_getInstance_2_oLorg_allbinary_util_BasicArrayList_I [this p_pointBasicArrayList p_width]
   (let [ l_pointBasicArrayList (volatile! p_pointBasicArrayList) l_width (volatile! p_width) l_graphicsPipe (volatile! nil)]
         (vreset! l_graphicsPipe (BasicGraphicsPipeline/jnew_1 @l_pointBasicArrayList))
         (JR/invoke @l_graphicsPipe :jm_createMatrix_0)

@@ -23,22 +23,24 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PickedUpLayerTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NONE nil)
-  (JR/fset this :BEAM nil)
-  (JR/fset this :MINE nil)
-  (JR/fset this :PROJECTILE nil)
-  (JR/fset this :ENHANCEMENT nil)
-  (JR/fset this :MORPH nil)
-  (JR/fset this :PART nil)
-  (JR/fset this :HEAL nil)
-  (JR/fset this :LIFE nil)
-  (JR/fset this :POINTS nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :BEAM nil)
+  (JR/fdefault this :MINE nil)
+  (JR/fdefault this :PROJECTILE nil)
+  (JR/fdefault this :ENHANCEMENT nil)
+  (JR/fdefault this :MORPH nil)
+  (JR/fdefault this :PART nil)
+  (JR/fdefault this :HEAL nil)
+  (JR/fdefault this :LIFE nil)
+  (JR/fdefault this :POINTS nil)
     (JR/fset this :NONE (PickedUpLayerType/jnew_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING)))
     (JR/fset this :BEAM (PickedUpLayerType/jnew_1 "BEAM"))
     (JR/fset this :MINE (PickedUpLayerType/jnew_1 "MINE"))

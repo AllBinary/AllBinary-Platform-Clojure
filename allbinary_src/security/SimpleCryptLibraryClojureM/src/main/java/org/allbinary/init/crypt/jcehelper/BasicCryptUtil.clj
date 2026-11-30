@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (BasicCryptUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :tsUtil nil)
-  (JR/fset this :XML_START nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :tsUtil nil)
+  (JR/fdefault this :XML_START nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
     (JR/fset this :XML_START "<?xml")

@@ -20,21 +20,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :j2seMath nil)
-  (JR/fset this :origin nil)
-  (JR/fset this :previous nil)
-  (JR/fset this :intermediate nil)
-  (JR/fset this :line nil)
-  (JR/fset this :motionGesturesHandler nil)
-  (JR/fset this :movedMotionGesturesHandler nil)
-  (JR/fset this :scrolledMotionGesturesHandler nil)
-  (JR/fset this :motionEventCircularPool nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :j2seMath nil)
+  (JR/fdefault this :origin nil)
+  (JR/fdefault this :previous nil)
+  (JR/fdefault this :intermediate nil)
+  (JR/fdefault this :line nil)
+  (JR/fdefault this :motionGesturesHandler nil)
+  (JR/fdefault this :movedMotionGesturesHandler nil)
+  (JR/fdefault this :scrolledMotionGesturesHandler nil)
+  (JR/fdefault this :motionEventCircularPool nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :j2seMath (JR/scall 'J2SEMath :jm_getInstance_0))
     (JR/fset this :origin (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO))

@@ -12,13 +12,15 @@
 (defn jstatic_instanceBase [] (JR/ensure-init jclinit-state jclinit) @jsv_instanceBase)
 (defn jstatic_set_instanceBase [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instanceBase v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instanceBase (FontDebugBase/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SET_FONT nil)
+  (JR/fdefault this :SET_FONT nil)
     (JR/fset this :SET_FONT "setFont")
   this)
 

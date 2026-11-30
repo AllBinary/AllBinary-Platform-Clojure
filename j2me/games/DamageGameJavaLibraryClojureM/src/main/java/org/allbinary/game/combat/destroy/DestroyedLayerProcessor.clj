@@ -23,10 +23,12 @@
 (defn jstatic_DESTROYED_LAYER_PROCESSOR [] (JR/ensure-init jclinit-state jclinit) @jsv_DESTROYED_LAYER_PROCESSOR)
 (defn jstatic_set_DESTROYED_LAYER_PROCESSOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_DESTROYED_LAYER_PROCESSOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_DESTROYED_LAYER_PROCESSOR (JR/sget 'BasicLayerProcessor "NULL_LAYER_PROCESSOR"))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

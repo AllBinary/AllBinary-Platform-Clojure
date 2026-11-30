@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MIN 0)
-  (JR/fset this :eventPool nil)
+  (JR/fdefault this :MIN 0)
+  (JR/fdefault this :eventPool nil)
     (JR/fset this :MIN (JR/invoke (JR/fget (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0) :LAST_MOTION) :jm_getId_0))
     (JR/fset this :eventPool (AllBinaryEventCircularPool/jnew_1 (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX) 1)) (JR/fget this :MIN)))))
   this)

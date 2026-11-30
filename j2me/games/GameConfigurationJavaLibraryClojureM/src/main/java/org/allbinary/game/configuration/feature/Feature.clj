@@ -23,13 +23,15 @@
 (defn jstatic_hashtable [] (JR/ensure-init jclinit-state jclinit) @jsv_hashtable)
 (defn jstatic_set_hashtable [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_hashtable v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_hashtable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :name nil)
+  (JR/fdefault this :name nil)
   this)
 
     

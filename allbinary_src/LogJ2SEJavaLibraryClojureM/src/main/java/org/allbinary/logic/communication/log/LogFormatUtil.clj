@@ -24,25 +24,27 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LogFormatUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :timeStampUtil nil)
-  (JR/fset this :commonSeps nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :LOG_ERROR nil)
-  (JR/fset this :EMPTY nil)
-  (JR/fset this :STACK_TRACE nil)
-  (JR/fset this :TIME nil)
-  (JR/fset this :CLASS_NAME nil)
-  (JR/fset this :FUNCTION_CALL nil)
-  (JR/fset this :SPECIAL_MESSAGE nil)
-  (JR/fset this :stringUtil nil)
-  (JR/fset this :exceptionUtil nil)
-  (JR/fset this :nullUtil nil)
+  (JR/fdefault this :timeStampUtil nil)
+  (JR/fdefault this :commonSeps nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :LOG_ERROR nil)
+  (JR/fdefault this :EMPTY nil)
+  (JR/fdefault this :STACK_TRACE nil)
+  (JR/fdefault this :TIME nil)
+  (JR/fdefault this :CLASS_NAME nil)
+  (JR/fdefault this :FUNCTION_CALL nil)
+  (JR/fdefault this :SPECIAL_MESSAGE nil)
+  (JR/fdefault this :stringUtil nil)
+  (JR/fdefault this :exceptionUtil nil)
+  (JR/fdefault this :nullUtil nil)
     (JR/fset this :timeStampUtil (JR/scall 'TimeStampUtil :jm_getInstance_0))
     (JR/fset this :commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
     (JR/fset this :NONE "None")

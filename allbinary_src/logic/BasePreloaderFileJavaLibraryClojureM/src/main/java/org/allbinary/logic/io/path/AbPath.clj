@@ -23,21 +23,23 @@
 (defn jstatic_NETWORK_SEP [] (JR/ensure-init jclinit-state jclinit) @jsv_NETWORK_SEP)
 (defn jstatic_set_NETWORK_SEP [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NETWORK_SEP v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NETWORK_SEP ":/")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonSeps nil)
-  (JR/fset this :abPathData nil)
-  (JR/fset this :abPathUtil nil)
-  (JR/fset this :EMPTY_STRING nil)
-  (JR/fset this :schema nil)
-  (JR/fset this :path nil)
-  (JR/fset this :nameP nil)
-  (JR/fset this :hasSchemaP false)
-  (JR/fset this :numberOfSeps 0)
+  (JR/fdefault this :commonSeps nil)
+  (JR/fdefault this :abPathData nil)
+  (JR/fdefault this :abPathUtil nil)
+  (JR/fdefault this :EMPTY_STRING nil)
+  (JR/fdefault this :schema nil)
+  (JR/fdefault this :path nil)
+  (JR/fdefault this :nameP nil)
+  (JR/fdefault this :hasSchemaP false)
+  (JR/fdefault this :numberOfSeps 0)
     (JR/fset this :commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
     (JR/fset this :abPathData (JR/scall 'AbPathData :jm_getInstance_0))
     (JR/fset this :abPathUtil (JR/scall 'PathUtil :jm_getInstance_0))

@@ -20,21 +20,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :healthScale 0)
-  (JR/fset this :animationInterface nil)
-  (JR/fset this :healthInterface nil)
-  (JR/fset this :max 0)
-  (JR/fset this :xArray nil)
-  (JR/fset this :gameTickTimeDelayHelper nil)
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :slowBeatTimeDelayHelper nil)
-  (JR/fset this :mediumBeatTimeDelayHelper nil)
-  (JR/fset this :fastBeatTimeDelayHelper nil)
+  (JR/fdefault this :healthScale 0)
+  (JR/fdefault this :animationInterface nil)
+  (JR/fdefault this :healthInterface nil)
+  (JR/fdefault this :max 0)
+  (JR/fdefault this :xArray nil)
+  (JR/fdefault this :gameTickTimeDelayHelper nil)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :slowBeatTimeDelayHelper nil)
+  (JR/fdefault this :mediumBeatTimeDelayHelper nil)
+  (JR/fdefault this :fastBeatTimeDelayHelper nil)
     (JR/fset this :gameTickTimeDelayHelper (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0))
     (JR/fset this :timeDelayHelper (JR/sget 'NoTimeDelayHelper "SINGLETON"))
     (JR/fset this :slowBeatTimeDelayHelper (TimeDelayHelper/jnew_1 1280))

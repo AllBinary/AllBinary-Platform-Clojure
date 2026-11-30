@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :index 0)
-  (JR/fset this :NO_GAME_STATE nil)
-  (JR/fset this :PLAYING_GAME_STATE nil)
-  (JR/fset this :SHOW_END_RESULT_GAME_STATE nil)
-  (JR/fset this :SHOW_HIGH_SCORE_GAME_STATE nil)
+  (JR/fdefault this :index 0)
+  (JR/fdefault this :NO_GAME_STATE nil)
+  (JR/fdefault this :PLAYING_GAME_STATE nil)
+  (JR/fdefault this :SHOW_END_RESULT_GAME_STATE nil)
+  (JR/fdefault this :SHOW_HIGH_SCORE_GAME_STATE nil)
     (JR/fset this :index 0)
     (JR/fset this :NO_GAME_STATE (JR/invoke this :jm_createGameState_1 "NO_GAME_STATE"))
     (JR/fset this :PLAYING_GAME_STATE (JR/invoke this :jm_createGameState_1 "PLAYING_GAME_STATE"))

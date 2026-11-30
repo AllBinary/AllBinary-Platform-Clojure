@@ -26,19 +26,21 @@
 (defn jstatic_ID [] (JR/ensure-init jclinit-state jclinit) @jsv_ID)
 (defn jstatic_set_ID [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ID v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_AI_VISITOR (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 2))
     (reset! jsv_ID (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 1))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :gameKeyEventFactory nil)
-  (JR/fset this :ownerLayerInterface nil)
-  (JR/fset this :gameInput nil)
-  (JR/fset this :lastKey 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :gameKeyEventFactory nil)
+  (JR/fdefault this :ownerLayerInterface nil)
+  (JR/fdefault this :gameInput nil)
+  (JR/fdefault this :lastKey 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :gameKeyEventFactory (JR/scall 'GameKeyEventFactory :jm_getInstance_0))

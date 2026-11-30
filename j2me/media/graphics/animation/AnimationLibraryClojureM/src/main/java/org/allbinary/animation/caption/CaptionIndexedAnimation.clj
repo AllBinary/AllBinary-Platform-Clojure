@@ -20,21 +20,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :animationInterface nil)
-  (JR/fset this :movieIndexedAnimationInterface nil)
-  (JR/fset this :captionDx 0)
-  (JR/fset this :captionDy 0)
-  (JR/fset this :dx 0)
-  (JR/fset this :dy 0)
-  (JR/fset this :time 0)
-  (JR/fset this :END_EVENT nil)
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :player nil)
+  (JR/fdefault this :animationInterface nil)
+  (JR/fdefault this :movieIndexedAnimationInterface nil)
+  (JR/fdefault this :captionDx 0)
+  (JR/fdefault this :captionDy 0)
+  (JR/fdefault this :dx 0)
+  (JR/fdefault this :dy 0)
+  (JR/fdefault this :time 0)
+  (JR/fdefault this :END_EVENT nil)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :player nil)
   this)
 
     

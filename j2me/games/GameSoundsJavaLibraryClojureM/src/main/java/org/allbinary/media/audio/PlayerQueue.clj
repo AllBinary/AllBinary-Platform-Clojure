@@ -23,15 +23,17 @@
 (defn jstatic_TOTAL [] (JR/ensure-init jclinit-state jclinit) @jsv_TOTAL)
 (defn jstatic_set_TOTAL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_TOTAL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_TOTAL "Sounds In Queue: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :list nil)
-  (JR/fset this :max 0)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :max 0)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :list (BasicArrayListD/jnew_0))
   this)

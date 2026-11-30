@@ -23,16 +23,18 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (CollisionTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NONE nil)
-  (JR/fset this :DAMAGE nil)
-  (JR/fset this :PICKUP nil)
-  (JR/fset this :COLLISION nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :DAMAGE nil)
+  (JR/fdefault this :PICKUP nil)
+  (JR/fdefault this :COLLISION nil)
     (JR/fset this :NONE (CollisionType/jnew_1 "None"))
     (JR/fset this :DAMAGE (CollisionType/jnew_1 "Damage"))
     (JR/fset this :PICKUP (CollisionType/jnew_1 "Pickup"))

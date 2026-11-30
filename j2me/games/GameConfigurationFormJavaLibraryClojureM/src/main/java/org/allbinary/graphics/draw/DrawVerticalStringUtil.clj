@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (DrawVerticalStringUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :EMPTY_STRING nil)
-  (JR/fset this :anchor 0)
-  (JR/fset this :charHeight 0)
-  (JR/fset this :offsetY 0)
-  (JR/fset this :offsetXArray nil)
+  (JR/fdefault this :EMPTY_STRING nil)
+  (JR/fdefault this :anchor 0)
+  (JR/fdefault this :charHeight 0)
+  (JR/fdefault this :offsetY 0)
+  (JR/fdefault this :offsetXArray nil)
     (JR/fset this :EMPTY_STRING (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :anchor (JR/sget 'Anchor "TOP_LEFT"))
     (JR/fset this :offsetXArray (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY))

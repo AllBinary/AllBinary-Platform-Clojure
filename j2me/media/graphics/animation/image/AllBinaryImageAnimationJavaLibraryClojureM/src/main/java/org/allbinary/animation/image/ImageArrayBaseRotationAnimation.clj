@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :imageModifierUtil nil)
-  (JR/fset this :originalImageArray nil)
-  (JR/fset this :imageArray nil)
-  (JR/fset this :currentImage nil)
-  (JR/fset this :totalFrames 0)
-  (JR/fset this :anchor 0)
+  (JR/fdefault this :imageModifierUtil nil)
+  (JR/fdefault this :originalImageArray nil)
+  (JR/fdefault this :imageArray nil)
+  (JR/fdefault this :currentImage nil)
+  (JR/fdefault this :totalFrames 0)
+  (JR/fdefault this :anchor 0)
     (JR/fset this :imageModifierUtil (JR/scall 'ImageModifierUtil :jm_getInstanceOrCreate_0))
     (JR/fset this :imageArray (JR/sget 'NullImage "NULL_IMAGE_ARRAY"))
     (JR/fset this :anchor (JR/sget 'Anchor "TOP_LEFT"))

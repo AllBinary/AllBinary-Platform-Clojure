@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :velocityProperties nil)
-  (JR/fset this :speedBasicDecimal nil)
-  (JR/fset this :axisMathVectorUtil nil)
+  (JR/fdefault this :velocityProperties nil)
+  (JR/fdefault this :speedBasicDecimal nil)
+  (JR/fdefault this :axisMathVectorUtil nil)
     (JR/fset this :speedBasicDecimal (JR/sget 'BasicDecimal "ZERO_BIGDECIMAL"))
     (JR/fset this :axisMathVectorUtil (JR/scall 'AxisMathVectorUtil :jm_getInstance_0))
   this)

@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameTickDisplayInfoSingleton/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :lastWidth 0)
-  (JR/fset this :lastHeight 0)
-  (JR/fset this :lastHalfWidth 0)
-  (JR/fset this :lastHalfHeight 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :lastWidth 0)
+  (JR/fdefault this :lastHeight 0)
+  (JR/fdefault this :lastHalfWidth 0)
+  (JR/fdefault this :lastHalfHeight 0)
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :lastWidth (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0))
     (JR/fset this :lastHeight (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHeight_0))

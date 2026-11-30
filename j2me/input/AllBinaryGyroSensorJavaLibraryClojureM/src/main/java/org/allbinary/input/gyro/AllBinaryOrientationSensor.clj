@@ -23,14 +23,16 @@
 (defn jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ALLBINARY_ORIENTATION_SENSOR)
 (defn jstatic_set_NULL_ALLBINARY_ORIENTATION_SENSOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ALLBINARY_ORIENTATION_SENSOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ALLBINARY_ORIENTATION_SENSOR (AllBinaryOrientationSensor/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :sensorDataFloatArray nil)
-  (JR/fset this :listener nil)
+  (JR/fdefault this :sensorDataFloatArray nil)
+  (JR/fdefault this :listener nil)
     (JR/fset this :sensorDataFloatArray (JR/scall 'PrimitiveFloatUtil :jm_getArrayInstance_0))
     (JR/fset this :listener (JR/scall 'NoCompleteMotionGestureInputEventListener :jm_getInstance_0))
   this)

@@ -23,19 +23,21 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (CachePolicyFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NAME nil)
-  (JR/fset this :MAX_TIME_THOUSAND_MAX nil)
-  (JR/fset this :THIRTY_MINUTES_TEN_THOUSAND_MAX nil)
-  (JR/fset this :THIRTY_MINUTES_FIFTY_THOUSAND_MAX nil)
-  (JR/fset this :ONE_MINUTE_FIVE_MAX nil)
-  (JR/fset this :ONE_MINUTE_TEN_MAX nil)
-  (JR/fset this :ONE_MINUTE_ONE_HUNDRED_MAX nil)
+  (JR/fdefault this :NAME nil)
+  (JR/fdefault this :MAX_TIME_THOUSAND_MAX nil)
+  (JR/fdefault this :THIRTY_MINUTES_TEN_THOUSAND_MAX nil)
+  (JR/fdefault this :THIRTY_MINUTES_FIFTY_THOUSAND_MAX nil)
+  (JR/fdefault this :ONE_MINUTE_FIVE_MAX nil)
+  (JR/fdefault this :ONE_MINUTE_TEN_MAX nil)
+  (JR/fdefault this :ONE_MINUTE_ONE_HUNDRED_MAX nil)
     (JR/fset this :NAME "lru")
     (JR/fset this :MAX_TIME_THOUSAND_MAX (CachePolicy/jnew_3 (JR/fget this :NAME) java.lang.Long/MAX_VALUE 1000))
     (JR/fset this :THIRTY_MINUTES_TEN_THOUSAND_MAX (CachePolicy/jnew_3 (JR/fget this :NAME) (unchecked-int (unchecked-multiply (unchecked-int (unchecked-multiply 1000 60)) 30)) 10000))

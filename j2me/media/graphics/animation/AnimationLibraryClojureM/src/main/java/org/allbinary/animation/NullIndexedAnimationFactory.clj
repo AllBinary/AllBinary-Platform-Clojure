@@ -26,14 +26,16 @@
 (defn jstatic_NULL_INDEXED_ANIMATION_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_INDEXED_ANIMATION_FACTORY)
 (defn jstatic_set_NULL_INDEXED_ANIMATION_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_INDEXED_ANIMATION_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_INDEXED_ANIMATION_ARRAY (JR/anew "Object" 1 0))
     (reset! jsv_NULL_INDEXED_ANIMATION_FACTORY (NullIndexedAnimationFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NULL_ANIMATION nil)
+  (JR/fdefault this :NULL_ANIMATION nil)
     (JR/fset this :NULL_ANIMATION (NullIndexedAnimationInner/jnew_0))
   this)
 

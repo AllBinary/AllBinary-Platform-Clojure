@@ -23,14 +23,16 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (BasicHighScoresGameInfoFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MULTI_PLAYER_SERVER nil)
-  (JR/fset this :SINGLE_PLAYER_SERVER nil)
+  (JR/fdefault this :MULTI_PLAYER_SERVER nil)
+  (JR/fdefault this :SINGLE_PLAYER_SERVER nil)
     (JR/fset this :MULTI_PLAYER_SERVER (GameInfo/jnew_5 (JR/fget (JR/scall 'GameTypeFactory :jm_getInstance_0) :MULTI_PLAYER) (JR/sget 'GameMode "SERVER") (JR/fget (JR/scall 'PlayerTypesFactory :jm_getInstance_0) :PLAYER_TYPE_ONE) 0 0))
     (JR/fset this :SINGLE_PLAYER_SERVER (GameInfo/jnew_5 (JR/fget (JR/scall 'GameTypeFactory :jm_getInstance_0) :SINGLE_PLAYER) (JR/sget 'GameMode "SERVER") (JR/fget (JR/scall 'PlayerTypesFactory :jm_getInstance_0) :PLAYER_TYPE_ONE) 0 0))
   this)

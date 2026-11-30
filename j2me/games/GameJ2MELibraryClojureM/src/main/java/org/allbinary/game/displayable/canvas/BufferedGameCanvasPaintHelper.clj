@@ -23,18 +23,20 @@
 (defn jstatic_MAX_IMAGES [] (JR/ensure-init jclinit-state jclinit) @jsv_MAX_IMAGES)
 (defn jstatic_set_MAX_IMAGES [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_MAX_IMAGES v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_MAX_IMAGES 4)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameCanvas nil)
-  (JR/fset this :offScreenImage nil)
-  (JR/fset this :previousImage nil)
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :drawCircularIndexUtil nil)
-  (JR/fset this :anchor 0)
+  (JR/fdefault this :gameCanvas nil)
+  (JR/fdefault this :offScreenImage nil)
+  (JR/fdefault this :previousImage nil)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :drawCircularIndexUtil nil)
+  (JR/fdefault this :anchor 0)
     (JR/fset this :gameCanvas (JR/sget 'NullCanvas "NULL_CANVAS"))
     (JR/fset this :offScreenImage (JR/anew "Object" 1 (BufferedGameCanvasPaintHelper/jstatic_MAX_IMAGES)))
     (JR/fset this :previousImage (JR/sget 'NullImage "NULL_IMAGE"))

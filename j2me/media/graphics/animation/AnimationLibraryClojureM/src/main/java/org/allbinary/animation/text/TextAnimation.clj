@@ -20,18 +20,20 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :updateMyFontProcessor nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :textArrayP nil)
-  (JR/fset this :anchor 0)
-  (JR/fset this :fontHeight 0)
-  (JR/fset this :offsetY 0)
-  (JR/fset this :textChangeListener nil)
+  (JR/fdefault this :updateMyFontProcessor nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :textArrayP nil)
+  (JR/fdefault this :anchor 0)
+  (JR/fdefault this :fontHeight 0)
+  (JR/fdefault this :offsetY 0)
+  (JR/fdefault this :textChangeListener nil)
     (JR/fset this :updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))
     (JR/fset this :textArrayP (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :ONE_EMPTY_STRING_ARRAY))

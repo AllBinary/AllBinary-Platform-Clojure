@@ -23,23 +23,25 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (AdminRoleFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :adminRoles nil)
-  (JR/fset this :storeAdminRoles nil)
-  (JR/fset this :storeManagementRoles nil)
-  (JR/fset this :productManagementRoles nil)
-  (JR/fset this :reviewManagementRoles nil)
-  (JR/fset this :customerManagementRoles nil)
-  (JR/fset this :workflowManagementRoles nil)
-  (JR/fset this :orderManagementRoles nil)
-  (JR/fset this :adjusterManagementRoles nil)
-  (JR/fset this :shippingManagementRoles nil)
-  (JR/fset this :webManagementRoles nil)
+  (JR/fdefault this :adminRoles nil)
+  (JR/fdefault this :storeAdminRoles nil)
+  (JR/fdefault this :storeManagementRoles nil)
+  (JR/fdefault this :productManagementRoles nil)
+  (JR/fdefault this :reviewManagementRoles nil)
+  (JR/fdefault this :customerManagementRoles nil)
+  (JR/fdefault this :workflowManagementRoles nil)
+  (JR/fdefault this :orderManagementRoles nil)
+  (JR/fdefault this :adjusterManagementRoles nil)
+  (JR/fdefault this :shippingManagementRoles nil)
+  (JR/fdefault this :webManagementRoles nil)
     (JR/fset this :adminRoles (BasicArrayListD/jnew_0))
     (JR/fset this :storeAdminRoles (BasicArrayListD/jnew_0))
     (JR/fset this :storeManagementRoles (BasicArrayListD/jnew_0))

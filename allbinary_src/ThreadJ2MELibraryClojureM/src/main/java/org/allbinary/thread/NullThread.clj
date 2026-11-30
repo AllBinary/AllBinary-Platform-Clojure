@@ -23,10 +23,12 @@
 (defn jstatic_NULL_THREAD [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_THREAD)
 (defn jstatic_set_NULL_THREAD [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_THREAD v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_THREAD (new java.lang.Thread))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

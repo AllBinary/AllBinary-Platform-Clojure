@@ -23,10 +23,12 @@
 (defn jstatic_IMAGE_ROTATION_ANIMATION_POOL [] (JR/ensure-init jclinit-state jclinit) @jsv_IMAGE_ROTATION_ANIMATION_POOL)
 (defn jstatic_set_IMAGE_ROTATION_ANIMATION_POOL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_IMAGE_ROTATION_ANIMATION_POOL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_IMAGE_ROTATION_ANIMATION_POOL (ImageArrayRotationAnimationPool/jnew_1 (ImageArrayRotationAnimationCacheableInterfaceFactory/jnew_0)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

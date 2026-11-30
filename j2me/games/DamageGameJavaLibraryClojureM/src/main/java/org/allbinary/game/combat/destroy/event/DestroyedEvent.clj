@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :allBinaryGameCanvas nil)
-  (JR/fset this :allBinaryLayerInterface nil)
+  (JR/fdefault this :allBinaryGameCanvas nil)
+  (JR/fdefault this :allBinaryLayerInterface nil)
     (JR/fset this :allBinaryGameCanvas (JR/scall 'NullGameCanvas :jm_getInstance_0))
     (JR/fset this :allBinaryLayerInterface (JR/sget 'AllBinaryLayer "NULL_ALLBINARY_LAYER"))
   this)

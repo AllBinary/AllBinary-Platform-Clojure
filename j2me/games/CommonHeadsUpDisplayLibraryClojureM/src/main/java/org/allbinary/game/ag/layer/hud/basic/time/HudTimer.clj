@@ -20,20 +20,22 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :startTime 0)
-  (JR/fset this :hundredthTime 0)
-  (JR/fset this :maxTime 0)
-  (JR/fset this :modifier 0)
-  (JR/fset this :hundrethsString nil)
-  (JR/fset this :totalDigits 0)
-  (JR/fset this :primitiveLongUtil nil)
-  (JR/fset this :MAX nil)
-  (JR/fset this :gameTickTimeDelayHelper nil)
+  (JR/fdefault this :startTime 0)
+  (JR/fdefault this :hundredthTime 0)
+  (JR/fdefault this :maxTime 0)
+  (JR/fdefault this :modifier 0)
+  (JR/fdefault this :hundrethsString nil)
+  (JR/fdefault this :totalDigits 0)
+  (JR/fdefault this :primitiveLongUtil nil)
+  (JR/fdefault this :MAX nil)
+  (JR/fdefault this :gameTickTimeDelayHelper nil)
     (JR/fset this :startTime (unchecked-int (unchecked-negate (JR/c2i 1))))
     (JR/fset this :hundrethsString (JR/fget (JR/scall 'PrimitiveLongSingleton :jm_getInstance_0) :ZERO))
     (JR/fset this :totalDigits 1)

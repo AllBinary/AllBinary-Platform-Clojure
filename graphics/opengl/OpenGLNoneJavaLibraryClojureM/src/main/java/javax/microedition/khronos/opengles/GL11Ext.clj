@@ -56,7 +56,7 @@
 (defn jstatic_GL_WEIGHT_ARRAY_TYPE_OES [] (JR/ensure-init jclinit-state jclinit) @jsv_GL_WEIGHT_ARRAY_TYPE_OES)
 (defn jstatic_set_GL_WEIGHT_ARRAY_TYPE_OES [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_GL_WEIGHT_ARRAY_TYPE_OES v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES 35742)
     (reset! jsv_GL_MATRIX_INDEX_ARRAY_OES 34884)
@@ -75,6 +75,8 @@
     (reset! jsv_GL_WEIGHT_ARRAY_STRIDE_OES 34474)
     (reset! jsv_GL_WEIGHT_ARRAY_TYPE_OES 34473)
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
     
     

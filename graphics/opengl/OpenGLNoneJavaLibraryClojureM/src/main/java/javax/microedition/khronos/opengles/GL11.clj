@@ -374,7 +374,7 @@
 (defn jstatic_GL_WRITE_ONLY [] (JR/ensure-init jclinit-state jclinit) @jsv_GL_WRITE_ONLY)
 (defn jstatic_set_GL_WRITE_ONLY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_GL_WRITE_ONLY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_GL_ACTIVE_TEXTURE 34016)
     (reset! jsv_GL_ADD_SIGNED 34164)
@@ -476,6 +476,10 @@
     (reset! jsv_GL_STENCIL_CLEAR_VALUE 2961)
     (reset! jsv_GL_STENCIL_FAIL 2964)
     (reset! jsv_GL_STENCIL_FUNC 2962)
+    nil))
+
+(defn jclinit_p2 []
+  (let [this nil]
     (reset! jsv_GL_STENCIL_PASS_DEPTH_FAIL 2965)
     (reset! jsv_GL_STENCIL_PASS_DEPTH_PASS 2966)
     (reset! jsv_GL_STENCIL_REF 2967)
@@ -499,6 +503,8 @@
     (reset! jsv_GL_VIEWPORT 2978)
     (reset! jsv_GL_WRITE_ONLY 35001)
     nil))
+
+(defn jclinit [] (jclinit_p1) (jclinit_p2) nil)
 
     
     

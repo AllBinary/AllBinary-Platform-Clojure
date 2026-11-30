@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (EventStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :PERFORMANCE_MESSAGE nil)
-  (JR/fset this :TOTAL_LISTENERS nil)
-  (JR/fset this :LISTENER_LABEL nil)
-  (JR/fset this :FIRE_EVENT nil)
+  (JR/fdefault this :PERFORMANCE_MESSAGE nil)
+  (JR/fdefault this :TOTAL_LISTENERS nil)
+  (JR/fdefault this :LISTENER_LABEL nil)
+  (JR/fdefault this :FIRE_EVENT nil)
     (JR/fset this :PERFORMANCE_MESSAGE "Use Custom onEvent Methods for needed optimization")
     (JR/fset this :TOTAL_LISTENERS "Total Listeners: ")
     (JR/fset this :LISTENER_LABEL " Listener: ")

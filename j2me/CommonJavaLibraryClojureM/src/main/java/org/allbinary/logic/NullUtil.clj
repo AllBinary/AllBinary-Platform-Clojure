@@ -24,22 +24,24 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (NullUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NULL_OBJECT nil)
-  (JR/fset this :NULL_CLASS nil)
-  (JR/fset this :NULL_OBJECT_ARRAY nil)
-  (JR/fset this :NULL_CHAR_ARRAY nil)
-  (JR/fset this :NULL_BYTE_ARRAY nil)
-  (JR/fset this :NULL_SHORT_ARRAY_ARRAY nil)
-  (JR/fset this :NULL_INT_ARRAY nil)
-  (JR/fset this :NULL_INT_ARRAY_ARRAY nil)
-  (JR/fset this :NULL_INT_ARRAY_ARRAY_ARRAY nil)
-  (JR/fset this :NULL_FLOAT_ARRAY nil)
+  (JR/fdefault this :NULL_OBJECT nil)
+  (JR/fdefault this :NULL_CLASS nil)
+  (JR/fdefault this :NULL_OBJECT_ARRAY nil)
+  (JR/fdefault this :NULL_CHAR_ARRAY nil)
+  (JR/fdefault this :NULL_BYTE_ARRAY nil)
+  (JR/fdefault this :NULL_SHORT_ARRAY_ARRAY nil)
+  (JR/fdefault this :NULL_INT_ARRAY nil)
+  (JR/fdefault this :NULL_INT_ARRAY_ARRAY nil)
+  (JR/fdefault this :NULL_INT_ARRAY_ARRAY_ARRAY nil)
+  (JR/fdefault this :NULL_FLOAT_ARRAY nil)
     (JR/fset this :NULL_OBJECT (new java.lang.Object))
     (JR/fset this :NULL_CLASS (JR/class-name (JR/fget this :NULL_OBJECT)))
     (JR/fset this :NULL_OBJECT_ARRAY (JR/anew "Object" 1 0))

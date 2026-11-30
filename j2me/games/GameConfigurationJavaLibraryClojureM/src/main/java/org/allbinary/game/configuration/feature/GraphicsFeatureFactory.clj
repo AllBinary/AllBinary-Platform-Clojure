@@ -23,21 +23,23 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GraphicsFeatureFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NONE nil)
-  (JR/fset this :TRANSPARENT_IMAGE_CREATION nil)
-  (JR/fset this :IMAGE_GRAPHICS nil)
-  (JR/fset this :IMAGE_ROTATION_ON_THE_FLY nil)
-  (JR/fset this :IMAGE_TO_ARRAY_GRAPHICS nil)
-  (JR/fset this :SPRITE_QUARTER_ROTATION_GRAPHICS nil)
-  (JR/fset this :SPRITE_FULL_GRAPHICS nil)
-  (JR/fset this :VECTOR_GRAPHICS nil)
-  (JR/fset this :VECTOR_TO_IMAGE_GRAPHICS nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :TRANSPARENT_IMAGE_CREATION nil)
+  (JR/fdefault this :IMAGE_GRAPHICS nil)
+  (JR/fdefault this :IMAGE_ROTATION_ON_THE_FLY nil)
+  (JR/fdefault this :IMAGE_TO_ARRAY_GRAPHICS nil)
+  (JR/fdefault this :SPRITE_QUARTER_ROTATION_GRAPHICS nil)
+  (JR/fdefault this :SPRITE_FULL_GRAPHICS nil)
+  (JR/fdefault this :VECTOR_GRAPHICS nil)
+  (JR/fdefault this :VECTOR_TO_IMAGE_GRAPHICS nil)
     (JR/fset this :NONE (GraphicsFeature/jnew_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING)))
     (JR/fset this :TRANSPARENT_IMAGE_CREATION (GraphicsFeature/jnew_1 "Transparent Image Creation"))
     (JR/fset this :IMAGE_GRAPHICS (GraphicsFeature/jnew_1 "Image Graphics"))

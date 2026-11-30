@@ -23,13 +23,15 @@
 (defn jstatic_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_NAME)
 (defn jstatic_set_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NAME "MineLayer")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :viewPositionEventHandler nil)
+  (JR/fdefault this :viewPositionEventHandler nil)
     (JR/fset this :viewPositionEventHandler (JR/scall 'ViewPositionEventHandler :jm_getInstance_0))
   this)
 

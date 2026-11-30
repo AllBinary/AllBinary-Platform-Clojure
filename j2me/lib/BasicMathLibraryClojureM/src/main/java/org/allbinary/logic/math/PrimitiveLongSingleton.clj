@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PrimitiveLongSingleton/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :UNK nil)
-  (JR/fset this :NUMBER_ARRAY nil)
-  (JR/fset this :NUMBER_CHAR_ARRAY nil)
-  (JR/fset this :NUMBER_CHAR_ARRAYS nil)
-  (JR/fset this :ZERO nil)
+  (JR/fdefault this :UNK nil)
+  (JR/fdefault this :NUMBER_ARRAY nil)
+  (JR/fdefault this :NUMBER_CHAR_ARRAY nil)
+  (JR/fdefault this :NUMBER_CHAR_ARRAYS nil)
+  (JR/fdefault this :ZERO nil)
     (JR/fset this :UNK (JR/afrom "CHAR" 1 [\U \n \k]))
     (JR/fset this :NUMBER_ARRAY (JR/afrom "BYTE" 1 [0 1 2 3 4 5 6 7 8 9]))
     (JR/fset this :NUMBER_CHAR_ARRAY (JR/afrom "CHAR" 1 [\0 \1 \2 \3 \4 \5 \6 \7 \8 \9]))

@@ -23,20 +23,22 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GraphicsStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ANIMATION nil)
-  (JR/fset this :ANGLE nil)
-  (JR/fset this :MOVEMENT_ANGLE nil)
-  (JR/fset this :ROTATION nil)
-  (JR/fset this :OPACITY nil)
-  (JR/fset this :HTML nil)
-  (JR/fset this :WIDTH nil)
-  (JR/fset this :HEIGHT nil)
+  (JR/fdefault this :ANIMATION nil)
+  (JR/fdefault this :ANGLE nil)
+  (JR/fdefault this :MOVEMENT_ANGLE nil)
+  (JR/fdefault this :ROTATION nil)
+  (JR/fdefault this :OPACITY nil)
+  (JR/fdefault this :HTML nil)
+  (JR/fdefault this :WIDTH nil)
+  (JR/fdefault this :HEIGHT nil)
     (JR/fset this :ANIMATION "animation")
     (JR/fset this :ANGLE "angle")
     (JR/fset this :MOVEMENT_ANGLE "movement_angle")

@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (InputFeatureFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :REMOVE_DUPLICATE_KEY_PRESSES nil)
-  (JR/fset this :INPUT_MAPPING nil)
-  (JR/fset this :MULTI_KEY_PRESS nil)
-  (JR/fset this :SINGLE_KEY_REPEAT_PRESS nil)
-  (JR/fset this :SINGLE_KEY_PRESS nil)
+  (JR/fdefault this :REMOVE_DUPLICATE_KEY_PRESSES nil)
+  (JR/fdefault this :INPUT_MAPPING nil)
+  (JR/fdefault this :MULTI_KEY_PRESS nil)
+  (JR/fdefault this :SINGLE_KEY_REPEAT_PRESS nil)
+  (JR/fdefault this :SINGLE_KEY_PRESS nil)
     (JR/fset this :REMOVE_DUPLICATE_KEY_PRESSES (InputFeature/jnew_1 "Remove Duplicate Key Presses"))
     (JR/fset this :INPUT_MAPPING (InputFeature/jnew_1 "Input Mapping"))
     (JR/fset this :MULTI_KEY_PRESS (InputFeature/jnew_1 "Multi Key Press"))

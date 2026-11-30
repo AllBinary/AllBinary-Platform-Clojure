@@ -20,21 +20,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :imageFactory nil)
-  (JR/fset this :hashtable nil)
-  (JR/fset this :SIZE 0)
-  (JR/fset this :widths nil)
-  (JR/fset this :heights nil)
-  (JR/fset this :listOfList nil)
-  (JR/fset this :availableListOfList nil)
-  (JR/fset this :volume 0)
-  (JR/fset this :nextIndex 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :imageFactory nil)
+  (JR/fdefault this :hashtable nil)
+  (JR/fdefault this :SIZE 0)
+  (JR/fdefault this :widths nil)
+  (JR/fdefault this :heights nil)
+  (JR/fdefault this :listOfList nil)
+  (JR/fdefault this :availableListOfList nil)
+  (JR/fdefault this :volume 0)
+  (JR/fdefault this :nextIndex 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :imageFactory (JR/scall 'ImageFactory :jm_getInstance_0))
     (JR/fset this :hashtable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))

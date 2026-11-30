@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :currentRelativeAngle 0)
-  (JR/fset this :currentSpeed 0)
+  (JR/fdefault this :currentRelativeAngle 0)
+  (JR/fdefault this :currentSpeed 0)
     (JR/fset this :currentRelativeAngle 0)
   this)
 

@@ -26,23 +26,25 @@
 (defn jstatic_removeFailed [] (JR/ensure-init jclinit-state jclinit) @jsv_removeFailed)
 (defn jstatic_set_removeFailed [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_removeFailed v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LayerManagerLogging/jnew_0))
     (reset! jsv_removeFailed false)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :stringBuilder nil)
-  (JR/fset this :APPEND nil)
-  (JR/fset this :APPEND_ nil)
-  (JR/fset this :_AT_ nil)
-  (JR/fset this :ATTEMPT_REMOVE_ nil)
-  (JR/fset this :REMOVE_ nil)
-  (JR/fset this :REMOVE nil)
-  (JR/fset this :DID_NOT_REMOVE nil)
-  (JR/fset this :CLEAR nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :stringBuilder nil)
+  (JR/fdefault this :APPEND nil)
+  (JR/fdefault this :APPEND_ nil)
+  (JR/fdefault this :_AT_ nil)
+  (JR/fdefault this :ATTEMPT_REMOVE_ nil)
+  (JR/fdefault this :REMOVE_ nil)
+  (JR/fdefault this :REMOVE nil)
+  (JR/fdefault this :DID_NOT_REMOVE nil)
+  (JR/fdefault this :CLEAR nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :stringBuilder (StringMaker/jnew_0))
     (JR/fset this :APPEND "append")

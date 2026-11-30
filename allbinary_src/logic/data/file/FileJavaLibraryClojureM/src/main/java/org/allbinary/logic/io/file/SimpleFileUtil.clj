@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (SimpleFileUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :NULL_WRITER nil)
-  (JR/fset this :NULL_READER nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :nullUtil nil)
-  (JR/fset this :streamUtil nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :NULL_WRITER nil)
+  (JR/fdefault this :NULL_READER nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :nullUtil nil)
+  (JR/fdefault this :streamUtil nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :NULL_WRITER (SimpleFileUtil/jm_nullWriter_0))
     (JR/fset this :NULL_READER (SimpleFileUtil/jm_nullReader_0))

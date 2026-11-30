@@ -23,13 +23,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (Globals/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
+  (JR/fdefault this :logUtil nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 
@@ -54,7 +56,7 @@
         (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
         (vreset! l_appUrlGlobals (AppUrlGlobals/jnew_0))
         (JR/invoke @l_appUrlGlobals :jm_setWebappPath_1 @l_pathString)
-        (JR/invoke (JR/sget 'Globals "URLGLOBALS") :jm_init_1 @l_appUrlGlobals)
+        (JR/scall 'URLGLOBALS :jm_init_1 @l_appUrlGlobals)
         (JR/scall 'WebappClassLoaderInfo :jm_setLoader_1 @l_classLoader)
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "Setting Up AllBinary System Configuration Args: ")
@@ -71,11 +73,11 @@
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :EQUALS))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
-            (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/sget 'Globals "URLGLOBALS") :jm_getWebappPath_0))
+            (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'URLGLOBALS :jm_getWebappPath_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget @l_commonStrings :INIT))))
         (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
         (JR/invoke @l_stringBuffer :jm_append_1 "Webapp Path Set To: ")
-        (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/sget 'Globals "URLGLOBALS") :jm_getWebappPath_0))
+        (JR/invoke @l_stringBuffer :jm_append_1 (JR/scall 'URLGLOBALS :jm_getWebappPath_0))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget @l_commonStrings :INIT))))
 
 

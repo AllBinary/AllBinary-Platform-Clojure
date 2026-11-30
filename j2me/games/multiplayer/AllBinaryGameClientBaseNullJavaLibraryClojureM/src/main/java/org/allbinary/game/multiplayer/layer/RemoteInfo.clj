@@ -18,11 +18,13 @@
 (defn jstatic_REMOTE_INFO [] (JR/ensure-init jclinit-state jclinit) @jsv_REMOTE_INFO)
 (defn jstatic_set_REMOTE_INFO [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_REMOTE_INFO v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NEW_PLAYER_ID 0)
     (reset! jsv_REMOTE_INFO (RemoteInfo/jnew_4 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1))) (RemoteInfo/jstatic_NEW_PLAYER_ID)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :gameTickDisplayInfoSingleton nil)
-  (JR/fset this :allBinaryGameCanvas nil)
-  (JR/fset this :gameTickTimeDelayHelper nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :gameTickDisplayInfoSingleton nil)
+  (JR/fdefault this :allBinaryGameCanvas nil)
+  (JR/fdefault this :gameTickTimeDelayHelper nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :gameTickDisplayInfoSingleton (JR/scall 'GameTickDisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :gameTickTimeDelayHelper (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0))

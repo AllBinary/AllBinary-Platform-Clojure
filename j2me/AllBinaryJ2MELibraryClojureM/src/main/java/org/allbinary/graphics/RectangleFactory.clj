@@ -26,11 +26,13 @@
 (defn jstatic_ARRAY_OF_ARRAYS [] (JR/ensure-init jclinit-state jclinit) @jsv_ARRAY_OF_ARRAYS)
 (defn jstatic_set_ARRAY_OF_ARRAYS [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ARRAY_OF_ARRAYS v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (Rectangle/jnew_3 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) 0 0))
     (reset! jsv_ARRAY_OF_ARRAYS (JR/anew "Object" 2 0 0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

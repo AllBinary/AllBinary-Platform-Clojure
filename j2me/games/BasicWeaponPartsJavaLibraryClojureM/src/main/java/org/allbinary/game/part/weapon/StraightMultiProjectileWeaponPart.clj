@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :weaponLayerCircularStaticPool nil)
-  (JR/fset this :total 0)
-  (JR/fset this :noDecimalTrigTable nil)
+  (JR/fdefault this :weaponLayerCircularStaticPool nil)
+  (JR/fdefault this :total 0)
+  (JR/fdefault this :noDecimalTrigTable nil)
     (JR/fset this :noDecimalTrigTable (JR/scall 'NoDecimalTrigTable :jm_getInstance_0))
   this)
 

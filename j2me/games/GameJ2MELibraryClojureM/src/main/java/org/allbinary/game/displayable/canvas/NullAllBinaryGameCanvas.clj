@@ -23,10 +23,12 @@
 (defn jstatic_NULL_ALLBINARY_GAME_CANVAS [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ALLBINARY_GAME_CANVAS)
 (defn jstatic_set_NULL_ALLBINARY_GAME_CANVAS [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ALLBINARY_GAME_CANVAS v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ALLBINARY_GAME_CANVAS (NullAllBinaryGameCanvas/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

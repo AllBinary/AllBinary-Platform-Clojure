@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :DROP_TEXT_RESOURCE nil)
-  (JR/fset this :DROP_RESOURCE nil)
-  (JR/fset this :DROP_ICON_RESOURCE nil)
+  (JR/fdefault this :DROP_TEXT_RESOURCE nil)
+  (JR/fdefault this :DROP_RESOURCE nil)
+  (JR/fdefault this :DROP_ICON_RESOURCE nil)
     (JR/fset this :DROP_TEXT_RESOURCE "/mine_drop_text_20_by_20.png")
     (JR/fset this :DROP_RESOURCE "/mine_drop_20_by_20.png")
     (JR/fset this :DROP_ICON_RESOURCE "/mine_drop_icon_20_by_20.png")

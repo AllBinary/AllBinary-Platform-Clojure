@@ -35,7 +35,7 @@
 (defn jstatic_INDEX [] (JR/ensure-init jclinit-state jclinit) @jsv_INDEX)
 (defn jstatic_set_INDEX [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_INDEX v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_ID "id")
     (reset! jsv_CHILD "child")
@@ -43,6 +43,8 @@
     (reset! jsv_VALUE "value")
     (reset! jsv_INDEX "index")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

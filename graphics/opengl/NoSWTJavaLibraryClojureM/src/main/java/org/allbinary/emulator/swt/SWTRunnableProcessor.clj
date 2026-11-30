@@ -23,10 +23,12 @@
 (defn jstatic_instanceR [] (JR/ensure-init jclinit-state jclinit) @jsv_instanceR)
 (defn jstatic_set_instanceR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instanceR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instanceR (SWTRunnableProcessor/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

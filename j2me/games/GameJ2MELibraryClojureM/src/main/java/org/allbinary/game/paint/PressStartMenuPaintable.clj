@@ -20,22 +20,24 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :displayInfo nil)
-  (JR/fset this :PRESS_START nil)
-  (JR/fset this :KEY_START nil)
-  (JR/fset this :MENU_START nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :startString nil)
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :flash false)
-  (JR/fset this :anchor 0)
-  (JR/fset this :beginWidth 0)
-  (JR/fset this :line 0)
+  (JR/fdefault this :displayInfo nil)
+  (JR/fdefault this :PRESS_START nil)
+  (JR/fdefault this :KEY_START nil)
+  (JR/fdefault this :MENU_START nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :startString nil)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :flash false)
+  (JR/fdefault this :anchor 0)
+  (JR/fdefault this :beginWidth 0)
+  (JR/fdefault this :line 0)
     (JR/fset this :displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :PRESS_START "Press Screen To Start")
     (JR/fset this :KEY_START "Press or Click F2 To Begin")
@@ -68,7 +70,7 @@
   (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
         (JR/fset this :beginWidth (JR/ishr (JR/invoke (JR/invoke @l_graphics :jm_getFont_0) :jm_stringWidth_1 (JR/fget this :startString)) 1))
-        (JR/fset this :line (+ (unchecked-int (unchecked-multiply 4 (JR/scall 'MyFontProcessor :jm_defaultCharWidth_1 @l_font))) (JR/ishr (JR/invoke @l_font :jm_getHeight_0) 1)))
+        (JR/fset this :line (JR/add (unchecked-int (unchecked-multiply 4 (JR/scall 'MyFontProcessor :jm_defaultCharWidth_1 @l_font))) (JR/ishr (JR/invoke @l_font :jm_getHeight_0) 1)))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 
     

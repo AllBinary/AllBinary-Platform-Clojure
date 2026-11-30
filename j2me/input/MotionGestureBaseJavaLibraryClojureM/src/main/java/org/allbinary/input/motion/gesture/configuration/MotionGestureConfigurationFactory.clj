@@ -23,10 +23,12 @@
 (defn jstatic_config [] (JR/ensure-init jclinit-state jclinit) @jsv_config)
 (defn jstatic_set_config [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_config v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_config (MotionGestureConfiguration/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

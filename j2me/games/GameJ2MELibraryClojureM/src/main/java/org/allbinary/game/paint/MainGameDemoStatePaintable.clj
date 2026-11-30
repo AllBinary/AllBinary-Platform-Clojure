@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ownershipPaintableInterface nil)
-  (JR/fset this :menuPaintableInterface nil)
+  (JR/fdefault this :ownershipPaintableInterface nil)
+  (JR/fdefault this :menuPaintableInterface nil)
   this)
 
     

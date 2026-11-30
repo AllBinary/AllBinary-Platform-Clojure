@@ -21,22 +21,24 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :ABOUT nil)
-  (JR/fset this :info nil)
-  (JR/fset this :developers nil)
-  (JR/fset this :paintableArray nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :charHeight 0)
-  (JR/fset this :aboutBeginWidth 0)
-  (JR/fset this :infoBeginWidth nil)
-  (JR/fset this :developersBeginWidth nil)
-  (JR/fset this :anchor 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :ABOUT nil)
+  (JR/fdefault this :info nil)
+  (JR/fdefault this :developers nil)
+  (JR/fdefault this :paintableArray nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :charHeight 0)
+  (JR/fdefault this :aboutBeginWidth 0)
+  (JR/fdefault this :infoBeginWidth nil)
+  (JR/fdefault this :developersBeginWidth nil)
+  (JR/fdefault this :anchor 0)
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :ABOUT (JR/fget (JR/scall 'CanvasStrings :jm_getInstance_0) :ABOUT))
     (JR/fset this :paintableArray (JR/afrom "Object" 1 [this]))

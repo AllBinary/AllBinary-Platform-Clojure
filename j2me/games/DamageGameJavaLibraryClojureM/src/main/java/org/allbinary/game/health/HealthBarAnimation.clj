@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicColorFactory nil)
-  (JR/fset this :x2 0)
-  (JR/fset this :thickness 0)
-  (JR/fset this :location 0)
-  (JR/fset this :allbinaryLayer nil)
+  (JR/fdefault this :basicColorFactory nil)
+  (JR/fdefault this :x2 0)
+  (JR/fdefault this :thickness 0)
+  (JR/fdefault this :location 0)
+  (JR/fdefault this :allbinaryLayer nil)
     (JR/fset this :basicColorFactory (JR/scall 'BasicColorFactory :jm_getInstance_0))
   this)
 

@@ -23,20 +23,22 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (SensorFeatureFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NO_ORIENTATION nil)
-  (JR/fset this :ORIENTATION_SENSORS nil)
-  (JR/fset this :SIMULATED_ORIENTATION_SENSORS nil)
-  (JR/fset this :YAW nil)
-  (JR/fset this :YAW_MINUS_RIGHT_PLUS_LEFT nil)
-  (JR/fset this :YAW_MINUS_LEFT_PLUS_RIGHT nil)
-  (JR/fset this :PITCH nil)
-  (JR/fset this :ROLL nil)
+  (JR/fdefault this :NO_ORIENTATION nil)
+  (JR/fdefault this :ORIENTATION_SENSORS nil)
+  (JR/fdefault this :SIMULATED_ORIENTATION_SENSORS nil)
+  (JR/fdefault this :YAW nil)
+  (JR/fdefault this :YAW_MINUS_RIGHT_PLUS_LEFT nil)
+  (JR/fdefault this :YAW_MINUS_LEFT_PLUS_RIGHT nil)
+  (JR/fdefault this :PITCH nil)
+  (JR/fdefault this :ROLL nil)
     (JR/fset this :NO_ORIENTATION (SensorFeature/jnew_1 "No Orientation"))
     (JR/fset this :ORIENTATION_SENSORS (SensorFeature/jnew_1 "Orientation Sensors"))
     (JR/fset this :SIMULATED_ORIENTATION_SENSORS (SensorFeature/jnew_1 "Simulated Orientation Sensors"))

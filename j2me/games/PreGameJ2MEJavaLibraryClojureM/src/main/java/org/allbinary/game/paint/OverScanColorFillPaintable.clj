@@ -20,9 +20,11 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -40,7 +42,7 @@
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :colorP))
-        (JR/invoke @l_graphics :jm_fillRect_4 (- (JR/invoke @l_graphics :jm_getClipX_0)) (- (JR/invoke @l_graphics :jm_getClipY_0)) (+ (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0) (* (JR/invoke @l_graphics :jm_getClipX_0) 2)) (+ (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHeight_0) (* (JR/invoke @l_graphics :jm_getClipY_0) 2)))))
+        (JR/invoke @l_graphics :jm_fillRect_4 (- (JR/invoke @l_graphics :jm_getClipX_0)) (- (JR/invoke @l_graphics :jm_getClipY_0)) (JR/add (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0) (* (JR/invoke @l_graphics :jm_getClipX_0) 2)) (JR/add (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHeight_0) (* (JR/invoke @l_graphics :jm_getClipY_0) 2)))))
 
 
 

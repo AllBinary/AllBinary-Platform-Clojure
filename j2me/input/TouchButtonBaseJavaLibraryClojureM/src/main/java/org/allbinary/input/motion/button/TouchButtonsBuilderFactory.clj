@@ -23,10 +23,12 @@
 (defn jstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NO_TOUCH_BUTTON_BUILDER_FACTORY)
 (defn jstatic_set_NO_TOUCH_BUTTON_BUILDER_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NO_TOUCH_BUTTON_BUILDER_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NO_TOUCH_BUTTON_BUILDER_FACTORY (TouchButtonsBuilderFactory/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

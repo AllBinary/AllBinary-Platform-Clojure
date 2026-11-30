@@ -11,14 +11,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameAdStateFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameAdStateArray nil)
-  (JR/fset this :gameAdState nil)
+  (JR/fdefault this :gameAdStateArray nil)
+  (JR/fdefault this :gameAdState nil)
     (JR/fset this :gameAdStateArray (JR/afrom "Object" 1 [(GameAdState/jnew_1 (AppNameLicensingAdConfiguration/jnew_0))]))
     (JR/fset this :gameAdState (JR/aget* (JR/fget this :gameAdStateArray) 0))
   this)

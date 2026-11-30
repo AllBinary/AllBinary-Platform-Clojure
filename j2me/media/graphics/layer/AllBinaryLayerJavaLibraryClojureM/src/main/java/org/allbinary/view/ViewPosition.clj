@@ -20,12 +20,14 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :allbinaryLayer nil)
+  (JR/fdefault this :allbinaryLayer nil)
     (JR/fset this :allbinaryLayer (JR/sget 'AllBinaryLayer "NULL_ALLBINARY_LAYER"))
   this)
 

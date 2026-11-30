@@ -11,16 +11,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (CacheTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NO_CACHE nil)
-  (JR/fset this :CACHE nil)
-  (JR/fset this :SET nil)
-  (JR/fset this :CACHE_VECTOR nil)
+  (JR/fdefault this :NO_CACHE nil)
+  (JR/fdefault this :CACHE nil)
+  (JR/fdefault this :SET nil)
+  (JR/fdefault this :CACHE_VECTOR nil)
     (JR/fset this :NO_CACHE (CacheType/jnew_2 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
     (JR/fset this :CACHE (CacheType/jnew_2 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
     (JR/fset this :SET (CacheType/jnew_2 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) "Set"))

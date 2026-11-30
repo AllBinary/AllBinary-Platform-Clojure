@@ -23,23 +23,25 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PersistanceStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SAVING nil)
-  (JR/fset this :NUMBER_OF_RECORDS nil)
-  (JR/fset this :LOADING_ID nil)
-  (JR/fset this :LOAD_ALL nil)
-  (JR/fset this :DELETING_WITH_ID nil)
-  (JR/fset this :CLOSING_RECORDSTORE nil)
-  (JR/fset this :NOT_SAVING nil)
-  (JR/fset this :ERROR_LOADING nil)
-  (JR/fset this :ERROR_LOADING_ID nil)
-  (JR/fset this :ID nil)
-  (JR/fset this :GAME_ACTION_INPUT nil)
+  (JR/fdefault this :SAVING nil)
+  (JR/fdefault this :NUMBER_OF_RECORDS nil)
+  (JR/fdefault this :LOADING_ID nil)
+  (JR/fdefault this :LOAD_ALL nil)
+  (JR/fdefault this :DELETING_WITH_ID nil)
+  (JR/fdefault this :CLOSING_RECORDSTORE nil)
+  (JR/fdefault this :NOT_SAVING nil)
+  (JR/fdefault this :ERROR_LOADING nil)
+  (JR/fdefault this :ERROR_LOADING_ID nil)
+  (JR/fdefault this :ID nil)
+  (JR/fdefault this :GAME_ACTION_INPUT nil)
     (JR/fset this :SAVING "Saving: ")
     (JR/fset this :NUMBER_OF_RECORDS "Number of records: ")
     (JR/fset this :LOADING_ID "Loading data with id: ")

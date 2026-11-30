@@ -23,10 +23,12 @@
 (defn jstatic_NULL_GL10 [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_GL10)
 (defn jstatic_set_NULL_GL10 [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_GL10 v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_GL10 (NullGL10/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

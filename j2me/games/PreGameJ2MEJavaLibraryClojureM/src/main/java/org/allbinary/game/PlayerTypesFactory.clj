@@ -23,15 +23,17 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (PlayerTypesFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :PLAYER_TYPE_ONE nil)
-  (JR/fset this :PLAYER_TYPE_TWO nil)
-  (JR/fset this :PLAYER_TYPE_THREE nil)
+  (JR/fdefault this :PLAYER_TYPE_ONE nil)
+  (JR/fdefault this :PLAYER_TYPE_TWO nil)
+  (JR/fdefault this :PLAYER_TYPE_THREE nil)
     (JR/fset this :PLAYER_TYPE_ONE (PlayerType/jnew_2 "Player Type One" 0))
     (JR/fset this :PLAYER_TYPE_TWO (PlayerType/jnew_2 "Player Type Two" 1))
     (JR/fset this :PLAYER_TYPE_THREE (PlayerType/jnew_2 "Player Type Three" 2))

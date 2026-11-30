@@ -719,7 +719,7 @@
 (defn jstatic_GL_ZERO [] (JR/ensure-init jclinit-state jclinit) @jsv_GL_ZERO)
 (defn jstatic_set_GL_ZERO [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_GL_ZERO v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_GL_ADD 260)
     (reset! jsv_GL_ALIASED_LINE_WIDTH_RANGE 33902)
@@ -821,6 +821,10 @@
     (reset! jsv_GL_MAX_MODELVIEW_STACK_DEPTH 3382)
     (reset! jsv_GL_MAX_PROJECTION_STACK_DEPTH 3384)
     (reset! jsv_GL_MAX_TEXTURE_SIZE 3379)
+    nil))
+
+(defn jclinit_p2 []
+  (let [this nil]
     (reset! jsv_GL_MAX_TEXTURE_STACK_DEPTH 3385)
     (reset! jsv_GL_MAX_TEXTURE_UNITS 34018)
     (reset! jsv_GL_MAX_VIEWPORT_DIMS 3386)
@@ -921,6 +925,10 @@
     (reset! jsv_GL_TEXTURE7 33991)
     (reset! jsv_GL_TEXTURE8 33992)
     (reset! jsv_GL_TEXTURE9 33993)
+    nil))
+
+(defn jclinit_p3 []
+  (let [this nil]
     (reset! jsv_GL_TEXTURE10 33994)
     (reset! jsv_GL_TEXTURE11 33995)
     (reset! jsv_GL_TEXTURE12 33996)
@@ -959,6 +967,8 @@
     (reset! jsv_GL_XOR 5382)
     (reset! jsv_GL_ZERO 0)
     nil))
+
+(defn jclinit [] (jclinit_p1) (jclinit_p2) (jclinit_p3) nil)
 
     
     

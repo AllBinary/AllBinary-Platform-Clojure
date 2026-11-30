@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :selectedAnimationArray nil)
-  (JR/fset this :unSelectedAnimationArray nil)
+  (JR/fdefault this :selectedAnimationArray nil)
+  (JR/fdefault this :unSelectedAnimationArray nil)
     (JR/fset this :selectedAnimationArray (JR/anew "Object" 1 16))
     (JR/fset this :unSelectedAnimationArray (JR/anew "Object" 1 16))
   this)
@@ -75,9 +77,9 @@
         (vreset! l_width (JR/invoke @l_item :jm_getMinimumWidth_0))
         (vreset! l_height (JR/invoke @l_item :jm_getMinimumHeight_0))
         (vreset! l_adjustedBorder 3)
-        (vreset! l_offset (- (+ (JR/fget this :halfBorder) @l_adjustedBorder)))
-        (vreset! l_rectWidth (- (+ @l_width (JR/fget this :border)) @l_adjustedBorder))
-        (vreset! l_rectHeight (- (+ @l_height (JR/fget this :border)) @l_adjustedBorder))
+        (vreset! l_offset (- (JR/add (JR/fget this :halfBorder) @l_adjustedBorder)))
+        (vreset! l_rectWidth (- (JR/add @l_width (JR/fget this :border)) @l_adjustedBorder))
+        (vreset! l_rectHeight (- (JR/add @l_height (JR/fget this :border)) @l_adjustedBorder))
         (if (or (JR/scall 'J2MEUtil :jm_isJ2ME_0) (JR/scall 'J2MEUtil :jm_isHTML_0))
             (do
             (JR/aset* (JR/fget this :selectedAnimationArray) @l_index (RectangleAdjustedAnimation/jnew_5 @l_rectWidth @l_rectHeight @l_offset @l_offset @l_selectedButtonColor)))
@@ -107,9 +109,9 @@
         (vreset! l_width (JR/invoke @l_item :jm_getMinimumWidth_0))
         (vreset! l_height (JR/invoke @l_item :jm_getMinimumHeight_0))
         (vreset! l_adjustedBorder 3)
-        (vreset! l_offset (- (+ (JR/fget this :halfBorder) @l_adjustedBorder)))
-        (vreset! l_rectWidth (- (+ @l_width (JR/fget this :border)) @l_adjustedBorder))
-        (vreset! l_rectHeight (- (+ @l_height (JR/fget this :border)) @l_adjustedBorder))
+        (vreset! l_offset (- (JR/add (JR/fget this :halfBorder) @l_adjustedBorder)))
+        (vreset! l_rectWidth (- (JR/add @l_width (JR/fget this :border)) @l_adjustedBorder))
+        (vreset! l_rectHeight (- (JR/add @l_height (JR/fget this :border)) @l_adjustedBorder))
         (if (or (JR/scall 'J2MEUtil :jm_isJ2ME_0) (JR/scall 'J2MEUtil :jm_isHTML_0))
             (do
             (vreset! l_rectangleAdjustedAnimation (JR/aget* (JR/fget this :selectedAnimationArray) @l_index))

@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :totalColumns 0)
-  (JR/fset this :totalRows 0)
-  (JR/fset this :columnsRemainder 0)
-  (JR/fset this :rowsRemainder 0)
-  (JR/fset this :columnsRemainderHalf 0)
-  (JR/fset this :rowsRemainderHalf 0)
+  (JR/fdefault this :totalColumns 0)
+  (JR/fdefault this :totalRows 0)
+  (JR/fdefault this :columnsRemainder 0)
+  (JR/fdefault this :rowsRemainder 0)
+  (JR/fdefault this :columnsRemainderHalf 0)
+  (JR/fdefault this :rowsRemainderHalf 0)
   this)
 
     

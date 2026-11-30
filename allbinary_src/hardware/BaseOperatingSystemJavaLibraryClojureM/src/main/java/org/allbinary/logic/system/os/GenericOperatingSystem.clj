@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :osName nil)
-  (JR/fset this :osArch nil)
-  (JR/fset this :osVersion nil)
-  (JR/fset this :characterSet nil)
-  (JR/fset this :scalable false)
+  (JR/fdefault this :osName nil)
+  (JR/fdefault this :osArch nil)
+  (JR/fdefault this :osVersion nil)
+  (JR/fdefault this :characterSet nil)
+  (JR/fdefault this :scalable false)
     (JR/fset this :characterSet (CharacterSet/jnew_0))
     (JR/fset this :scalable false)
   this)

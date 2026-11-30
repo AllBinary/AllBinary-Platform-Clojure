@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :m_int_RoleId 0)
-  (JR/fset this :role nil)
-  (JR/fset this :displayValue nil)
-  (JR/fset this :sessionTimeout 0)
-  (JR/fset this :sessionInactivityTimeout 0)
+  (JR/fdefault this :m_int_RoleId 0)
+  (JR/fdefault this :role nil)
+  (JR/fdefault this :displayValue nil)
+  (JR/fdefault this :sessionTimeout 0)
+  (JR/fdefault this :sessionInactivityTimeout 0)
   this)
 
     

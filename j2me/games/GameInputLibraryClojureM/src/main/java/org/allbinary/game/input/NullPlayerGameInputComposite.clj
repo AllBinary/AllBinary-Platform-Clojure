@@ -23,10 +23,12 @@
 (defn jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_PLAYER_GAME_INPUT_COMPOSITE)
 (defn jstatic_set_NULL_PLAYER_GAME_INPUT_COMPOSITE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_PLAYER_GAME_INPUT_COMPOSITE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_PLAYER_GAME_INPUT_COMPOSITE (NullPlayerGameInputComposite/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

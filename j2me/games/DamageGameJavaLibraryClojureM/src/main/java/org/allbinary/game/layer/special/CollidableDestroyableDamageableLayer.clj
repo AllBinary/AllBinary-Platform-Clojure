@@ -26,26 +26,28 @@
 (defn jstatic_READYFOREXPLOSION [] (JR/ensure-init jclinit-state jclinit) @jsv_READYFOREXPLOSION)
 (defn jstatic_set_READYFOREXPLOSION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_READYFOREXPLOSION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     (reset! jsv_READYFOREXPLOSION "ReadyForExplosion: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :groupInterface nil)
-  (JR/fset this :readyForExplosion false)
-  (JR/fset this :initWidth 0)
-  (JR/fset this :initHeight 0)
-  (JR/fset this :initX 0)
-  (JR/fset this :initY 0)
-  (JR/fset this :initZ 0)
-  (JR/fset this :partInterfaceArrayP nil)
-  (JR/fset this :pickupBehavior nil)
-  (JR/fset this :allBinaryGameLayerManagerP nil)
-  (JR/fset this :isDraggable false)
-  (JR/fset this :isDragged false)
-  (JR/fset this :isDropped false)
+  (JR/fdefault this :groupInterface nil)
+  (JR/fdefault this :readyForExplosion false)
+  (JR/fdefault this :initWidth 0)
+  (JR/fdefault this :initHeight 0)
+  (JR/fdefault this :initX 0)
+  (JR/fdefault this :initY 0)
+  (JR/fdefault this :initZ 0)
+  (JR/fdefault this :partInterfaceArrayP nil)
+  (JR/fdefault this :pickupBehavior nil)
+  (JR/fdefault this :allBinaryGameLayerManagerP nil)
+  (JR/fdefault this :isDraggable false)
+  (JR/fdefault this :isDragged false)
+  (JR/fdefault this :isDropped false)
     (JR/fset this :partInterfaceArrayP (JR/scall 'PartInterfaceUtil :jm_getZeroArray_0))
     (JR/fset this :allBinaryGameLayerManagerP (JR/scall 'AllBinaryGameLayerManager :jm_getNullInstance_0))
     (JR/fset this :isDraggable false)

@@ -23,10 +23,12 @@
 (defn jstatic_allBinaryAccelerometerSensor [] (JR/ensure-init jclinit-state jclinit) @jsv_allBinaryAccelerometerSensor)
 (defn jstatic_set_allBinaryAccelerometerSensor [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_allBinaryAccelerometerSensor v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_allBinaryAccelerometerSensor (JR/sget 'AllBinaryOrientationSensor "NULL_ALLBINARY_ORIENTATION_SENSOR"))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameGlobalsFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :newCanvas false)
-  (JR/fset this :newDisplaybleTime 0)
-  (JR/fset this :point nil)
+  (JR/fdefault this :newCanvas false)
+  (JR/fdefault this :newDisplaybleTime 0)
+  (JR/fdefault this :point nil)
     (JR/fset this :newCanvas true)
     (JR/fset this :newDisplaybleTime java.lang.Integer/MIN_VALUE)
     (JR/fset this :point (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO))

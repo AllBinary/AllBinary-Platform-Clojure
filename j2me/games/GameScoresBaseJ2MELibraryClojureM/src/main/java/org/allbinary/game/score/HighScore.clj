@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :id 0)
-  (JR/fset this :name nil)
-  (JR/fset this :gameInfo nil)
-  (JR/fset this :score 0)
-  (JR/fset this :scoreString nil)
+  (JR/fdefault this :id 0)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :gameInfo nil)
+  (JR/fdefault this :score 0)
+  (JR/fdefault this :scoreString nil)
   this)
 
     

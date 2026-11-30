@@ -24,13 +24,15 @@
 (defn jstatic_NULL_APP_URL_GLOBALS [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_APP_URL_GLOBALS)
 (defn jstatic_set_NULL_APP_URL_GLOBALS [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_APP_URL_GLOBALS v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_APP_URL_GLOBALS (AppUrlGlobals/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :path nil)
+  (JR/fdefault this :path nil)
     (JR/fset this :path (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
   this)
 

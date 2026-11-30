@@ -23,15 +23,17 @@
 (defn jstatic_inputProcessor [] (JR/ensure-init jclinit-state jclinit) @jsv_inputProcessor)
 (defn jstatic_set_inputProcessor [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_inputProcessor v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_inputProcessor (JR/sget 'SpecialGameInputFactory "NO_SPECIAL_GAME_INPUT"))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :PROCESS_GAME nil)
-  (JR/fset this :gameCanvas nil)
-  (JR/fset this :gameKeyFactory nil)
+  (JR/fdefault this :PROCESS_GAME nil)
+  (JR/fdefault this :gameCanvas nil)
+  (JR/fdefault this :gameKeyFactory nil)
     (JR/fset this :PROCESS_GAME "processGame")
     (JR/fset this :gameKeyFactory (JR/scall 'GameKeyFactory :jm_getInstance_0))
   this)

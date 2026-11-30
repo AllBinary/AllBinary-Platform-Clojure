@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (BasicArrayListUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NULL_ARRAY_OF_ARRAY nil)
-  (JR/fset this :myRandomFactory nil)
-  (JR/fset this :immutableInstance nil)
+  (JR/fdefault this :NULL_ARRAY_OF_ARRAY nil)
+  (JR/fdefault this :myRandomFactory nil)
+  (JR/fdefault this :immutableInstance nil)
     (JR/fset this :NULL_ARRAY_OF_ARRAY (JR/anew "Object" 2 0 0))
     (JR/fset this :myRandomFactory (JR/scall 'MyRandomFactory :jm_getInstance_0))
     (JR/fset this :immutableInstance (ImmutableBasicArrayList/jnew_2 "Immutable" 0))

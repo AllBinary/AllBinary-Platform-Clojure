@@ -23,26 +23,28 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :SPECIAL_BUTTON_SIX nil)
-  (JR/fset this :SPECIAL_BUTTON_FIVE nil)
-  (JR/fset this :SPECIAL_BUTTON_FOUR nil)
-  (JR/fset this :SPECIAL_BUTTON_THREE nil)
-  (JR/fset this :SPECIAL_BUTTON_TWO nil)
-  (JR/fset this :SPECIAL_BUTTON_ONE nil)
-  (JR/fset this :UP nil)
-  (JR/fset this :LEFT nil)
-  (JR/fset this :RIGHT nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :initialized false)
-  (JR/fset this :list nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :SPECIAL_BUTTON_SIX nil)
+  (JR/fdefault this :SPECIAL_BUTTON_FIVE nil)
+  (JR/fdefault this :SPECIAL_BUTTON_FOUR nil)
+  (JR/fdefault this :SPECIAL_BUTTON_THREE nil)
+  (JR/fdefault this :SPECIAL_BUTTON_TWO nil)
+  (JR/fdefault this :SPECIAL_BUTTON_ONE nil)
+  (JR/fdefault this :UP nil)
+  (JR/fdefault this :LEFT nil)
+  (JR/fdefault this :RIGHT nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :initialized false)
+  (JR/fdefault this :list nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :SPECIAL_BUTTON_SIX (TouchButtonInput/jnew_2 (unchecked-int (unchecked-subtract (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX) 30)) "Button 6"))
     (JR/fset this :SPECIAL_BUTTON_FIVE (TouchButtonInput/jnew_2 (unchecked-int (unchecked-subtract (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX) 31)) "Button 5"))

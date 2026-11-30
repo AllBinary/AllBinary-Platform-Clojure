@@ -8,18 +8,20 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :systemWrapper nil)
-  (JR/fset this :tsUtil nil)
-  (JR/fset this :layerManagerLogging nil)
-  (JR/fset this :list nil)
-  (JR/fset this :anyType nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :systemWrapper nil)
+  (JR/fdefault this :tsUtil nil)
+  (JR/fdefault this :layerManagerLogging nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :anyType nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :systemWrapper (JR/scall 'ABSystemWrapper :jm_getInstance_0))

@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicSetColorUtil nil)
-  (JR/fset this :BLACK nil)
+  (JR/fdefault this :basicSetColorUtil nil)
+  (JR/fdefault this :BLACK nil)
     (JR/fset this :basicSetColorUtil (JR/scall 'BasicColorSetUtil :jm_getInstance_0))
     (JR/fset this :BLACK (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLACK))
   this)

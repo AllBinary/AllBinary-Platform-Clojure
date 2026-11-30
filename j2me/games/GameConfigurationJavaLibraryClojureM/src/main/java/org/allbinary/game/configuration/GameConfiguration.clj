@@ -23,18 +23,20 @@
 (defn jstatic_MIN_VALUE [] (JR/ensure-init jclinit-state jclinit) @jsv_MIN_VALUE)
 (defn jstatic_set_MIN_VALUE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_MIN_VALUE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_MIN_VALUE (long java.lang.Integer/MIN_VALUE))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :name nil)
-  (JR/fset this :defaultValue nil)
-  (JR/fset this :value nil)
-  (JR/fset this :minValue nil)
-  (JR/fset this :maxValue nil)
-  (JR/fset this :modifiable nil)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :defaultValue nil)
+  (JR/fdefault this :value nil)
+  (JR/fdefault this :minValue nil)
+  (JR/fdefault this :maxValue nil)
+  (JR/fdefault this :modifiable nil)
     (JR/fset this :name (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :defaultValue (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 0))
     (JR/fset this :value (GameConfiguration/jstatic_MIN_VALUE))

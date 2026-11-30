@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :pickedUpLayerType nil)
-  (JR/fset this :iconLayer nil)
-  (JR/fset this :animationInterface nil)
+  (JR/fdefault this :pickedUpLayerType nil)
+  (JR/fdefault this :iconLayer nil)
+  (JR/fdefault this :animationInterface nil)
   this)
 
     

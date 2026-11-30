@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :timeHelper nil)
-  (JR/fset this :gameCommandCanvas nil)
+  (JR/fdefault this :timeHelper nil)
+  (JR/fdefault this :gameCommandCanvas nil)
     (JR/fset this :timeHelper (TimeDelayHelper/jnew_1 25))
   this)
 

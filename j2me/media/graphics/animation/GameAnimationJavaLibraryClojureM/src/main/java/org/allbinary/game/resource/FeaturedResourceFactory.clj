@@ -20,23 +20,25 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :list nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :ANIMATION_FEATURES nil)
-  (JR/fset this :IMAGE_LABEL nil)
-  (JR/fset this :IMAGE_GRAPHICS_ARRAY nil)
-  (JR/fset this :IMAGE_GRAPHICS_ROTATION nil)
-  (JR/fset this :SPRITE_QUARTER nil)
-  (JR/fset this :SPRITE_FULL nil)
-  (JR/fset this :IS_LOADING_LEVEL_LABEL nil)
-  (JR/fset this :IS_FEATURE nil)
-  (JR/fset this :GAME_FEATURE_CONTROLLED nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :ANIMATION_FEATURES nil)
+  (JR/fdefault this :IMAGE_LABEL nil)
+  (JR/fdefault this :IMAGE_GRAPHICS_ARRAY nil)
+  (JR/fdefault this :IMAGE_GRAPHICS_ROTATION nil)
+  (JR/fdefault this :SPRITE_QUARTER nil)
+  (JR/fdefault this :SPRITE_FULL nil)
+  (JR/fdefault this :IS_LOADING_LEVEL_LABEL nil)
+  (JR/fdefault this :IS_FEATURE nil)
+  (JR/fdefault this :GAME_FEATURE_CONTROLLED nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :list (BasicArrayListD/jnew_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

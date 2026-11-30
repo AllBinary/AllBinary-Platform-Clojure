@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :frameUtil nil)
-  (JR/fset this :directionUtil nil)
-  (JR/fset this :angleInfo nil)
-  (JR/fset this :circularIndexUtil nil)
+  (JR/fdefault this :frameUtil nil)
+  (JR/fdefault this :directionUtil nil)
+  (JR/fdefault this :angleInfo nil)
+  (JR/fdefault this :circularIndexUtil nil)
     (JR/fset this :frameUtil (JR/scall 'FrameUtil :jm_getInstance_0))
     (JR/fset this :directionUtil (JR/scall 'DirectionUtil :jm_getInstance_0))
   this)

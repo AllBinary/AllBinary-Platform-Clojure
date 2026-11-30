@@ -23,13 +23,15 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LockedFeatureNotificationUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameNotificationEvent nil)
+  (JR/fdefault this :gameNotificationEvent nil)
     (JR/fset this :gameNotificationEvent (GameNotificationEvent/jnew_5 this (JR/fget (JR/scall 'LicenseStrings :jm_getInstance_0) :LOCKED) (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 3) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :RED) (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE)))
   this)
 

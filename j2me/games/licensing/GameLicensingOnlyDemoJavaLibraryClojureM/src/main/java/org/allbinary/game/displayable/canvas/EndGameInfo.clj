@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NORMAL_GAME_OVER_WIN nil)
-  (JR/fset this :TEASER_DEMO_GAME_END_LAST_LEVEL nil)
-  (JR/fset this :TEASER_DEMO_GAME_END nil)
-  (JR/fset this :gameOverStr nil)
-  (JR/fset this :winStr nil)
+  (JR/fdefault this :NORMAL_GAME_OVER_WIN nil)
+  (JR/fdefault this :TEASER_DEMO_GAME_END_LAST_LEVEL nil)
+  (JR/fdefault this :TEASER_DEMO_GAME_END nil)
+  (JR/fdefault this :gameOverStr nil)
+  (JR/fdefault this :winStr nil)
     (JR/fset this :NORMAL_GAME_OVER_WIN "You Won")
     (JR/fset this :TEASER_DEMO_GAME_END_LAST_LEVEL "End of Demo.")
     (JR/fset this :TEASER_DEMO_GAME_END "Demo Game Over.")

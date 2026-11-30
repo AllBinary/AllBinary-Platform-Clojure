@@ -23,10 +23,12 @@
 (defn jstatic_classLoader [] (JR/ensure-init jclinit-state jclinit) @jsv_classLoader)
 (defn jstatic_set_classLoader [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_classLoader v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_classLoader (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

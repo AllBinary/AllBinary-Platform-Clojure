@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ID nil)
-  (JR/fset this :GROUP_NAME_LABEL nil)
-  (JR/fset this :ID_LABEL nil)
-  (JR/fset this :ADDING_LABEL nil)
-  (JR/fset this :TO_LABEL nil)
+  (JR/fdefault this :ID nil)
+  (JR/fdefault this :GROUP_NAME_LABEL nil)
+  (JR/fdefault this :ID_LABEL nil)
+  (JR/fdefault this :ADDING_LABEL nil)
+  (JR/fdefault this :TO_LABEL nil)
     (JR/fset this :ID (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 10))
     (JR/fset this :GROUP_NAME_LABEL "Group Name: ")
     (JR/fset this :ID_LABEL " Id: ")

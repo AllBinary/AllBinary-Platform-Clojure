@@ -24,10 +24,12 @@
 (defn jstatic_LOG [] (JR/ensure-init jclinit-state jclinit) @jsv_LOG)
 (defn jstatic_set_LOG [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_LOG v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_LOG (Log/jnew_4 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

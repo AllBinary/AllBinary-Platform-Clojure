@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :lifeInterface nil)
-  (JR/fset this :xArray nil)
-  (JR/fset this :animationInterface nil)
+  (JR/fdefault this :lifeInterface nil)
+  (JR/fdefault this :xArray nil)
+  (JR/fdefault this :animationInterface nil)
   this)
 
     

@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :pointBasicArrayList nil)
-  (JR/fset this :noDecimalTrigTable nil)
+  (JR/fdefault this :pointBasicArrayList nil)
+  (JR/fdefault this :noDecimalTrigTable nil)
     (JR/fset this :noDecimalTrigTable (JR/scall 'NoDecimalTrigTable :jm_getInstance_0))
   this)
 

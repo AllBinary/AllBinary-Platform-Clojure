@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (BufferedWriterUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :commonLabels nil)
-  (JR/fset this :REMOVING_OLD nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :commonLabels nil)
+  (JR/fdefault this :REMOVING_OLD nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :commonLabels (JR/scall 'CommonLabels :jm_getInstance_0))
@@ -52,7 +54,7 @@
         (BufferedWriterUtil/jstatic_instance)))
 
     
-(defn jm_overwrite_2 [this p_path p_data]
+(defn jm_overwrite_2_oLjava_lang_String_Ljava_lang_String_ [this p_path p_data]
   (let [ l_path (volatile! p_path) l_data (volatile! p_data) l_abFile (volatile! nil) l_name (volatile! nil) l_abFileDirectory (volatile! nil) l_stringBuilder (volatile! nil) l_result (volatile! nil)]
         (vreset! l_abFile (JR/scall 'AbFile :jm_createAbFile_1 @l_path))
         (if (JR/invoke @l_abFile :jm_exists_0)
@@ -73,8 +75,12 @@
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringBuilder :jm_append_1 (JR/fget (JR/fget this :commonLabels) :RESULT_)) :jm_appendboolean_1 @l_result)) this (JR/fget (JR/fget this :commonStrings) :CREATE))))))
         (JR/invoke this :jm_write_2 @l_abFile @l_data)))
 
+(declare jm_overwrite_2_oLjava_lang_String_Ljava_lang_String_ jm_overwrite_2_oLorg_allbinary_logic_io_file_AbFile_Ljava_lang_String_)
+(defn jm_overwrite_2 [& jargs]
+  (JR/overload "jm_overwrite_2" [["Ljava/lang/String;Ljava/lang/String;" jm_overwrite_2_oLjava_lang_String_Ljava_lang_String_]["Lorg/allbinary/logic/io/file/AbFile;Ljava/lang/String;" jm_overwrite_2_oLorg_allbinary_logic_io_file_AbFile_Ljava_lang_String_]] (rest jargs) jargs))
+
     
-(defn jm_overwrite_2 [this p_abFile p_data]
+(defn jm_overwrite_2_oLorg_allbinary_logic_io_file_AbFile_Ljava_lang_String_ [this p_abFile p_data]
   (let [ l_abFile (volatile! p_abFile) l_data (volatile! p_data) l_name (volatile! nil) l_abFileDirectory (volatile! nil) l_stringBuilder (volatile! nil) l_result (volatile! nil)]
         (if (JR/invoke @l_abFile :jm_exists_0)
             (do

@@ -23,14 +23,16 @@
 (defn jstatic_TIME [] (JR/ensure-init jclinit-state jclinit) @jsv_TIME)
 (defn jstatic_set_TIME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_TIME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_TIME (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 1))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :maxFireDelayTimeHelper nil)
-  (JR/fset this :delay 0)
+  (JR/fdefault this :maxFireDelayTimeHelper nil)
+  (JR/fdefault this :delay 0)
     (JR/fset this :maxFireDelayTimeHelper (TimeDelayHelper/jnew_1 0))
   this)
 

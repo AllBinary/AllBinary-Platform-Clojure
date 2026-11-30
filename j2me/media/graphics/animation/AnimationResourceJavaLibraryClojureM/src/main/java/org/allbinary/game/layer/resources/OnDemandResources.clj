@@ -23,13 +23,15 @@
 (defn jstatic_NULL_ON_DEMAND_RESOURCES [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ON_DEMAND_RESOURCES)
 (defn jstatic_set_NULL_ON_DEMAND_RESOURCES [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ON_DEMAND_RESOURCES v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ON_DEMAND_RESOURCES (OnDemandResources/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
+  (JR/fdefault this :logUtil nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 

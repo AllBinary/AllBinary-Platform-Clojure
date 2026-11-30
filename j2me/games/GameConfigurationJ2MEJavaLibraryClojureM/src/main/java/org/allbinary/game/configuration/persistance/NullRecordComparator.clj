@@ -23,10 +23,12 @@
 (defn jstatic_NULL_RECORD_COMPARATOR [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_RECORD_COMPARATOR)
 (defn jstatic_set_NULL_RECORD_COMPARATOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_RECORD_COMPARATOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_RECORD_COMPARATOR (NullRecordComparator/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

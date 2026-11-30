@@ -23,23 +23,25 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (AngleFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :TOTAL_ANGLE 0)
-  (JR/fset this :QUARTER_TOTAL_ANGLE 0)
-  (JR/fset this :angleArray nil)
-  (JR/fset this :NEGATIVE_ONE 0)
-  (JR/fset this :NOT_ANGLE nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :UP nil)
-  (JR/fset this :LEFT nil)
-  (JR/fset this :RIGHT nil)
-  (JR/fset this :frameUtil nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :TOTAL_ANGLE 0)
+  (JR/fdefault this :QUARTER_TOTAL_ANGLE 0)
+  (JR/fdefault this :angleArray nil)
+  (JR/fdefault this :NEGATIVE_ONE 0)
+  (JR/fdefault this :NOT_ANGLE nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :UP nil)
+  (JR/fdefault this :LEFT nil)
+  (JR/fdefault this :RIGHT nil)
+  (JR/fdefault this :frameUtil nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :TOTAL_ANGLE 360)
     (JR/fset this :QUARTER_TOTAL_ANGLE 90)

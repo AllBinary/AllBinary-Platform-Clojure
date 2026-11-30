@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :progressCanvas nil)
-  (JR/fset this :isLast false)
-  (JR/fset this :textBox nil)
+  (JR/fdefault this :progressCanvas nil)
+  (JR/fdefault this :isLast false)
+  (JR/fdefault this :textBox nil)
     (JR/fset this :progressCanvas (JR/scall 'ProgressCanvasFactory :jm_getInstance_0))
   this)
 

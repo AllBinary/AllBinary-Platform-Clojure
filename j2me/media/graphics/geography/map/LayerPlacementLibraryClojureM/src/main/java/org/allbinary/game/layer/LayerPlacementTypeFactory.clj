@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LayerPlacementTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MAP nil)
-  (JR/fset this :LEFT nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :UP nil)
-  (JR/fset this :RIGHT nil)
+  (JR/fdefault this :MAP nil)
+  (JR/fdefault this :LEFT nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :UP nil)
+  (JR/fdefault this :RIGHT nil)
     (JR/fset this :MAP (LayerPlacementType/jnew_1 java.lang.Integer/MAX_VALUE))
     (JR/fset this :LEFT (LayerPlacementType/jnew_1 (JR/invoke (JR/fget (JR/scall 'DirectionFactory :jm_getInstance_0) :LEFT) :jm_getValue_0)))
     (JR/fset this :DOWN (LayerPlacementType/jnew_1 (JR/invoke (JR/fget (JR/scall 'DirectionFactory :jm_getInstance_0) :DOWN) :jm_getValue_0)))

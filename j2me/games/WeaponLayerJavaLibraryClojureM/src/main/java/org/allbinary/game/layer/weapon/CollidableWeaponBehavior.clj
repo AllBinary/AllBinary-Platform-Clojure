@@ -23,14 +23,16 @@
 (defn jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_COLLIDABLE_WEAPON_BEHAVIOR)
 (defn jstatic_set_NULL_COLLIDABLE_WEAPON_BEHAVIOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_COLLIDABLE_WEAPON_BEHAVIOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COLLIDABLE_WEAPON_BEHAVIOR (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :collided false)
-  (JR/fset this :collisionHelper nil)
+  (JR/fdefault this :collided false)
+  (JR/fdefault this :collisionHelper nil)
   this)
 
     

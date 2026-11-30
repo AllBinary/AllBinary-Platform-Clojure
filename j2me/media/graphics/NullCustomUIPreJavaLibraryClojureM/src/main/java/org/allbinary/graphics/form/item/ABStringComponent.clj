@@ -11,10 +11,12 @@
 (defn jstatic_NULL_STRING_COMPONENT [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_STRING_COMPONENT)
 (defn jstatic_set_NULL_STRING_COMPONENT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_STRING_COMPONENT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_STRING_COMPONENT (ABStringComponent/jnew_2 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLACK) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

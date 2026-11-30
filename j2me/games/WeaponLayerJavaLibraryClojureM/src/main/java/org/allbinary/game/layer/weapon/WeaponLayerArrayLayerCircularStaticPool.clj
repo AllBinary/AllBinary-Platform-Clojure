@@ -23,19 +23,24 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (WeaponLayerArrayLayerCircularStaticPool/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MAX 0)
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :WEAPONLAYER_ARRAY nil)
-  (JR/fset this :TWO_WEAPONLAYER_ARRAY nil)
-  (JR/fset this :THREE_WEAPONLAYER_ARRAY nil)
+  (JR/fdefault this :MAX 0)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :WEAPONLAYER_ARRAY nil)
+  (JR/fdefault this :TWO_WEAPONLAYER_ARRAY nil)
+  (JR/fdefault this :THREE_WEAPONLAYER_ARRAY nil)
     (JR/fset this :MAX 5)
     (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/fget this :MAX)))
+    (JR/fset this :WEAPONLAYER_ARRAY (JR/anew "Object" 2 (unchecked-int (unchecked-multiply (JR/fget this :MAX) 2))))
+    (JR/fset this :TWO_WEAPONLAYER_ARRAY (JR/anew "Object" 2 (JR/fget this :MAX)))
+    (JR/fset this :THREE_WEAPONLAYER_ARRAY (JR/anew "Object" 2 (JR/fget this :MAX)))
   this)
 
 (defn jinit_0 [this]
@@ -52,18 +57,15 @@
 
     
 (defn jm_init_0 [this]
-  (let [ l_WEAPONLAYER_ARRAY (volatile! nil) l_TWO_WEAPONLAYER_ARRAY (volatile! nil) l_THREE_WEAPONLAYER_ARRAY (volatile! nil) l_index (volatile! nil)]
-        (vreset! l_WEAPONLAYER_ARRAY (JR/anew "Object" 2 (unchecked-int (unchecked-multiply (JR/fget this :MAX) 2))))
-        (vreset! l_TWO_WEAPONLAYER_ARRAY (JR/anew "Object" 2 (JR/fget this :MAX)))
-        (vreset! l_THREE_WEAPONLAYER_ARRAY (JR/anew "Object" 2 (JR/fget this :MAX)))
+  (let [ l_index (volatile! nil)]
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :MAX)) (do (JR/vinc l_index 1 :int false))
-            (JR/aset* @l_WEAPONLAYER_ARRAY @l_index (JR/anew "Object" 1 1))
-            (JR/aset* @l_TWO_WEAPONLAYER_ARRAY @l_index (JR/anew "Object" 1 2))
-            (JR/aset* @l_THREE_WEAPONLAYER_ARRAY @l_index (JR/anew "Object" 1 3))))
-        (JR/fset this :WEAPONLAYER_ARRAY @l_WEAPONLAYER_ARRAY)
-        (JR/fset this :TWO_WEAPONLAYER_ARRAY @l_TWO_WEAPONLAYER_ARRAY)
-        (JR/fset this :THREE_WEAPONLAYER_ARRAY @l_THREE_WEAPONLAYER_ARRAY)))
+            (JR/aset* (JR/fget this :WEAPONLAYER_ARRAY) @l_index (JR/anew "Object" 1 1))
+            (JR/aset* (JR/fget this :TWO_WEAPONLAYER_ARRAY) @l_index (JR/anew "Object" 1 2))
+            (JR/aset* (JR/fget this :THREE_WEAPONLAYER_ARRAY) @l_index (JR/anew "Object" 1 3))))
+        (JR/fset this :WEAPONLAYER_ARRAY (JR/fget this :WEAPONLAYER_ARRAY))
+        (JR/fset this :TWO_WEAPONLAYER_ARRAY (JR/fget this :TWO_WEAPONLAYER_ARRAY))
+        (JR/fset this :THREE_WEAPONLAYER_ARRAY (JR/fget this :THREE_WEAPONLAYER_ARRAY))))
 
     
 (defn jm_getWeaponLayerArrays_1 [this p_size]

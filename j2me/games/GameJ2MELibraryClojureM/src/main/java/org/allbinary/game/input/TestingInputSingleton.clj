@@ -23,14 +23,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (TestingInputSingleton/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :inputProcessorArray nil)
-  (JR/fset this :testInputPaintable nil)
+  (JR/fdefault this :inputProcessorArray nil)
+  (JR/fdefault this :testInputPaintable nil)
     (JR/fset this :inputProcessorArray (JR/anew "Object" 1 (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX)))
     (JR/fset this :testInputPaintable (JR/scall 'NullPaintable :jm_getInstance_0))
   this)

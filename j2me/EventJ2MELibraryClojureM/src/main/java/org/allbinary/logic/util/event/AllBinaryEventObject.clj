@@ -23,13 +23,15 @@
 (defn jstatic_NULL_EVENT [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_EVENT)
 (defn jstatic_set_NULL_EVENT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_EVENT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_EVENT (AllBinaryEventObject/jnew_1 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :source nil)
+  (JR/fdefault this :source nil)
   this)
 
     

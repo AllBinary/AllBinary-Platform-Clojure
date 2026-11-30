@@ -23,13 +23,15 @@
 (defn jstatic_NULL_FILE [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_FILE)
 (defn jstatic_set_NULL_FILE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_FILE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_FILE (AbFile/jm_createAbFileFromRawPath_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :file nil)
+  (JR/fdefault this :file nil)
   this)
 
     

@@ -23,10 +23,12 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PointsUtil/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
@@ -56,8 +58,8 @@
                 (JR/jfor false false (< @l_index2 @l_size2) (do (JR/vinc l_index2 1 :int false))
                 (if (not (JR/eq (JR/aget* (JR/aget* (JR/aget* @l_points @l_index) @l_index2) 0) 1000))
                     (do
-                    (JR/aset* (JR/aget* (JR/aget* @l_newPoints @l_index) @l_index2) 0 (+ (JR/aget* (JR/aget* (JR/aget* @l_points @l_index) @l_index2) 0) @l_x))
-                    (JR/aset* (JR/aget* (JR/aget* @l_newPoints @l_index) @l_index2) 1 (+ (JR/aget* (JR/aget* (JR/aget* @l_points @l_index) @l_index2) 1) @l_y)))
+                    (JR/aset* (JR/aget* (JR/aget* @l_newPoints @l_index) @l_index2) 0 (JR/add (JR/aget* (JR/aget* (JR/aget* @l_points @l_index) @l_index2) 0) @l_x))
+                    (JR/aset* (JR/aget* (JR/aget* @l_newPoints @l_index) @l_index2) 1 (JR/add (JR/aget* (JR/aget* (JR/aget* @l_points @l_index) @l_index2) 1) @l_y)))
                     (do
                     (JR/aset* (JR/aget* (JR/aget* @l_newPoints @l_index) @l_index2) 0 1000)
                     (JR/aset* (JR/aget* (JR/aget* @l_newPoints @l_index) @l_index2) 1 1000)))))))
@@ -76,8 +78,8 @@
             (JR/jfor false false (< @l_index2 (JR/alen @l_points)) (do (JR/vinc l_index2 1 :int false))
             (if (not (JR/eq (JR/aget* (JR/aget* @l_points @l_index2) 0) 1000))
                 (do
-                (JR/aset* (JR/aget* @l_newPoints @l_index2) 0 (+ (JR/aget* (JR/aget* @l_points @l_index2) 0) @l_x))
-                (JR/aset* (JR/aget* @l_newPoints @l_index2) 1 (+ (JR/aget* (JR/aget* @l_points @l_index2) 1) @l_y)))
+                (JR/aset* (JR/aget* @l_newPoints @l_index2) 0 (JR/add (JR/aget* (JR/aget* @l_points @l_index2) 0) @l_x))
+                (JR/aset* (JR/aget* @l_newPoints @l_index2) 1 (JR/add (JR/aget* (JR/aget* @l_points @l_index2) 1) @l_y)))
                 (do
                 (JR/aset* (JR/aget* @l_newPoints @l_index2) 0 1000)
                 (JR/aset* (JR/aget* @l_newPoints @l_index2) 1 1000)))))

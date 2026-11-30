@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :reduceTimeFactor 0)
-  (JR/fset this :SCALE_VALUE 0)
-  (JR/fset this :rightTimeElapsedHelper nil)
-  (JR/fset this :leftTimeElapsedHelper nil)
-  (JR/fset this :downTimeElapsedHelper nil)
-  (JR/fset this :upTimeElapsedHelper nil)
+  (JR/fdefault this :reduceTimeFactor 0)
+  (JR/fdefault this :SCALE_VALUE 0)
+  (JR/fdefault this :rightTimeElapsedHelper nil)
+  (JR/fdefault this :leftTimeElapsedHelper nil)
+  (JR/fdefault this :downTimeElapsedHelper nil)
+  (JR/fdefault this :upTimeElapsedHelper nil)
     (JR/fset this :SCALE_VALUE (JR/fget (JR/scall 'AnalogControllerConfigurationFactory :jm_getInstance_0) :SCALE_VALUE))
     (JR/fset this :rightTimeElapsedHelper (TimeDelayHelper/jnew_1 0))
     (JR/fset this :leftTimeElapsedHelper (TimeDelayHelper/jnew_1 0))

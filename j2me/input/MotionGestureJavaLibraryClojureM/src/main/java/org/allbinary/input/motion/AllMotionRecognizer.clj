@@ -26,20 +26,22 @@
 (defn jstatic_pointCircularPool [] (JR/ensure-init jclinit-state jclinit) @jsv_pointCircularPool)
 (defn jstatic_set_pointCircularPool [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_pointCircularPool v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_index 0)
     (reset! jsv_pointCircularPool (GPointCircularPool/jnew_1 40))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :motionGestureRecognizer nil)
-  (JR/fset this :touchButtonProcessing false)
-  (JR/fset this :touchButtonRecognizer nil)
-  (JR/fset this :id 0)
-  (JR/fset this :lastX 0)
-  (JR/fset this :lastY 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :motionGestureRecognizer nil)
+  (JR/fdefault this :touchButtonProcessing false)
+  (JR/fdefault this :touchButtonRecognizer nil)
+  (JR/fdefault this :id 0)
+  (JR/fdefault this :lastX 0)
+  (JR/fdefault this :lastY 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :touchButtonProcessing false)
   this)

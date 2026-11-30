@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :currentSpeedDivisor 0)
-  (JR/fset this :rotationAnimationInterface nil)
-  (JR/fset this :baseVelocityInterface nil)
-  (JR/fset this :velocityInterface nil)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :currentSpeedDivisor 0)
+  (JR/fdefault this :rotationAnimationInterface nil)
+  (JR/fdefault this :baseVelocityInterface nil)
+  (JR/fdefault this :velocityInterface nil)
     (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstanceAt_2 10 java.lang.Integer/MAX_VALUE))
     (JR/fset this :currentSpeedDivisor 5)
   this)

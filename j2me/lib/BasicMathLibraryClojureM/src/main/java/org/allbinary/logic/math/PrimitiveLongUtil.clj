@@ -20,18 +20,20 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :powerOfTen 0)
-  (JR/fset this :maxValue 0)
-  (JR/fset this :maxDigits 0)
-  (JR/fset this :charArray nil)
-  (JR/fset this :currentTotalDigits 0)
-  (JR/fset this :primitiveLongSingleton nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :powerOfTen 0)
+  (JR/fdefault this :maxValue 0)
+  (JR/fdefault this :maxDigits 0)
+  (JR/fdefault this :charArray nil)
+  (JR/fdefault this :currentTotalDigits 0)
+  (JR/fdefault this :primitiveLongSingleton nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :primitiveLongSingleton (JR/scall 'PrimitiveLongSingleton :jm_getInstance_0))
   this)

@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (StringUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :INIT_STRING nil)
-  (JR/fset this :NULL_STRING nil)
-  (JR/fset this :EMPTY_STRING nil)
-  (JR/fset this :ONE_EMPTY_STRING_ARRAY nil)
-  (JR/fset this :ONE_EMPTY_STRING_ARRAY_OF_ARRAYS nil)
-  (JR/fset this :stringArray nil)
+  (JR/fdefault this :INIT_STRING nil)
+  (JR/fdefault this :NULL_STRING nil)
+  (JR/fdefault this :EMPTY_STRING nil)
+  (JR/fdefault this :ONE_EMPTY_STRING_ARRAY nil)
+  (JR/fdefault this :ONE_EMPTY_STRING_ARRAY_OF_ARRAYS nil)
+  (JR/fdefault this :stringArray nil)
     (JR/fset this :INIT_STRING (JR/new-string ""))
     (JR/fset this :NULL_STRING "null")
     (JR/fset this :EMPTY_STRING "")

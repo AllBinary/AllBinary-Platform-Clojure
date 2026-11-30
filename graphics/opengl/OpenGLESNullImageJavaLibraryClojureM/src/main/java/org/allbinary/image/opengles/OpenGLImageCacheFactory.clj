@@ -24,10 +24,12 @@
 (defn jstatic_IMAGE_CACHE [] (JR/ensure-init jclinit-state jclinit) @jsv_IMAGE_CACHE)
 (defn jstatic_set_IMAGE_CACHE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_IMAGE_CACHE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_IMAGE_CACHE (JR/sget 'ImageCache "NULL_IMAGE_CACHE"))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

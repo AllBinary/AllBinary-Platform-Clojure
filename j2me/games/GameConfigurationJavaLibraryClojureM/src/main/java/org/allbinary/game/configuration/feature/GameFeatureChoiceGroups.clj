@@ -26,14 +26,16 @@
 (defn jstatic_gameFeatureChoiceGroupsMultiple [] (JR/ensure-init jclinit-state jclinit) @jsv_gameFeatureChoiceGroupsMultiple)
 (defn jstatic_set_gameFeatureChoiceGroupsMultiple [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_gameFeatureChoiceGroupsMultiple v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_gameFeatureChoiceGroupsExclusive (GameFeatureChoiceGroups/jnew_0))
     (reset! jsv_gameFeatureChoiceGroupsMultiple (GameFeatureChoiceGroups/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :hashtable nil)
+  (JR/fdefault this :hashtable nil)
     (JR/fset this :hashtable (JR/invoke (JR/scall 'StdUtil :jm_getInstance_0) :jm_createHashtable_0))
   this)
 

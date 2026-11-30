@@ -23,19 +23,21 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (LocalPlayerInputIdFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :MAX_NUMBER_OF_PLAYERS 0)
-  (JR/fset this :MAX_FAST_DEVICEID 0)
-  (JR/fset this :deviceIdToplayerId nil)
-  (JR/fset this :playerIdToDeviceId nil)
-  (JR/fset this :playersInPlay nil)
-  (JR/fset this :totalDevicesMapped 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :MAX_NUMBER_OF_PLAYERS 0)
+  (JR/fdefault this :MAX_FAST_DEVICEID 0)
+  (JR/fdefault this :deviceIdToplayerId nil)
+  (JR/fdefault this :playerIdToDeviceId nil)
+  (JR/fdefault this :playersInPlay nil)
+  (JR/fdefault this :totalDevicesMapped 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :MAX_NUMBER_OF_PLAYERS 6)
     (JR/fset this :MAX_FAST_DEVICEID 65)

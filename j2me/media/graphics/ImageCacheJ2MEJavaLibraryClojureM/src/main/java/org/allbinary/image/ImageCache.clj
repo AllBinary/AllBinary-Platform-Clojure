@@ -23,14 +23,16 @@
 (defn jstatic_NULL_IMAGE_CACHE [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_IMAGE_CACHE)
 (defn jstatic_set_NULL_IMAGE_CACHE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_IMAGE_CACHE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_IMAGE_CACHE (ImageCache/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :tsUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :tsUtil nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
   this)
@@ -71,7 +73,7 @@
         (vreset! l_image (JR/invoke this :jm_getFromAvailable_3 @l_foundIndex @l_width @l_height))
         (if (JR/eq @l_image (JR/sget 'NullImage "NULL_IMAGE"))
             (do
-            (JR/fset this :volume (+ (JR/fget this :volume) (unchecked-int (unchecked-multiply @l_width @l_height))))
+            (JR/fset this :volume (JR/add (JR/fget this :volume) (unchecked-int (unchecked-multiply @l_width @l_height))))
             (if (> (JR/fget this :volume) 32000)
                 (do
                 (JR/invoke (JR/fget this :tsUtil) :jm_gc_0)

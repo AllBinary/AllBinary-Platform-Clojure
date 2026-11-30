@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :timeHelper nil)
-  (JR/fset this :textAnimation nil)
-  (JR/fset this :captionAnimation nil)
-  (JR/fset this :animation nil)
+  (JR/fdefault this :timeHelper nil)
+  (JR/fdefault this :textAnimation nil)
+  (JR/fdefault this :captionAnimation nil)
+  (JR/fdefault this :animation nil)
     (JR/fset this :timeHelper (TimeDelayHelper/jnew_1 620))
     (JR/fset this :textAnimation (TextAnimation/jnew_2 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/scall 'AnimationBehavior :jm_getInstance_0)))
     (JR/fset this :animation (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0))

@@ -23,19 +23,21 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ResourceLoadingLevelFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :LOAD_EARLY nil)
-  (JR/fset this :LOAD_TOUCH nil)
-  (JR/fset this :LOAD_GAME nil)
-  (JR/fset this :LEVEL nil)
-  (JR/fset this :MAX_LEVEL nil)
-  (JR/fset this :LOAD_ALL nil)
-  (JR/fset this :RESOURCE_LOADING_LEVEL_ARRAY nil)
+  (JR/fdefault this :LOAD_EARLY nil)
+  (JR/fdefault this :LOAD_TOUCH nil)
+  (JR/fdefault this :LOAD_GAME nil)
+  (JR/fdefault this :LEVEL nil)
+  (JR/fdefault this :MAX_LEVEL nil)
+  (JR/fdefault this :LOAD_ALL nil)
+  (JR/fdefault this :RESOURCE_LOADING_LEVEL_ARRAY nil)
     (JR/fset this :LOAD_EARLY (ResourceLoadingLevel/jnew_2 "Load Early" java.lang.Integer/MAX_VALUE))
     (JR/fset this :LOAD_TOUCH (ResourceLoadingLevel/jnew_2 "Load Touch" (unchecked-int (unchecked-subtract java.lang.Integer/MAX_VALUE 1))))
     (JR/fset this :LOAD_GAME (ResourceLoadingLevel/jnew_2 "Load Game" (unchecked-int (unchecked-subtract java.lang.Integer/MAX_VALUE 2))))

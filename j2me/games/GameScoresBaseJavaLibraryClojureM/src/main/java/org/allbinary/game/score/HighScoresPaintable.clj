@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :basicColor nil)
-  (JR/fset this :highScores nil)
-  (JR/fset this :anchor 0)
-  (JR/fset this :charHeight 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :basicColor nil)
+  (JR/fdefault this :highScores nil)
+  (JR/fdefault this :anchor 0)
+  (JR/fdefault this :charHeight 0)
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :basicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE))

@@ -23,14 +23,16 @@
 (defn jstatic_NULL_VELOCITY_PROPERTIES [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_VELOCITY_PROPERTIES)
 (defn jstatic_set_NULL_VELOCITY_PROPERTIES [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_VELOCITY_PROPERTIES v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_VELOCITY_PROPERTIES (VelocityProperties/jnew_2 0 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :maxForwardVelocity 0)
-  (JR/fset this :maxReverseVelocity 0)
+  (JR/fdefault this :maxForwardVelocity 0)
+  (JR/fdefault this :maxReverseVelocity 0)
   this)
 
     

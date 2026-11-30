@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :id nil)
-  (JR/fset this :serverList nil)
+  (JR/fdefault this :id nil)
+  (JR/fdefault this :serverList nil)
     (JR/fset this :id (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :serverList (BasicArrayListD/jnew_0))
   this)

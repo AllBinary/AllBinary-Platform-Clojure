@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :circularIndexUtil nil)
-  (JR/fset this :lastIndex 0)
+  (JR/fdefault this :circularIndexUtil nil)
+  (JR/fdefault this :lastIndex 0)
     (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstanceAt_2 0 0))
     (JR/fset this :lastIndex (unchecked-int (unchecked-negate (JR/c2i 1))))
   this)

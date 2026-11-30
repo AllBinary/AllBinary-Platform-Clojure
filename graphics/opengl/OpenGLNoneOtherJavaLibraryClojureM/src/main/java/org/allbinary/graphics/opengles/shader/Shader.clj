@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :shaderName nil)
-  (JR/fset this :shaderStringList nil)
-  (JR/fset this :shaderAsString nil)
-  (JR/fset this :shaderHandle 0)
+  (JR/fdefault this :shaderName nil)
+  (JR/fdefault this :shaderStringList nil)
+  (JR/fdefault this :shaderAsString nil)
+  (JR/fdefault this :shaderHandle 0)
     (JR/fset this :shaderName (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :shaderStringList (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))
     (JR/fset this :shaderAsString (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))

@@ -23,19 +23,21 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (HighScoreNamePersistanceSingleton/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :tsUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :platformRecordIdUtil nil)
-  (JR/fset this :RECORD_ID nil)
-  (JR/fset this :name nil)
-  (JR/fset this :nameBasicArrayList nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :tsUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :platformRecordIdUtil nil)
+  (JR/fdefault this :RECORD_ID nil)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :nameBasicArrayList nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))

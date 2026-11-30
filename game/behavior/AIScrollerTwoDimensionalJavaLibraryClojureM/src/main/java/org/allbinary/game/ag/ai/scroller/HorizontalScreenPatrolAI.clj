@@ -23,20 +23,22 @@
 (defn jstatic_SOUND [] (JR/ensure-init jclinit-state jclinit) @jsv_SOUND)
 (defn jstatic_set_SOUND [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SOUND v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SOUND (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 433))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :keyDirection 0)
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :firingX 0)
-  (JR/fset this :firedIndex 0)
-  (JR/fset this :MAX_FIRE 0)
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :secondaryPlayerQueue nil)
-  (JR/fset this :sound nil)
+  (JR/fdefault this :keyDirection 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :firingX 0)
+  (JR/fdefault this :firedIndex 0)
+  (JR/fdefault this :MAX_FIRE 0)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :secondaryPlayerQueue nil)
+  (JR/fdefault this :sound nil)
     (JR/fset this :keyDirection (JR/sget 'Canvas "LEFT"))
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :firingX (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHalfWidth_0))

@@ -23,16 +23,18 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (TouchButtonFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :LIST nil)
-  (JR/fset this :list nil)
-  (JR/fset this :savedList nil)
-  (JR/fset this :saved false)
+  (JR/fdefault this :LIST nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :savedList nil)
+  (JR/fdefault this :saved false)
     (JR/fset this :LIST (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0))
     (JR/fset this :list (JR/fget this :LIST))
     (JR/fset this :savedList (JR/fget this :LIST))

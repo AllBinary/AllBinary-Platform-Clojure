@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (MyCommandsFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NO_COMMAND nil)
-  (JR/fset this :GAUGE_CHANGE nil)
-  (JR/fset this :SET_DISPLAYABLE nil)
-  (JR/fset this :PAUSE_COMMAND nil)
-  (JR/fset this :RESUME_COMMAND nil)
+  (JR/fdefault this :NO_COMMAND nil)
+  (JR/fdefault this :GAUGE_CHANGE nil)
+  (JR/fdefault this :SET_DISPLAYABLE nil)
+  (JR/fdefault this :PAUSE_COMMAND nil)
+  (JR/fdefault this :RESUME_COMMAND nil)
     (JR/fset this :NO_COMMAND (Command/jnew_4 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1)))))
     (JR/fset this :GAUGE_CHANGE (Command/jnew_4 "GAUGE_CHANGE" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "ITEM") 1))
     (JR/fset this :SET_DISPLAYABLE (Command/jnew_4 "Display" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "SCREEN") 2))

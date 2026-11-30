@@ -20,22 +20,24 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_TWO nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_THREE nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_SIX nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE nil)
-  (JR/fset this :NUMBER_ON_SAME_TEAM_SEQUENCE nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_ONE nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_TWO nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_THREE nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_SIX nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE_NINE nil)
+  (JR/fdefault this :NUMBER_ON_SAME_TEAM_SEQUENCE nil)
   this)
 
     

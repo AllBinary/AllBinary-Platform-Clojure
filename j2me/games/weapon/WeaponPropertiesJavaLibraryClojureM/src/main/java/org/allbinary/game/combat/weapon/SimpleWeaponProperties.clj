@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :damage 0)
-  (JR/fset this :dissipation 0)
-  (JR/fset this :range 0)
+  (JR/fdefault this :damage 0)
+  (JR/fdefault this :dissipation 0)
+  (JR/fdefault this :range 0)
   this)
 
 (defn jinit_0 [this]

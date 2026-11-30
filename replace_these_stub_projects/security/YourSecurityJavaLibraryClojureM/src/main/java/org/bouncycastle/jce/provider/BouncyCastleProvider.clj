@@ -14,11 +14,13 @@
 (defn jstatic_PROVIDER_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_PROVIDER_NAME)
 (defn jstatic_set_PROVIDER_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_PROVIDER_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_info "BouncyCastle Security Provider v1.41")
     (reset! jsv_PROVIDER_NAME "BC")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

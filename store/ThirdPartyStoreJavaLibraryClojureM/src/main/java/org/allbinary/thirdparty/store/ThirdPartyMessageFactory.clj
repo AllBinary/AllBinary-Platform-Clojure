@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ThirdPartyMessageFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :AUTHORIZED nil)
-  (JR/fset this :NOT_AUTHORIZED nil)
-  (JR/fset this :LINKAGE_ERROR nil)
+  (JR/fdefault this :AUTHORIZED nil)
+  (JR/fdefault this :NOT_AUTHORIZED nil)
+  (JR/fdefault this :LINKAGE_ERROR nil)
     (JR/fset this :AUTHORIZED "Authorized")
     (JR/fset this :NOT_AUTHORIZED "Not Authorized")
     (JR/fset this :LINKAGE_ERROR "Linkage Error")

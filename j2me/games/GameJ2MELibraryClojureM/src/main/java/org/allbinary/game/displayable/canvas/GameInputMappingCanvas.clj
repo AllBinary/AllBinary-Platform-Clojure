@@ -29,23 +29,25 @@
 (defn jstatic_DEFAULT [] (JR/ensure-init jclinit-state jclinit) @jsv_DEFAULT)
 (defn jstatic_set_DEFAULT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_DEFAULT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NAME "GameInputMappingCanvas")
     (reset! jsv_DISPLAY (Command/jnew_4 "Controls" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "SCREEN") 2))
     (reset! jsv_DEFAULT (Command/jnew_4 "Default" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "SCREEN") 2))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :paintable nil)
-  (JR/fset this :helpPaintable nil)
-  (JR/fset this :colorFillPaintable nil)
-  (JR/fset this :inputMapping nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :abeClientInformation nil)
-  (JR/fset this :selectedGameKey nil)
-  (JR/fset this :selectedInput nil)
-  (JR/fset this :inputFactory nil)
+  (JR/fdefault this :paintable nil)
+  (JR/fdefault this :helpPaintable nil)
+  (JR/fdefault this :colorFillPaintable nil)
+  (JR/fdefault this :inputMapping nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :abeClientInformation nil)
+  (JR/fdefault this :selectedGameKey nil)
+  (JR/fdefault this :selectedInput nil)
+  (JR/fdefault this :inputFactory nil)
     (JR/fset this :NONE (JR/fget (JR/scall 'GameKeyFactory :jm_getInstance_0) :NONE))
     (JR/fset this :selectedGameKey (JR/fget this :NONE))
     (JR/fset this :selectedInput (JR/fget this :NONE))

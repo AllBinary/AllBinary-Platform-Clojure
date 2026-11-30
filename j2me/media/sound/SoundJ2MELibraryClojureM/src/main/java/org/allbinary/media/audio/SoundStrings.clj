@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (SoundStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :STOP_ALL nil)
-  (JR/fset this :CLOSE_ALL nil)
-  (JR/fset this :SOUND nil)
-  (JR/fset this :INIT_SOUND nil)
-  (JR/fset this :STOPPING_SOUND nil)
-  (JR/fset this :CLOSING_SOUND nil)
+  (JR/fdefault this :STOP_ALL nil)
+  (JR/fdefault this :CLOSE_ALL nil)
+  (JR/fdefault this :SOUND nil)
+  (JR/fdefault this :INIT_SOUND nil)
+  (JR/fdefault this :STOPPING_SOUND nil)
+  (JR/fdefault this :CLOSING_SOUND nil)
     (JR/fset this :STOP_ALL "stopAll")
     (JR/fset this :CLOSE_ALL "closeAll")
     (JR/fset this :SOUND " Sound: ")

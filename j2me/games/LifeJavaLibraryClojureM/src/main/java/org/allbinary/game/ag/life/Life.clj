@@ -23,15 +23,17 @@
 (defn jstatic_NO_LIFE [] (JR/ensure-init jclinit-state jclinit) @jsv_NO_LIFE)
 (defn jstatic_set_NO_LIFE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NO_LIFE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NO_LIFE (Life/jm_createLife_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :lives 0)
-  (JR/fset this :startLives 0)
-  (JR/fset this :maxlives 0)
+  (JR/fdefault this :lives 0)
+  (JR/fdefault this :startLives 0)
+  (JR/fdefault this :maxlives 0)
   this)
 
     

@@ -23,16 +23,18 @@
 (defn jstatic_ZERO_BIGDECIMAL [] (JR/ensure-init jclinit-state jclinit) @jsv_ZERO_BIGDECIMAL)
 (defn jstatic_set_ZERO_BIGDECIMAL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ZERO_BIGDECIMAL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_ZERO_BIGDECIMAL (BasicDecimal/jnew_1 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :units 0)
-  (JR/fset this :scaled 0)
-  (JR/fset this :factor 0)
-  (JR/fset this :factorValue 0)
+  (JR/fdefault this :units 0)
+  (JR/fdefault this :scaled 0)
+  (JR/fdefault this :factor 0)
+  (JR/fdefault this :factorValue 0)
     (JR/fset this :factor (JR/fget (JR/scall 'ScaleFactorFactory :jm_getInstance_0) :DEFAULT_SCALE_FACTOR))
     (JR/fset this :factorValue (JR/fget (JR/scall 'ScaleFactorFactory :jm_getInstance_0) :DEFAULT_SCALE_VALUE))
   this)

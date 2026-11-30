@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :translateX 0.0)
-  (JR/fset this :translateY 0.0)
-  (JR/fset this :translateX2 0.0)
-  (JR/fset this :translateY2 0.0)
+  (JR/fdefault this :translateX 0.0)
+  (JR/fdefault this :translateY 0.0)
+  (JR/fdefault this :translateX2 0.0)
+  (JR/fdefault this :translateY2 0.0)
     (JR/fset this :translateX 0.0)
     (JR/fset this :translateY 0.0)
     (JR/fset this :translateX2 0.0)
@@ -45,7 +47,7 @@
     
 (defn jm_translate_4 [this p_gl p_openGLESImage p_x p_y]
   (let [ l_gl (volatile! p_gl) l_openGLESImage (volatile! p_openGLESImage) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke (JR/fget @l_openGLESImage :imageProcessor) :jm_translate_3 @l_gl (+ (JR/fget this :translateX) (* (JR/fget (JR/fget @l_openGLESImage :openGLESImageProperties) :scaleX) @l_x)) (+ (JR/fget this :translateY) (* (JR/fget (JR/fget @l_openGLESImage :openGLESImageProperties) :scaleY) @l_y)))))
+        (JR/invoke (JR/fget @l_openGLESImage :imageProcessor) :jm_translate_3 @l_gl (JR/add (JR/fget this :translateX) (* (JR/fget (JR/fget @l_openGLESImage :openGLESImageProperties) :scaleX) @l_x)) (JR/add (JR/fget this :translateY) (* (JR/fget (JR/fget @l_openGLESImage :openGLESImageProperties) :scaleY) @l_y)))))
 
     
 (defn jm_translate2_2 [this p_gl p_openGLESImage]

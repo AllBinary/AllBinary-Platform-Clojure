@@ -23,15 +23,17 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (TextNotificationUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :TWO nil)
-  (JR/fset this :FALSE nil)
-  (JR/fset this :gameNotificationEventHandler nil)
+  (JR/fdefault this :TWO nil)
+  (JR/fdefault this :FALSE nil)
+  (JR/fdefault this :gameNotificationEventHandler nil)
     (JR/fset this :TWO (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 2))
     (JR/fset this :FALSE (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE))
     (JR/fset this :gameNotificationEventHandler (JR/scall 'GameNotificationEventHandler :jm_getInstance_0))

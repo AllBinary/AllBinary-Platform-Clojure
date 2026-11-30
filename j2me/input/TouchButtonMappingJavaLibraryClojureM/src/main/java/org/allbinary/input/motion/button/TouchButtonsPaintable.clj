@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :foregroundBasicColor nil)
-  (JR/fset this :foregroundColor 0)
-  (JR/fset this :basicSetColorUtil nil)
-  (JR/fset this :touchButtonFactory nil)
+  (JR/fdefault this :foregroundBasicColor nil)
+  (JR/fdefault this :foregroundColor 0)
+  (JR/fdefault this :basicSetColorUtil nil)
+  (JR/fdefault this :touchButtonFactory nil)
     (JR/fset this :basicSetColorUtil (JR/scall 'BasicColorSetUtil :jm_getInstance_0))
     (JR/fset this :touchButtonFactory (JR/scall 'TouchButtonFactory :jm_getInstance_0))
   this)

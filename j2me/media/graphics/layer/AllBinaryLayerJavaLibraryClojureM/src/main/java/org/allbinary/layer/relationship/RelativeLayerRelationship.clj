@@ -20,12 +20,14 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :layer nil)
+  (JR/fdefault this :layer nil)
     (JR/fset this :layer (JR/sget 'AllBinaryLayer "NULL_ALLBINARY_LAYER"))
   this)
 
@@ -42,17 +44,17 @@
     
 (defn jm_getX_0 [this]
   (let []
-        (+ (JR/invoke (JR/fget this :layer) :jm_getXP_0) (JR/invoke-super 'RelativeRelationship this :jm_getX_0))))
+        (JR/add (JR/invoke (JR/fget this :layer) :jm_getXP_0) (JR/invoke-super 'RelativeRelationship this :jm_getX_0))))
 
     
 (defn jm_getY_0 [this]
   (let []
-        (+ (JR/invoke (JR/fget this :layer) :jm_getYP_0) (JR/invoke-super 'RelativeRelationship this :jm_getY_0))))
+        (JR/add (JR/invoke (JR/fget this :layer) :jm_getYP_0) (JR/invoke-super 'RelativeRelationship this :jm_getY_0))))
 
     
 (defn jm_getZ_0 [this]
   (let []
-        (+ (JR/invoke (JR/fget this :layer) :jm_getZP_0) (JR/invoke-super 'RelativeRelationship this :jm_getZ_0))))
+        (JR/add (JR/invoke (JR/fget this :layer) :jm_getZP_0) (JR/invoke-super 'RelativeRelationship this :jm_getZ_0))))
 
 
 

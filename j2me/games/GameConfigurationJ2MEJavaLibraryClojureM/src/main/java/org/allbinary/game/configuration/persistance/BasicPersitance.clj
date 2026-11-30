@@ -20,18 +20,20 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :persistanceStrings nil)
-  (JR/fset this :platformRecordIdUtil nil)
-  (JR/fset this :recordId nil)
-  (JR/fset this :valueList nil)
-  (JR/fset this :idList nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :persistanceStrings nil)
+  (JR/fdefault this :platformRecordIdUtil nil)
+  (JR/fdefault this :recordId nil)
+  (JR/fdefault this :valueList nil)
+  (JR/fdefault this :idList nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :persistanceStrings (JR/scall 'PersistanceStrings :jm_getInstance_0))

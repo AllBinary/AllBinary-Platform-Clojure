@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :toggleTimeHelper nil)
-  (JR/fset this :gameTickTimeDelayHelper nil)
+  (JR/fdefault this :toggleTimeHelper nil)
+  (JR/fdefault this :gameTickTimeDelayHelper nil)
     (JR/fset this :toggleTimeHelper (TimeDelayHelper/jnew_1 600))
     (JR/fset this :gameTickTimeDelayHelper (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0))
   this)

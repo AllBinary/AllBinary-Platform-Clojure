@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :gameFeatureUtil nil)
-  (JR/fset this :list nil)
-  (JR/fset this :changed false)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :gameFeatureUtil nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :changed false)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :gameFeatureUtil (JR/scall 'GameFeatureUtil :jm_getInstance_0))
     (JR/fset this :list (BasicArrayListD/jnew_0))

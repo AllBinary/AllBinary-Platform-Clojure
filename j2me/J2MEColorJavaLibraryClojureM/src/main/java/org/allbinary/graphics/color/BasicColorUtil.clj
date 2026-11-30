@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (BasicColorUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :ZERO_ARRAY nil)
-  (JR/fset this :ALPHA 0)
-  (JR/fset this :isAlpha false)
-  (JR/fset this :ffOpaque false)
+  (JR/fdefault this :ZERO_ARRAY nil)
+  (JR/fdefault this :ALPHA 0)
+  (JR/fdefault this :isAlpha false)
+  (JR/fdefault this :ffOpaque false)
     (JR/fset this :ZERO_ARRAY (JR/anew "Object" 1 0))
     (JR/fset this :ALPHA (unchecked-int 0xFF000000))
     (JR/fset this :isAlpha true)

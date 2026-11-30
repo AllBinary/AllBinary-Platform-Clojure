@@ -23,15 +23,17 @@
 (defn jstatic_NULL_GAME_NOTIFICATION_EVENT [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_GAME_NOTIFICATION_EVENT)
 (defn jstatic_set_NULL_GAME_NOTIFICATION_EVENT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_GAME_NOTIFICATION_EVENT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_GAME_NOTIFICATION_EVENT (GameNotificationEvent/jnew_5 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (long 0) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :RED) (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :stringList nil)
-  (JR/fset this :timeList nil)
-  (JR/fset this :colorList nil)
+  (JR/fdefault this :stringList nil)
+  (JR/fdefault this :timeList nil)
+  (JR/fdefault this :colorList nil)
     (JR/fset this :stringList (BasicArrayListD/jnew_0))
     (JR/fset this :timeList (BasicArrayListD/jnew_0))
     (JR/fset this :colorList (BasicArrayListD/jnew_0))

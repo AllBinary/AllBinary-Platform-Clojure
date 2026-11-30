@@ -23,10 +23,12 @@
 (defn jstatic_NULL_GAME_KEY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_GAME_KEY)
 (defn jstatic_set_NULL_GAME_KEY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_GAME_KEY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_GAME_KEY (GameKey/jnew_2 (unchecked-int (unchecked-negate (JR/c2i 1))) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

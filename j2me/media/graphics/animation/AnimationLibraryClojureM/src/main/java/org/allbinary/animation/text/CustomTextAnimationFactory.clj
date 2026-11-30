@@ -20,20 +20,22 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :animationBehaviorFactory nil)
-  (JR/fset this :basicColor nil)
-  (JR/fset this :text nil)
-  (JR/fset this :initScaleHeight 0)
-  (JR/fset this :dx 0)
-  (JR/fset this :dy 0)
-  (JR/fset this :font nil)
-  (JR/fset this :scaleProperties nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :animationBehaviorFactory nil)
+  (JR/fdefault this :basicColor nil)
+  (JR/fdefault this :text nil)
+  (JR/fdefault this :initScaleHeight 0)
+  (JR/fdefault this :dx 0)
+  (JR/fdefault this :dy 0)
+  (JR/fdefault this :font nil)
+  (JR/fdefault this :scaleProperties nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :basicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLACK))
     (JR/fset this :dx 0)

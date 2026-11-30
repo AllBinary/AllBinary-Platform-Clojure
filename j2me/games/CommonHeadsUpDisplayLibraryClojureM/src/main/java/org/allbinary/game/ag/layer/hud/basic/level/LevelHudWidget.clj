@@ -20,18 +20,20 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :level 0)
-  (JR/fset this :maxlevel 0)
-  (JR/fset this :levelString nil)
-  (JR/fset this :levelNumberCharArray nil)
-  (JR/fset this :levelNumberTotalDigits 0)
-  (JR/fset this :offset 0)
-  (JR/fset this :primitiveLongUtil nil)
+  (JR/fdefault this :level 0)
+  (JR/fdefault this :maxlevel 0)
+  (JR/fdefault this :levelString nil)
+  (JR/fdefault this :levelNumberCharArray nil)
+  (JR/fdefault this :levelNumberTotalDigits 0)
+  (JR/fdefault this :offset 0)
+  (JR/fdefault this :primitiveLongUtil nil)
     (JR/fset this :levelNumberCharArray (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_CHAR_ARRAY))
   this)
 
@@ -61,7 +63,7 @@
   (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
         (JR/fset this :updateMaxWidth (* (JR/invoke @l_font :jm_getSize_0) 4))
-        (JR/fset this :offset (+ (JR/invoke @l_font :jm_charsWidth_3 (JR/fget this :levelString) 0 (JR/alen (JR/fget this :levelString))) (JR/invoke @l_font :jm_getSize_0)))
+        (JR/fset this :offset (JR/add (JR/invoke @l_font :jm_charsWidth_3 (JR/fget this :levelString) 0 (JR/alen (JR/fget this :levelString))) (JR/invoke @l_font :jm_getSize_0)))
         (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 @l_graphics)))
 
     

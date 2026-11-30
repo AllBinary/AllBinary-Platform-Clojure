@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :foregroundColor 0)
-  (JR/fset this :paintableTable nil)
-  (JR/fset this :touchButtonLocationHelper nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :foregroundColor 0)
+  (JR/fdefault this :paintableTable nil)
+  (JR/fdefault this :touchButtonLocationHelper nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :paintableTable (JR/anew "Object" 2 0 0))
     (JR/fset this :touchButtonLocationHelper (TouchButtonLocationHelper/jnew_0))

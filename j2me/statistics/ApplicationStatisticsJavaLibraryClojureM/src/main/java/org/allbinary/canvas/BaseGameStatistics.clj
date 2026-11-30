@@ -20,25 +20,27 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :timeDelayHelper nil)
-  (JR/fset this :updateDelayHelper nil)
-  (JR/fset this :totalRefreshes 0)
-  (JR/fset this :totalFrames 0)
-  (JR/fset this :gameTickTimeDelayHelper nil)
-  (JR/fset this :DEFAULT_SCALE_FACTOR 0)
-  (JR/fset this :NOT nil)
-  (JR/fset this :EMPTY_STRING nil)
-  (JR/fset this :STRING_ARRAY nil)
-  (JR/fset this :SPACE_CHAR \u0000)
-  (JR/fset this :PLUS_CHAR \u0000)
-  (JR/fset this :X_CHAR \u0000)
-  (JR/fset this :CHAR_ARRAY nil)
-  (JR/fset this :primitiveLongSingleton nil)
+  (JR/fdefault this :timeDelayHelper nil)
+  (JR/fdefault this :updateDelayHelper nil)
+  (JR/fdefault this :totalRefreshes 0)
+  (JR/fdefault this :totalFrames 0)
+  (JR/fdefault this :gameTickTimeDelayHelper nil)
+  (JR/fdefault this :DEFAULT_SCALE_FACTOR 0)
+  (JR/fdefault this :NOT nil)
+  (JR/fdefault this :EMPTY_STRING nil)
+  (JR/fdefault this :STRING_ARRAY nil)
+  (JR/fdefault this :SPACE_CHAR \u0000)
+  (JR/fdefault this :PLUS_CHAR \u0000)
+  (JR/fdefault this :X_CHAR \u0000)
+  (JR/fdefault this :CHAR_ARRAY nil)
+  (JR/fdefault this :primitiveLongSingleton nil)
     (JR/fset this :timeDelayHelper (TimeDelayHelper/jnew_1 java.lang.Integer/MAX_VALUE))
     (JR/fset this :updateDelayHelper (TimeDelayHelper/jnew_1 2000))
     (JR/fset this :gameTickTimeDelayHelper (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0))

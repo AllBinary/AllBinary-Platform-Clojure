@@ -23,10 +23,12 @@
 (defn jstatic_TOP_LEFT [] (JR/ensure-init jclinit-state jclinit) @jsv_TOP_LEFT)
 (defn jstatic_set_TOP_LEFT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_TOP_LEFT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_TOP_LEFT (bit-and (JR/sget 'Graphics "TOP") (JR/sget 'Graphics "LEFT")))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

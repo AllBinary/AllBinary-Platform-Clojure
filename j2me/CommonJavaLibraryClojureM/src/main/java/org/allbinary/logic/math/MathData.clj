@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (MathData/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :EQUALS nil)
-  (JR/fset this :PLUS nil)
-  (JR/fset this :GREATER_THAN nil)
-  (JR/fset this :MINUS nil)
-  (JR/fset this :DIVIDE nil)
-  (JR/fset this :MULTIPLY nil)
+  (JR/fdefault this :EQUALS nil)
+  (JR/fdefault this :PLUS nil)
+  (JR/fdefault this :GREATER_THAN nil)
+  (JR/fdefault this :MINUS nil)
+  (JR/fdefault this :DIVIDE nil)
+  (JR/fdefault this :MULTIPLY nil)
     (JR/fset this :PLUS "+")
     (JR/fset this :GREATER_THAN ">")
   this)

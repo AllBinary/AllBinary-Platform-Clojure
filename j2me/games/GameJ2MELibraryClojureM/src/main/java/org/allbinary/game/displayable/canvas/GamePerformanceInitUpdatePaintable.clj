@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :halfHeight 0)
-  (JR/fset this :yArray nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :baseRefreshHelperCharArray nil)
-  (JR/fset this :defaultStringWidth 0)
-  (JR/fset this :RED 0)
+  (JR/fdefault this :halfHeight 0)
+  (JR/fdefault this :yArray nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :baseRefreshHelperCharArray nil)
+  (JR/fdefault this :defaultStringWidth 0)
+  (JR/fdefault this :RED 0)
     (JR/fset this :halfHeight (JR/invoke (JR/scall 'DisplayInfoSingleton :jm_getInstance_0) :jm_getLastHalfHeight_0))
     (JR/fset this :yArray (JR/afrom "INT" 1 [(unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) 15)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) 15)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) 30)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) 30)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) 45)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add (JR/fget this :halfHeight) 30)) 45))]))
     (JR/fset this :myFontProcessor (UpdateMyFontProcessor/jnew_1 this))

@@ -29,19 +29,21 @@
 (defn jstatic_NAME [] (JR/ensure-init jclinit-state jclinit) @jsv_NAME)
 (defn jstatic_set_NAME [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NAME v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_DISPLAY (Command/jnew_4 "Help" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "SCREEN") 1))
     (reset! jsv_CLOSE (Command/jnew_4 "Close" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "SCREEN") 1))
     (reset! jsv_NAME "GameInputMappingInstructionsCanvas")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :drawStringUtil nil)
-  (JR/fset this :TITLE nil)
-  (JR/fset this :instructions nil)
-  (JR/fset this :colorFillPaintable nil)
-  (JR/fset this :anchor 0)
+  (JR/fdefault this :drawStringUtil nil)
+  (JR/fdefault this :TITLE nil)
+  (JR/fdefault this :instructions nil)
+  (JR/fdefault this :colorFillPaintable nil)
+  (JR/fdefault this :anchor 0)
     (JR/fset this :drawStringUtil (JR/scall 'DrawStringUtil :jm_getInstance_0))
     (JR/fset this :TITLE "Input Instructions")
     (JR/fset this :instructions (JR/afrom "String" 1 ["Add Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the '1' key to select the Fire action)" "2. Make the newly desired input for the selected action." "(Example: Press 'f' to add it to the selected action)" "Note: If the input is already mapped to another action then it will not be added. You" "will need to deleted from the other action before adding it to another." "Warning: Not all keys map for a given platform and show as Unknown." (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) "Remove Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the key '1' to select the Fire action)" "2. Select a mapped input for the selected action." "(Example: Press the key '1' to select the '1' key input for the selected Fire action)" "3. Press the Delete Key."]))

@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :adConfigurationP nil)
-  (JR/fset this :advertisementsP nil)
-  (JR/fset this :okayToShowAdsP false)
+  (JR/fdefault this :adConfigurationP nil)
+  (JR/fdefault this :advertisementsP nil)
+  (JR/fdefault this :okayToShowAdsP false)
     (JR/fset this :advertisementsP (Advertisements/jnew_0))
   this)
 

@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ShakeEventFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MICRO nil)
-  (JR/fset this :SMALL nil)
-  (JR/fset this :MEDIUM nil)
-  (JR/fset this :LARGE nil)
+  (JR/fdefault this :MICRO nil)
+  (JR/fdefault this :SMALL nil)
+  (JR/fdefault this :MEDIUM nil)
+  (JR/fdefault this :LARGE nil)
     (JR/fset this :MICRO (ShakeEvent/jnew_0))
     (JR/fset this :SMALL (ShakeEvent/jnew_0))
     (JR/fset this :MEDIUM (ShakeEvent/jnew_0))

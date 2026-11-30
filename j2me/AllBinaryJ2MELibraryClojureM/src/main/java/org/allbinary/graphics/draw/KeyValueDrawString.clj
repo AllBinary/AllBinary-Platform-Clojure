@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :LABEL nil)
-  (JR/fset this :labelX 0)
-  (JR/fset this :valueX 0)
-  (JR/fset this :value nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :LABEL nil)
+  (JR/fdefault this :labelX 0)
+  (JR/fdefault this :valueX 0)
+  (JR/fdefault this :value nil)
     (JR/fset this :myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :value (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
   this)

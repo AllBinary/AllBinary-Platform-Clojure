@@ -23,14 +23,16 @@
 (defn jstatic_NULL_PLATFORM_BITMAP_BASE [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_PLATFORM_BITMAP_BASE)
 (defn jstatic_set_NULL_PLATFORM_BITMAP_BASE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_PLATFORM_BITMAP_BASE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_PLATFORM_BITMAP_BASE (PlatformBitmapBase/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :alpha 0)
-  (JR/fset this :basicColor nil)
+  (JR/fdefault this :alpha 0)
+  (JR/fdefault this :basicColor nil)
     (JR/fset this :alpha 255)
     (JR/fset this :basicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :NULL_COLOR))
   this)

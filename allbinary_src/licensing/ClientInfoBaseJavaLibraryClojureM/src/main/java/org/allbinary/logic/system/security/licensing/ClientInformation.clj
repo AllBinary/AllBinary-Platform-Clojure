@@ -21,20 +21,22 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :operatingSystemInterface nil)
-  (JR/fset this :tsUtil nil)
-  (JR/fset this :name nil)
-  (JR/fset this :shortName nil)
-  (JR/fset this :version nil)
-  (JR/fset this :specialName nil)
-  (JR/fset this :hardSale false)
-  (JR/fset this :licenseId nil)
-  (JR/fset this :licenseServers nil)
+  (JR/fdefault this :operatingSystemInterface nil)
+  (JR/fdefault this :tsUtil nil)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :shortName nil)
+  (JR/fdefault this :version nil)
+  (JR/fdefault this :specialName nil)
+  (JR/fdefault this :hardSale false)
+  (JR/fdefault this :licenseId nil)
+  (JR/fdefault this :licenseServers nil)
     (JR/fset this :operatingSystemInterface (JR/sget 'NoOperatingSystem "NO_OPERATING_SYSTEM"))
     (JR/fset this :tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
     (JR/fset this :hardSale true)

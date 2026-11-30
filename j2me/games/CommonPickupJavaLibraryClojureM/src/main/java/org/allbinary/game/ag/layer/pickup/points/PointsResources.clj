@@ -23,16 +23,18 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (PointsResources/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :RESOURCE nil)
-  (JR/fset this :RESOURCE_2 nil)
-  (JR/fset this :RESOURCE_3 nil)
-  (JR/fset this :RESOURCE_4 nil)
+  (JR/fdefault this :RESOURCE nil)
+  (JR/fdefault this :RESOURCE_2 nil)
+  (JR/fdefault this :RESOURCE_3 nil)
+  (JR/fdefault this :RESOURCE_4 nil)
     (JR/fset this :RESOURCE "points_drop_20_by_20.png")
     (JR/fset this :RESOURCE_2 "points_2_drop_20_by_20.png")
     (JR/fset this :RESOURCE_3 "points_3_drop_20_by_20.png")

@@ -23,13 +23,15 @@
 (defn jstatic_pickedUpLayerInterfaceFactoryInterface [] (JR/ensure-init jclinit-state jclinit) @jsv_pickedUpLayerInterfaceFactoryInterface)
 (defn jstatic_set_pickedUpLayerInterfaceFactoryInterface [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_pickedUpLayerInterfaceFactoryInterface v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_pickedUpLayerInterfaceFactoryInterface (JR/sget 'CountedPickedUpLayerInterfaceFactory "NULL_COUNTED_PICKUP_LAYER_FACTORY"))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :pool nil)
+  (JR/fdefault this :pool nil)
     (JR/fset this :pool (PointsLayerCircularStaticPool/jnew_2 (PointsLayerFactory/jnew_1 (unchecked-int (unchecked-multiply (JR/invoke (JR/scall 'GameConfigurationUtil :jm_getInstance_0) :jm_getCompetitionValue_0) 20000))) 1))
   this)
 

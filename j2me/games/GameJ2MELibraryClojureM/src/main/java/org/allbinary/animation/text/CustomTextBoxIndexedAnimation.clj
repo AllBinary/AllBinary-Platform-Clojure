@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :customTextBox nil)
-  (JR/fset this :lastText nil)
-  (JR/fset this :hasChanged false)
-  (JR/fset this :textChangeListener nil)
+  (JR/fdefault this :customTextBox nil)
+  (JR/fdefault this :lastText nil)
+  (JR/fdefault this :hasChanged false)
+  (JR/fdefault this :textChangeListener nil)
     (JR/fset this :lastText (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :INIT_STRING))
     (JR/fset this :hasChanged true)
     (JR/fset this :textChangeListener (JR/scall 'TextChangeListener :jm_getInstance_0))

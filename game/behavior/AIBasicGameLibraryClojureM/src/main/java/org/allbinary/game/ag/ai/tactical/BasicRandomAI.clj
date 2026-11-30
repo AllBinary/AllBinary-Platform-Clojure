@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :i_random 0)
-  (JR/fset this :inputProbability nil)
-  (JR/fset this :visitor nil)
-  (JR/fset this :keyArray nil)
-  (JR/fset this :myRandomFactory nil)
+  (JR/fdefault this :i_random 0)
+  (JR/fdefault this :inputProbability nil)
+  (JR/fdefault this :visitor nil)
+  (JR/fdefault this :keyArray nil)
+  (JR/fdefault this :myRandomFactory nil)
     (JR/fset this :i_random 0)
     (JR/fset this :keyArray (JR/afrom "INT" 1 [(JR/sget 'Canvas "UP") (JR/sget 'Canvas "DOWN") (JR/sget 'Canvas "LEFT") (JR/sget 'Canvas "RIGHT") (JR/sget 'Canvas "KEY_NUM1") (JR/sget 'Canvas "KEY_NUM7") (JR/sget 'Canvas "KEY_NUM9")]))
     (JR/fset this :myRandomFactory (JR/scall 'MyRandomFactory :jm_getInstance_0))

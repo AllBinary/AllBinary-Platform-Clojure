@@ -23,17 +23,19 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (CellPositionFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :cellPositionArray nil)
-  (JR/fset this :columns 0)
-  (JR/fset this :rows 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :cellPositionArray nil)
+  (JR/fdefault this :columns 0)
+  (JR/fdefault this :rows 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :NONE (CellPosition/jnew_4 (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1)))))
     (JR/fset this :cellPositionArray (JR/anew "Object" 2 0 0))

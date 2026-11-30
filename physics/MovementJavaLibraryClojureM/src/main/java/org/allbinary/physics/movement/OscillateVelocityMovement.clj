@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :oscillateMin 0)
-  (JR/fset this :oscillateMax 0)
-  (JR/fset this :oscillate 0)
-  (JR/fset this :oscillatePositive false)
+  (JR/fdefault this :oscillateMin 0)
+  (JR/fdefault this :oscillateMax 0)
+  (JR/fdefault this :oscillate 0)
+  (JR/fdefault this :oscillatePositive false)
   this)
 
     

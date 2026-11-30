@@ -24,14 +24,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ExceptionUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :PRETEND_EXCEPTION nil)
-  (JR/fset this :NONE nil)
+  (JR/fdefault this :PRETEND_EXCEPTION nil)
+  (JR/fdefault this :NONE nil)
     (JR/fset this :PRETEND_EXCEPTION (new java.lang.Exception "Not Really An Exception"))
     (JR/fset this :NONE "No Stack Trace")
   this)

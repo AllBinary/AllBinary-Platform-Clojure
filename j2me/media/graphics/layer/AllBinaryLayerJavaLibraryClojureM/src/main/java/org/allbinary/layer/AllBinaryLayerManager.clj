@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :layerManagerEventHandler nil)
-  (JR/fset this :createLayerManagerEvent nil)
-  (JR/fset this :deleteLayerManagerEvent nil)
-  (JR/fset this :basicLayerProcessorArray nil)
+  (JR/fdefault this :layerManagerEventHandler nil)
+  (JR/fdefault this :createLayerManagerEvent nil)
+  (JR/fdefault this :deleteLayerManagerEvent nil)
+  (JR/fdefault this :basicLayerProcessorArray nil)
     (JR/fset this :layerManagerEventHandler (JR/scall 'LayerManagerEventHandler :jm_getInstance_0))
     (JR/fset this :createLayerManagerEvent (LayerManagerEvent/jnew_2 this (JR/fget (JR/fget this :layerManagerEventHandler) :CREATE)))
     (JR/fset this :deleteLayerManagerEvent (LayerManagerEvent/jnew_2 this (JR/fget (JR/fget this :layerManagerEventHandler) :DELETE)))

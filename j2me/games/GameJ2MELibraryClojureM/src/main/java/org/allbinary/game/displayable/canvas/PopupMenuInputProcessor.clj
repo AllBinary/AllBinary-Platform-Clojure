@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :rectangleCollisionUtil nil)
-  (JR/fset this :CLICK_DELAY 0)
-  (JR/fset this :clickTimeHelper nil)
-  (JR/fset this :rectangle nil)
+  (JR/fdefault this :rectangleCollisionUtil nil)
+  (JR/fdefault this :CLICK_DELAY 0)
+  (JR/fdefault this :clickTimeHelper nil)
+  (JR/fdefault this :rectangle nil)
     (JR/fset this :rectangleCollisionUtil (JR/scall 'RectangleCollisionUtil :jm_getInstance_0))
     (JR/fset this :CLICK_DELAY 120)
     (JR/fset this :clickTimeHelper (TimeDelayHelper/jnew_1 (JR/fget this :CLICK_DELAY)))

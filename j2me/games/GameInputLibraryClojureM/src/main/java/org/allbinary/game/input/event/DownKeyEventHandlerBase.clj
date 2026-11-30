@@ -26,14 +26,16 @@
 (defn jstatic_LISTENER_LABEL [] (JR/ensure-init jclinit-state jclinit) @jsv_LISTENER_LABEL)
 (defn jstatic_set_LISTENER_LABEL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_LISTENER_LABEL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_TOTAL_LISTENERS " Total PlayerGameInput Listeners: ")
     (reset! jsv_LISTENER_LABEL " PlayerGameInput Listener: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :list nil)
+  (JR/fdefault this :list nil)
     (JR/fset this :list (BasicArrayListD/jnew_0))
   this)
 

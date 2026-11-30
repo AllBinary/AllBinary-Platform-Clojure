@@ -20,25 +20,27 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :systemWrapper nil)
-  (JR/fset this :deltaX 0.0)
-  (JR/fset this :deltaY 0.0)
-  (JR/fset this :deltaZ 0.0)
-  (JR/fset this :basicColorArray nil)
-  (JR/fset this :dxArray nil)
-  (JR/fset this :dyArray nil)
-  (JR/fset this :widthP 0)
-  (JR/fset this :animationInterfaceArray nil)
-  (JR/fset this :sizeP 0)
-  (JR/fset this :y 0)
-  (JR/fset this :lastFrameStartTime 0)
-  (JR/fset this :displayInfoSingleton nil)
-  (JR/fset this :CLEAR_COLOR nil)
+  (JR/fdefault this :systemWrapper nil)
+  (JR/fdefault this :deltaX 0.0)
+  (JR/fdefault this :deltaY 0.0)
+  (JR/fdefault this :deltaZ 0.0)
+  (JR/fdefault this :basicColorArray nil)
+  (JR/fdefault this :dxArray nil)
+  (JR/fdefault this :dyArray nil)
+  (JR/fdefault this :widthP 0)
+  (JR/fdefault this :animationInterfaceArray nil)
+  (JR/fdefault this :sizeP 0)
+  (JR/fdefault this :y 0)
+  (JR/fdefault this :lastFrameStartTime 0)
+  (JR/fdefault this :displayInfoSingleton nil)
+  (JR/fdefault this :CLEAR_COLOR nil)
     (JR/fset this :systemWrapper (JR/scall 'ABSystemWrapper :jm_getInstance_0))
     (JR/fset this :displayInfoSingleton (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
     (JR/fset this :CLEAR_COLOR (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :CLEAR_COLOR))

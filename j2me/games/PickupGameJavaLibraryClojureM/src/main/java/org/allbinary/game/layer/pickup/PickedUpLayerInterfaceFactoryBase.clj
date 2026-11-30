@@ -23,10 +23,12 @@
 (defn jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_PICKED_UP_LAYER_FACTORY_BASE)
 (defn jstatic_set_NULL_PICKED_UP_LAYER_FACTORY_BASE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_PICKED_UP_LAYER_FACTORY_BASE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_PICKED_UP_LAYER_FACTORY_BASE (PickedUpLayerInterfaceFactoryBase/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

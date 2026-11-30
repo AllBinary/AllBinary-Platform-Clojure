@@ -26,11 +26,13 @@
 (defn jstatic_SWT [] (JR/ensure-init jclinit-state jclinit) @jsv_SWT)
 (defn jstatic_set_SWT [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SWT v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_isSWT false)
     (reset! jsv_SWT "SWT")
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

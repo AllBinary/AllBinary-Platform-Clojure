@@ -23,14 +23,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ABToGBUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :abCanvas nil)
-  (JR/fset this :allBinaryGameLayerManager nil)
+  (JR/fdefault this :abCanvas nil)
+  (JR/fdefault this :allBinaryGameLayerManager nil)
     (JR/fset this :abCanvas (JR/sget 'NullCanvas "NULL_CANVAS"))
     (JR/fset this :allBinaryGameLayerManager (JR/scall 'AllBinaryGameLayerManager :jm_getNullInstance_0))
   this)

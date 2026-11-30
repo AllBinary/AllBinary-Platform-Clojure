@@ -23,13 +23,15 @@
 (defn jstatic_ID [] (JR/ensure-init jclinit-state jclinit) @jsv_ID)
 (defn jstatic_set_ID [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_ID v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_ID (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 3))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :points 0)
+  (JR/fdefault this :points 0)
   this)
 
     

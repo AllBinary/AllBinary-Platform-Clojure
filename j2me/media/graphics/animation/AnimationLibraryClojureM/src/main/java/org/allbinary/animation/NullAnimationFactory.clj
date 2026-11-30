@@ -26,15 +26,17 @@
 (defn jstatic_NULL_ANIMATION_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ANIMATION_FACTORY)
 (defn jstatic_set_NULL_ANIMATION_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ANIMATION_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_NOT_FOR_USE_ANIMATION_FACTORY (NullAnimationFactory/jnew_0))
     (reset! jsv_NULL_ANIMATION_FACTORY (NullAnimationFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NULL_ANIMATION nil)
-  (JR/fset this :EMPTY_ARRAY nil)
+  (JR/fdefault this :NULL_ANIMATION nil)
+  (JR/fdefault this :EMPTY_ARRAY nil)
     (JR/fset this :NULL_ANIMATION (let [] (JR/anon 'Animation this {
         :jm_paintXY_3 (fn [jthis p_graphics p_x p_y] (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
             nil))} [])))

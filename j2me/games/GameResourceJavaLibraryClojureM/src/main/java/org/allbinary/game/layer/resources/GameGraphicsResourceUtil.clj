@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :SPRITE nil)
-  (JR/fset this :QUARTER nil)
-  (JR/fset this :name nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :SPRITE nil)
+  (JR/fdefault this :QUARTER nil)
+  (JR/fdefault this :name nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :SPRITE "_sprite")
     (JR/fset this :QUARTER "_quarter")

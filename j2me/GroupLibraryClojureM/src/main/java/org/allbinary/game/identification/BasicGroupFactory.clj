@@ -23,22 +23,24 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NAME nil)
-  (JR/fset this :NO_SUCH_GROUP nil)
-  (JR/fset this :GOOD nil)
-  (JR/fset this :ENEMY nil)
-  (JR/fset this :ENEMY_ON_LEVEL nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :GOOD_ARRAY nil)
-  (JR/fset this :ENEMY_ARRAY nil)
-  (JR/fset this :ENEMY_ON_LEVEL_ARRAY nil)
-  (JR/fset this :NONE_ARRAY nil)
+  (JR/fdefault this :NAME nil)
+  (JR/fdefault this :NO_SUCH_GROUP nil)
+  (JR/fdefault this :GOOD nil)
+  (JR/fdefault this :ENEMY nil)
+  (JR/fdefault this :ENEMY_ON_LEVEL nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :GOOD_ARRAY nil)
+  (JR/fdefault this :ENEMY_ARRAY nil)
+  (JR/fdefault this :ENEMY_ON_LEVEL_ARRAY nil)
+  (JR/fdefault this :NONE_ARRAY nil)
     (JR/fset this :NAME "GROUP_NAME")
     (JR/fset this :NO_SUCH_GROUP "No Such Group: ")
     (JR/fset this :GOOD (Group/jnew_2 "Good Guys" (JR/i16 0)))

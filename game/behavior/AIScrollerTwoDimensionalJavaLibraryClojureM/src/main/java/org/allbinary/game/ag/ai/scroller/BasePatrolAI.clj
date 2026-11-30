@@ -32,7 +32,7 @@
 (defn jstatic_SPEED [] (JR/ensure-init jclinit-state jclinit) @jsv_SPEED)
 (defn jstatic_set_SPEED [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SPEED v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_MAX_DISTANCE (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 2))
     (reset! jsv_DIRECTION_ARRAY (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 3))
@@ -40,12 +40,14 @@
     (reset! jsv_SPEED (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 5))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :maxDistance nil)
-  (JR/fset this :currentDistance 0)
-  (JR/fset this :xTotalDistance 0)
-  (JR/fset this :lastKeyDirection 0)
-  (JR/fset this :keyDirection 0)
+  (JR/fdefault this :maxDistance nil)
+  (JR/fdefault this :currentDistance 0)
+  (JR/fdefault this :xTotalDistance 0)
+  (JR/fdefault this :lastKeyDirection 0)
+  (JR/fdefault this :keyDirection 0)
     (JR/fset this :lastKeyDirection (JR/sget 'Canvas "RIGHT"))
     (JR/fset this :keyDirection (JR/sget 'Canvas "RIGHT"))
   this)

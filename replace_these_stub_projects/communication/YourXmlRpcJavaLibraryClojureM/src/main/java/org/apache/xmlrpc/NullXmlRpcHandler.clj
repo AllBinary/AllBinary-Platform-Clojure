@@ -23,10 +23,12 @@
 (defn jstatic_NULL_XML_RPC_HANDLER [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_XML_RPC_HANDLER)
 (defn jstatic_set_NULL_XML_RPC_HANDLER [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_XML_RPC_HANDLER v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_XML_RPC_HANDLER (NullXmlRpcHandler/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

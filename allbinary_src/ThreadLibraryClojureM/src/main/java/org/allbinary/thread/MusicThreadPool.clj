@@ -23,10 +23,12 @@
 (defn jstatic_THREAD_POOL [] (JR/ensure-init jclinit-state jclinit) @jsv_THREAD_POOL)
 (defn jstatic_set_THREAD_POOL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_THREAD_POOL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_THREAD_POOL (ThreadPool/jnew_3 "Music" 2 (JR/sget 'ThreadPool "NORMAL_PRIORITY")))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

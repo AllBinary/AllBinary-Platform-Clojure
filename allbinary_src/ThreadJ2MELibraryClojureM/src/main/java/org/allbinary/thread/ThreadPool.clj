@@ -26,25 +26,27 @@
 (defn jstatic_NORMAL_PRIORITY [] (JR/ensure-init jclinit-state jclinit) @jsv_NORMAL_PRIORITY)
 (defn jstatic_set_NORMAL_PRIORITY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NORMAL_PRIORITY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_ROOT_NAME "-PooledThread-")
     (reset! jsv_NORMAL_PRIORITY java.lang.Thread/NORM_PRIORITY)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :NULL_RUNNABLE nil)
-  (JR/fset this :threadPoolStrings nil)
-  (JR/fset this :threadObjectUtil nil)
-  (JR/fset this :poolName nil)
-  (JR/fset this :priority 0)
-  (JR/fset this :isAlive false)
-  (JR/fset this :taskQueue nil)
-  (JR/fset this :threadID 0)
-  (JR/fset this :numThreads 0)
-  (JR/fset this :runningTask false)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :NULL_RUNNABLE nil)
+  (JR/fdefault this :threadPoolStrings nil)
+  (JR/fdefault this :threadObjectUtil nil)
+  (JR/fdefault this :poolName nil)
+  (JR/fdefault this :priority 0)
+  (JR/fdefault this :isAlive false)
+  (JR/fdefault this :taskQueue nil)
+  (JR/fdefault this :threadID 0)
+  (JR/fdefault this :numThreads 0)
+  (JR/fdefault this :runningTask false)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :NULL_RUNNABLE (JR/scall 'NullRunnable :jm_getInstance_0))

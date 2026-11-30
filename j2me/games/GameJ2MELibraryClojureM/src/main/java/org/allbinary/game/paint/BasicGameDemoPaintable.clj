@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :mainDemoStatePaintable nil)
-  (JR/fset this :ownershipPaintable nil)
-  (JR/fset this :helpPaintableInterface nil)
-  (JR/fset this :currentStatePaintable nil)
+  (JR/fdefault this :mainDemoStatePaintable nil)
+  (JR/fdefault this :ownershipPaintable nil)
+  (JR/fdefault this :helpPaintableInterface nil)
+  (JR/fdefault this :currentStatePaintable nil)
     (JR/fset this :currentStatePaintable (JR/scall 'NullPaintable :jm_getInstance_0))
   this)
 

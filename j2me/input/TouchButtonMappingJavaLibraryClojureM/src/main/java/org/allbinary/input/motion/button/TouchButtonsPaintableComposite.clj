@@ -20,21 +20,23 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :inputMappingInterface nil)
-  (JR/fset this :touchButtonsPaintable nil)
-  (JR/fset this :timeHelper nil)
-  (JR/fset this :released false)
-  (JR/fset this :METHOD_NAME nil)
-  (JR/fset this :RELEASE nil)
-  (JR/fset this :FAST_REPEAT nil)
-  (JR/fset this :IGNORE nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :inputMappingInterface nil)
+  (JR/fdefault this :touchButtonsPaintable nil)
+  (JR/fdefault this :timeHelper nil)
+  (JR/fdefault this :released false)
+  (JR/fdefault this :METHOD_NAME nil)
+  (JR/fdefault this :RELEASE nil)
+  (JR/fdefault this :FAST_REPEAT nil)
+  (JR/fdefault this :IGNORE nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :timeHelper (TimeDelayHelper/jnew_1 250))

@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :LEFT nil)
-  (JR/fset this :RIGHT nil)
-  (JR/fset this :UP nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :ROLL_LEFT nil)
-  (JR/fset this :ROLL_RIGHT nil)
+  (JR/fdefault this :LEFT nil)
+  (JR/fdefault this :RIGHT nil)
+  (JR/fdefault this :UP nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :ROLL_LEFT nil)
+  (JR/fdefault this :ROLL_RIGHT nil)
   this)
 
     

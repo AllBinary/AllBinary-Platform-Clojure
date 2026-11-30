@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :startHeight 0)
-  (JR/fset this :currentHeight 0)
-  (JR/fset this :anchor 0)
+  (JR/fdefault this :startHeight 0)
+  (JR/fdefault this :currentHeight 0)
+  (JR/fdefault this :anchor 0)
     (JR/fset this :anchor (JR/sget 'Anchor "TOP_LEFT"))
   this)
 

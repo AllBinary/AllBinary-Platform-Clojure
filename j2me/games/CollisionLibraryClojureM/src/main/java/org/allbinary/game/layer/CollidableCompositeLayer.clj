@@ -23,13 +23,15 @@
 (defn jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_COLLIDABLE_COMPOSITE_LAYER)
 (defn jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_COLLIDABLE_COMPOSITE_LAYER v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COLLIDABLE_COMPOSITE_LAYER (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :collidableInferface nil)
+  (JR/fdefault this :collidableInferface nil)
     (JR/fset this :collidableInferface (JR/invoke (JR/scall 'CollidableNeverCollideBehaviorFactory :jm_getInstance_0) :jm_createBehavior_0))
   this)
 

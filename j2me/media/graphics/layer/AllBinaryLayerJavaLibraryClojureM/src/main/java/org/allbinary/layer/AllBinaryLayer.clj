@@ -26,18 +26,20 @@
 (defn jstatic_TYPE [] (JR/ensure-init jclinit-state jclinit) @jsv_TYPE)
 (defn jstatic_set_TYPE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_TYPE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ALLBINARY_LAYER (AllBinaryLayer/jnew_3 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'RectangleFactory "SINGLETON") (JR/sget 'ViewPositionBase "NULL_VIEW_POSITION")))
     (reset! jsv_TYPE "Type: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :viewPositionEvent nil)
-  (JR/fset this :halfWidth 0)
-  (JR/fset this :halfHeight 0)
-  (JR/fset this :name nil)
-  (JR/fset this :viewPosition nil)
+  (JR/fdefault this :viewPositionEvent nil)
+  (JR/fdefault this :halfWidth 0)
+  (JR/fdefault this :halfHeight 0)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :viewPosition nil)
     (JR/fset this :viewPositionEvent (ViewPositionEvent/jnew_1 this))
     (JR/fset this :viewPosition (JR/sget 'ViewPositionBase "NULL_VIEW_POSITION"))
   this)

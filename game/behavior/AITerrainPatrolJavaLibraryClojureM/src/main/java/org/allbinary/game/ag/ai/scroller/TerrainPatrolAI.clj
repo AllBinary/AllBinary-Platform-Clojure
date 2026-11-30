@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :terrainEventListener nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :CLIFF nil)
+  (JR/fdefault this :terrainEventListener nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :CLIFF nil)
     (JR/fset this :terrainEventListener (TerrainEventListener/jnew_0))
     (JR/fset this :DOWN (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :DOWN))
     (JR/fset this :CLIFF (BasicTerrainInfo/jnew_1 (JR/fget this :DOWN)))

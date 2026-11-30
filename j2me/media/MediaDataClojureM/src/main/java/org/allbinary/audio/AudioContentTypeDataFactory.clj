@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (AudioContentTypeDataFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :MIME_AUDIO_TONE nil)
-  (JR/fset this :MIME_AUDIO_AMR nil)
-  (JR/fset this :MIME_AUDIO_AMR_WB nil)
-  (JR/fset this :MIME_AUDIO_WAV nil)
-  (JR/fset this :MIME_AUDIO_MIDI nil)
-  (JR/fset this :MIME_AUDIO_SP_MIDI nil)
+  (JR/fdefault this :MIME_AUDIO_TONE nil)
+  (JR/fdefault this :MIME_AUDIO_AMR nil)
+  (JR/fdefault this :MIME_AUDIO_AMR_WB nil)
+  (JR/fdefault this :MIME_AUDIO_WAV nil)
+  (JR/fdefault this :MIME_AUDIO_MIDI nil)
+  (JR/fdefault this :MIME_AUDIO_SP_MIDI nil)
     (JR/fset this :MIME_AUDIO_TONE (AudioContentTypeData/jnew_1 "audio/x-tone-seq"))
     (JR/fset this :MIME_AUDIO_AMR (AudioContentTypeData/jnew_1 "audio/amr"))
     (JR/fset this :MIME_AUDIO_AMR_WB (AudioContentTypeData/jnew_1 "audio/amr-wb"))

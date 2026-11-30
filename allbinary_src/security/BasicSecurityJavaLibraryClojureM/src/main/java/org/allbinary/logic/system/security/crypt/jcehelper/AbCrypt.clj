@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :tsUtil nil)
-  (JR/fset this :secretComposite nil)
-  (JR/fset this :algorithm nil)
+  (JR/fdefault this :tsUtil nil)
+  (JR/fdefault this :secretComposite nil)
+  (JR/fdefault this :algorithm nil)
     (JR/fset this :tsUtil (JR/scall 'TsUtil :jm_getInstance_0))
     (JR/fset this :secretComposite (JR/sget 'BaseSecretComposite "NULL_SECRET_COMPOSITE"))
   this)

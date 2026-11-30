@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :enumerationUtil nil)
-  (JR/fset this :layerInterfaceVisitor nil)
-  (JR/fset this :dimension nil)
+  (JR/fdefault this :enumerationUtil nil)
+  (JR/fdefault this :layerInterfaceVisitor nil)
+  (JR/fdefault this :dimension nil)
     (JR/fset this :enumerationUtil (JR/scall 'EnumerationUtil :jm_getInstance_0))
   this)
 

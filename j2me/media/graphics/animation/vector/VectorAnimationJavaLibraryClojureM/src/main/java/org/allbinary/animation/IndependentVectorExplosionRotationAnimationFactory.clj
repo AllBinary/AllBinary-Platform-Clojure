@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :framePoints nil)
-  (JR/fset this :vectorInfo nil)
-  (JR/fset this :basicColor nil)
-  (JR/fset this :vectorAnimationFactoryInterface nil)
-  (JR/fset this :vectorExplosionGenerator nil)
+  (JR/fdefault this :framePoints nil)
+  (JR/fdefault this :vectorInfo nil)
+  (JR/fdefault this :basicColor nil)
+  (JR/fdefault this :vectorAnimationFactoryInterface nil)
+  (JR/fdefault this :vectorExplosionGenerator nil)
     (JR/fset this :framePoints (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY_ARRAY_ARRAY))
     (JR/fset this :vectorExplosionGenerator (JR/scall 'VectorExplosionGenerator :jm_getInstance_0))
   this)

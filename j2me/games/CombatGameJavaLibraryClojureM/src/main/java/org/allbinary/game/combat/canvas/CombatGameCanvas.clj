@@ -23,10 +23,12 @@
 (defn jstatic_basicLayerProcessor [] (JR/ensure-init jclinit-state jclinit) @jsv_basicLayerProcessor)
 (defn jstatic_set_basicLayerProcessor [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_basicLayerProcessor v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_basicLayerProcessor (JR/anew "Object" 1 0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

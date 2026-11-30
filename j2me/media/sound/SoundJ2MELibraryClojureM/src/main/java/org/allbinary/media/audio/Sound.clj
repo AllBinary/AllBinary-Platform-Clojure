@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :resource nil)
-  (JR/fset this :player nil)
+  (JR/fdefault this :resource nil)
+  (JR/fdefault this :player nil)
     (JR/fset this :player (JR/sget 'NoPlayer "NO_PLAYER"))
   this)
 

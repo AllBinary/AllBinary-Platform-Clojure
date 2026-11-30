@@ -20,17 +20,19 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :TIME_STRING nil)
-  (JR/fset this :TIME_CHAR_ARRAY nil)
-  (JR/fset this :offset 0)
-  (JR/fset this :string nil)
-  (JR/fset this :totalDigits 0)
-  (JR/fset this :timer nil)
+  (JR/fdefault this :TIME_STRING nil)
+  (JR/fdefault this :TIME_CHAR_ARRAY nil)
+  (JR/fdefault this :offset 0)
+  (JR/fdefault this :string nil)
+  (JR/fdefault this :totalDigits 0)
+  (JR/fdefault this :timer nil)
     (JR/fset this :TIME_STRING "Time ")
     (JR/fset this :TIME_CHAR_ARRAY (JR/afrom "CHAR" 1 [\T \i \m \e \space]))
     (JR/fset this :string (JR/fget (JR/scall 'PrimitiveLongSingleton :jm_getInstance_0) :ZERO))
@@ -59,7 +61,7 @@
   (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
         (JR/fset this :updateMaxWidth (* (JR/invoke @l_font :jm_getSize_0) 5))
-        (JR/fset this :offset (+ (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :TIME_STRING)) (JR/scall 'MyFontProcessor :jm_defaultStringWidth_2 @l_font 3)))
+        (JR/fset this :offset (JR/add (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :TIME_STRING)) (JR/scall 'MyFontProcessor :jm_defaultStringWidth_2 @l_font 3)))
         (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 @l_graphics)))
 
     

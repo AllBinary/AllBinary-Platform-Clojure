@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NULL_GAME_TYPE_ARRAY nil)
-  (JR/fset this :NONE nil)
-  (JR/fset this :SINGLE_PLAYER nil)
-  (JR/fset this :MULTI_PLAYER nil)
-  (JR/fset this :BOT nil)
+  (JR/fdefault this :NULL_GAME_TYPE_ARRAY nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :SINGLE_PLAYER nil)
+  (JR/fdefault this :MULTI_PLAYER nil)
+  (JR/fdefault this :BOT nil)
     (JR/fset this :NULL_GAME_TYPE_ARRAY (JR/anew "Object" 1 0))
     (JR/fset this :NONE (GameType/jnew_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING)))
     (JR/fset this :SINGLE_PLAYER (GameType/jnew_1 "Single Player"))

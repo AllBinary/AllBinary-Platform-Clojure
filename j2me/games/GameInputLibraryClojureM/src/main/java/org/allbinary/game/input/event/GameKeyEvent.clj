@@ -23,17 +23,19 @@
 (defn jstatic_NONE [] (JR/ensure-init jclinit-state jclinit) @jsv_NONE)
 (defn jstatic_set_NONE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NONE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NONE (GameKeyEvent/jnew_6 (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1))) (unchecked-int (unchecked-negate (JR/c2i 1))) false))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :sourceId 0)
-  (JR/fset this :repeated false)
-  (JR/fset this :key 0)
-  (JR/fset this :gameActionKey 0)
-  (JR/fset this :originalKey 0)
+  (JR/fdefault this :sourceId 0)
+  (JR/fdefault this :repeated false)
+  (JR/fdefault this :key 0)
+  (JR/fdefault this :gameActionKey 0)
+  (JR/fdefault this :originalKey 0)
   this)
 
     

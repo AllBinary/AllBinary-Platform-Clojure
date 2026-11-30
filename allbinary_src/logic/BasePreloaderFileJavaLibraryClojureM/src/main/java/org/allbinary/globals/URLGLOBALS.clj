@@ -23,10 +23,12 @@
 (defn jstatic_urlGlobalsInterface [] (JR/ensure-init jclinit-state jclinit) @jsv_urlGlobalsInterface)
 (defn jstatic_set_urlGlobalsInterface [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_urlGlobalsInterface v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_urlGlobalsInterface (JR/sget 'AppUrlGlobals "NULL_APP_URL_GLOBALS"))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

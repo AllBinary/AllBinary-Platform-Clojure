@@ -8,13 +8,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :updateMyFontProcessor nil)
-  (JR/fset this :myFontProcessor nil)
+  (JR/fdefault this :updateMyFontProcessor nil)
+  (JR/fdefault this :myFontProcessor nil)
     (JR/fset this :updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))
   this)

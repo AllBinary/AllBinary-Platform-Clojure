@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameKeyFactory nil)
-  (JR/fset this :mappedGameKeys nil)
-  (JR/fset this :platformToGameKeyMapping nil)
-  (JR/fset this :negativePlatformToGameKeyMapping nil)
+  (JR/fdefault this :gameKeyFactory nil)
+  (JR/fdefault this :mappedGameKeys nil)
+  (JR/fdefault this :platformToGameKeyMapping nil)
+  (JR/fdefault this :negativePlatformToGameKeyMapping nil)
     (JR/fset this :gameKeyFactory (JR/scall 'GameKeyFactory :jm_getInstance_0))
     (JR/fset this :mappedGameKeys (JR/afrom "Object" 1 [(JR/fget (JR/fget this :gameKeyFactory) :UP) (JR/fget (JR/fget this :gameKeyFactory) :DOWN) (JR/fget (JR/fget this :gameKeyFactory) :LEFT) (JR/fget (JR/fget this :gameKeyFactory) :RIGHT)]))
     (JR/fset this :platformToGameKeyMapping (JR/anew "Object" 1 (JR/fget (JR/scall 'InputFactory :jm_getInstance_0) :MAX)))

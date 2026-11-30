@@ -20,19 +20,21 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :gameKeyEventFactory nil)
-  (JR/fset this :downKeyEventHandler nil)
-  (JR/fset this :upGameKeyEventHandler nil)
-  (JR/fset this :inputFactory nil)
-  (JR/fset this :platformKeyFactory nil)
-  (JR/fset this :allBinaryGameCanvas nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :gameKeyEventFactory nil)
+  (JR/fdefault this :downKeyEventHandler nil)
+  (JR/fdefault this :upGameKeyEventHandler nil)
+  (JR/fdefault this :inputFactory nil)
+  (JR/fdefault this :platformKeyFactory nil)
+  (JR/fdefault this :allBinaryGameCanvas nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :gameKeyEventFactory (JR/scall 'GameKeyEventFactory :jm_getInstance_0))

@@ -23,16 +23,18 @@
 (defn jstatic_SINGLETON [] (JR/ensure-init jclinit-state jclinit) @jsv_SINGLETON)
 (defn jstatic_set_SINGLETON [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SINGLETON v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SINGLETON (ImageTypeUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :PNG nil)
-  (JR/fset this :JPG nil)
-  (JR/fset this :GIF nil)
-  (JR/fset this :list nil)
+  (JR/fdefault this :PNG nil)
+  (JR/fdefault this :JPG nil)
+  (JR/fdefault this :GIF nil)
+  (JR/fdefault this :list nil)
     (JR/fset this :PNG "png")
     (JR/fset this :JPG "jpg")
     (JR/fset this :GIF "gif")

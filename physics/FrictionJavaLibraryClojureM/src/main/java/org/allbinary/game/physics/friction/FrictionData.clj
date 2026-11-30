@@ -23,10 +23,12 @@
 (defn jstatic_FRICTION_DENOMINATOR [] (JR/ensure-init jclinit-state jclinit) @jsv_FRICTION_DENOMINATOR)
 (defn jstatic_set_FRICTION_DENOMINATOR [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_FRICTION_DENOMINATOR v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_FRICTION_DENOMINATOR 100)
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

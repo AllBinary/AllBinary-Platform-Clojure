@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GamePersistanceStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SAVED_GAME_RECORD_ID nil)
-  (JR/fset this :SAVED_GAME_CONFIGURATION_RECORD_ID nil)
-  (JR/fset this :DEFAULT_INPUT_MAPPING_RECORD_ID nil)
-  (JR/fset this :SAVED_INPUT_CONFIGURATION_RECORD_ID nil)
+  (JR/fdefault this :SAVED_GAME_RECORD_ID nil)
+  (JR/fdefault this :SAVED_GAME_CONFIGURATION_RECORD_ID nil)
+  (JR/fdefault this :DEFAULT_INPUT_MAPPING_RECORD_ID nil)
+  (JR/fdefault this :SAVED_INPUT_CONFIGURATION_RECORD_ID nil)
     (JR/fset this :SAVED_GAME_RECORD_ID "_SG")
     (JR/fset this :SAVED_GAME_CONFIGURATION_RECORD_ID "_SGC")
     (JR/fset this :DEFAULT_INPUT_MAPPING_RECORD_ID "_DIM")

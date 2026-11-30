@@ -23,14 +23,16 @@
 (defn jstatic_DROP_LAYER_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_DROP_LAYER_FACTORY)
 (defn jstatic_set_DROP_LAYER_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_DROP_LAYER_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_DROP_LAYER_FACTORY (DropLayerFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :list nil)
-  (JR/fset this :basicArrayListUtil nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :basicArrayListUtil nil)
     (JR/fset this :list (BasicArrayListD/jnew_0))
     (JR/fset this :basicArrayListUtil (JR/scall 'BasicArrayListUtil :jm_getInstance_0))
   this)

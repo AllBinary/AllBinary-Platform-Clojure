@@ -120,8 +120,8 @@
         (JR/fset this :initPathAnimation (PathAnimation/jnew_2 this (JR/scall 'LinePathRelativeAnimation :jm_getInstance_0))))
   this)
 
-(defn jnew_25 [p_remoteInfo p_parentLayer p_advancedRTSProperties p_groupInterface p_rootName p_name p_vehicleProperties p_healthInterface p_maxResourceLoad p_moveSoundInterface p_waypointLayerInterfaceFactoryInterface p_animationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface p_decalAnimationInterfaceFactoryInterface p_resourceAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_direction p_x p_y p_z p_viewPosition ]
-  (let [o (JR/alloc 'UnitLayer)] (jinit_25 o p_remoteInfo p_parentLayer p_advancedRTSProperties p_groupInterface p_rootName p_name p_vehicleProperties p_healthInterface p_maxResourceLoad p_moveSoundInterface p_waypointLayerInterfaceFactoryInterface p_animationInterfaceFactoryInterface p_emptyAnimationInterfaceFactoryInterface p_baseAnimationInterfaceFactoryInterface p_buildAnimationInterfaceFactoryInterface p_verticleBuildAnimationInterfaceFactoryInterface p_decalAnimationInterfaceFactoryInterface p_resourceAnimationInterfaceFactoryInterface p_proceduralAnimationInterfaceFactoryInterface p_rectangle p_direction p_x p_y p_z p_viewPosition) o))
+(defn jnew_25 [& jargs]
+  (let [o (JR/alloc 'UnitLayer)] (apply jinit_25 o jargs) o))
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]

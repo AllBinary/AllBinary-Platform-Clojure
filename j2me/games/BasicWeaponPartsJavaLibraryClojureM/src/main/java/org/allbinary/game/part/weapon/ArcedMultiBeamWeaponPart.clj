@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :weaponLayerCircularStaticPool nil)
-  (JR/fset this :total 0)
-  (JR/fset this :TOTAL_ANGLE 0)
+  (JR/fdefault this :weaponLayerCircularStaticPool nil)
+  (JR/fdefault this :total 0)
+  (JR/fdefault this :TOTAL_ANGLE 0)
     (JR/fset this :TOTAL_ANGLE (JR/i32 (JR/fget (JR/scall 'AngleFactory :jm_getInstance_0) :TOTAL_ANGLE)))
   this)
 

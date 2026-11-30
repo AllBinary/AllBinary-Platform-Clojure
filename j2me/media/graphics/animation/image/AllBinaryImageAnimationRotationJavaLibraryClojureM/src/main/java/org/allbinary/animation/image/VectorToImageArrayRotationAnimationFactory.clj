@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :imageArray nil)
-  (JR/fset this :angleIncrement 0)
+  (JR/fdefault this :imageArray nil)
+  (JR/fdefault this :angleIncrement 0)
     (JR/fset this :imageArray (JR/sget 'NullImage "NULL_IMAGE_ARRAY"))
   this)
 

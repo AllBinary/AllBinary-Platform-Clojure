@@ -20,16 +20,18 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :orderedHighScoresList nil)
-  (JR/fset this :name nil)
-  (JR/fset this :heading nil)
-  (JR/fset this :columnOneHeading nil)
-  (JR/fset this :columnTwoHeading nil)
+  (JR/fdefault this :orderedHighScoresList nil)
+  (JR/fdefault this :name nil)
+  (JR/fdefault this :heading nil)
+  (JR/fdefault this :columnOneHeading nil)
+  (JR/fdefault this :columnTwoHeading nil)
     (JR/fset this :orderedHighScoresList (BasicArrayListD/jnew_0))
     (JR/fset this :columnOneHeading "Name")
   this)

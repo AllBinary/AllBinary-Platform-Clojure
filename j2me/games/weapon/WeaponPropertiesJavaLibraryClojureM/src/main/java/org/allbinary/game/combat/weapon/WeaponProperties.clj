@@ -35,7 +35,7 @@
 (defn jstatic_RELOAD [] (JR/ensure-init jclinit-state jclinit) @jsv_RELOAD)
 (defn jstatic_set_RELOAD [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_RELOAD v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_WEAPON_PROPERTIES (WeaponProperties/jnew_5 0 0 0 0 (JR/i16 0)))
     (reset! jsv_messageSent false)
@@ -44,12 +44,14 @@
     (reset! jsv_RELOAD "Reload: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :reloadTime 0)
-  (JR/fset this :targetingTime 0)
-  (JR/fset this :speed nil)
-  (JR/fset this :MAX 0)
-  (JR/fset this :ZERO 0)
+  (JR/fdefault this :reloadTime 0)
+  (JR/fdefault this :targetingTime 0)
+  (JR/fdefault this :speed nil)
+  (JR/fdefault this :MAX 0)
+  (JR/fdefault this :ZERO 0)
     (JR/fset this :speed (JR/sget 'BasicDecimal "ZERO_BIGDECIMAL"))
     (JR/fset this :MAX 10240)
     (JR/fset this :ZERO 0)

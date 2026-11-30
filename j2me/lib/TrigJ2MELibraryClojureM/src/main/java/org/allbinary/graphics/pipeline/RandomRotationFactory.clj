@@ -23,14 +23,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (RandomRotationFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :myRandomFactory nil)
-  (JR/fset this :angleFactory nil)
+  (JR/fdefault this :myRandomFactory nil)
+  (JR/fdefault this :angleFactory nil)
     (JR/fset this :myRandomFactory (JR/scall 'MyRandomFactory :jm_getInstance_0))
     (JR/fset this :angleFactory (JR/scall 'AngleFactory :jm_getInstance_0))
   this)

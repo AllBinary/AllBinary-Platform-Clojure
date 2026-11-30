@@ -11,17 +11,19 @@
 (defn jstatic_NULL_PAINTABLE_FORM [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_PAINTABLE_FORM)
 (defn jstatic_set_NULL_PAINTABLE_FORM [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_PAINTABLE_FORM v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_PAINTABLE_FORM (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :canvasStrings nil)
-  (JR/fset this :rectangle nil)
-  (JR/fset this :x 0)
-  (JR/fset this :y 0)
-  (JR/fset this :formType nil)
+  (JR/fdefault this :canvasStrings nil)
+  (JR/fdefault this :rectangle nil)
+  (JR/fdefault this :x 0)
+  (JR/fdefault this :y 0)
+  (JR/fdefault this :formType nil)
     (JR/fset this :canvasStrings (JR/scall 'CanvasStrings :jm_getInstance_0))
     (JR/fset this :rectangle (JR/sget 'RectangleFactory "SINGLETON"))
     (JR/fset this :formType (JR/fget (JR/scall 'FormTypeFactory :jm_getInstance_0) :NULL_FORM_TYPE))

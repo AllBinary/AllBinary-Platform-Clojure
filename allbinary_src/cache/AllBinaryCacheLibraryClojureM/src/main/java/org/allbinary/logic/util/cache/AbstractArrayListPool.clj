@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :buffers nil)
-  (JR/fset this :cacheableInterfaceFactoryInterface nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :buffers nil)
+  (JR/fdefault this :cacheableInterfaceFactoryInterface nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :buffers (BasicArrayListD/jnew_0))
   this)

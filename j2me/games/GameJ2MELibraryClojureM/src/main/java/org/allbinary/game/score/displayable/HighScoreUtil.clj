@@ -23,21 +23,23 @@
 (defn jstatic_SUBMIT_TEXTBOX_COMMAND [] (JR/ensure-init jclinit-state jclinit) @jsv_SUBMIT_TEXTBOX_COMMAND)
 (defn jstatic_set_SUBMIT_TEXTBOX_COMMAND [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_SUBMIT_TEXTBOX_COMMAND v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_SUBMIT_TEXTBOX_COMMAND (Command/jnew_4 "Submit" (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) (JR/sget 'Command "SCREEN") 1))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :highScoresFactoryInterface nil)
-  (JR/fset this :highScoresArray nil)
-  (JR/fset this :highScore nil)
-  (JR/fset this :abeClientInformation nil)
-  (JR/fset this :gameInfo nil)
-  (JR/fset this :highScoresHelper nil)
-  (JR/fset this :firstTime false)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :highScoresFactoryInterface nil)
+  (JR/fdefault this :highScoresArray nil)
+  (JR/fdefault this :highScore nil)
+  (JR/fdefault this :abeClientInformation nil)
+  (JR/fdefault this :gameInfo nil)
+  (JR/fdefault this :highScoresHelper nil)
+  (JR/fdefault this :firstTime false)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :firstTime true)

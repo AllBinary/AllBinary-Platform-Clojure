@@ -26,15 +26,17 @@
 (defn jstatic_max [] (JR/ensure-init jclinit-state jclinit) @jsv_max)
 (defn jstatic_set_max [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_max v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ALLBINARY_SENSOR (AllBinarySensor/jnew_0))
     (reset! jsv_max 100)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
   this)

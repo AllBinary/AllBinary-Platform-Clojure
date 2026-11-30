@@ -23,22 +23,24 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GameStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :PROCESS_TICK nil)
-  (JR/fset this :ON_GAME_INITIALIZED nil)
-  (JR/fset this :UPDATESURFACE nil)
-  (JR/fset this :ON_SET_DISPLAYABLE nil)
-  (JR/fset this :UNPAUSE nil)
-  (JR/fset this :TOGGLE_MENU nil)
-  (JR/fset this :SET_GAME_OVER nil)
-  (JR/fset this :GAME_STATE nil)
-  (JR/fset this :SET_GAME_STATE nil)
-  (JR/fset this :STOP_GAME_CANVAS_RUNNABLE_INTERFACE nil)
+  (JR/fdefault this :PROCESS_TICK nil)
+  (JR/fdefault this :ON_GAME_INITIALIZED nil)
+  (JR/fdefault this :UPDATESURFACE nil)
+  (JR/fdefault this :ON_SET_DISPLAYABLE nil)
+  (JR/fdefault this :UNPAUSE nil)
+  (JR/fdefault this :TOGGLE_MENU nil)
+  (JR/fdefault this :SET_GAME_OVER nil)
+  (JR/fdefault this :GAME_STATE nil)
+  (JR/fdefault this :SET_GAME_STATE nil)
+  (JR/fdefault this :STOP_GAME_CANVAS_RUNNABLE_INTERFACE nil)
     (JR/fset this :PROCESS_TICK "processTick")
     (JR/fset this :ON_GAME_INITIALIZED "onGameInitialized")
     (JR/fset this :UPDATESURFACE "updateSurface")

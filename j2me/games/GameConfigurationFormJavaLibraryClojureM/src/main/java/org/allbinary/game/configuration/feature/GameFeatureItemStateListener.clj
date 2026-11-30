@@ -23,14 +23,16 @@
 (defn jstatic_toggleList [] (JR/ensure-init jclinit-state jclinit) @jsv_toggleList)
 (defn jstatic_set_toggleList [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_toggleList v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_toggleList (BasicArrayListD/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :gameOptionsForm nil)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :gameOptionsForm nil)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
   this)
 

@@ -24,14 +24,16 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PathUtil/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :abPathData nil)
-  (JR/fset this :filePathData nil)
+  (JR/fdefault this :abPathData nil)
+  (JR/fdefault this :filePathData nil)
     (JR/fset this :abPathData (JR/scall 'AbPathData :jm_getInstance_0))
     (JR/fset this :filePathData (JR/scall 'FilePathData :jm_getInstance_0))
   this)

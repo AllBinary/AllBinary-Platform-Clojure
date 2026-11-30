@@ -23,17 +23,19 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (FormTypeFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :UNK nil)
-  (JR/fset this :NULL_FORM_TYPE nil)
-  (JR/fset this :TEMP_HORIZONTAL_FORM nil)
-  (JR/fset this :HORIZONTAL_FORM nil)
-  (JR/fset this :VERTICAL_CENTER_FORM nil)
+  (JR/fdefault this :UNK nil)
+  (JR/fdefault this :NULL_FORM_TYPE nil)
+  (JR/fdefault this :TEMP_HORIZONTAL_FORM nil)
+  (JR/fdefault this :HORIZONTAL_FORM nil)
+  (JR/fdefault this :VERTICAL_CENTER_FORM nil)
     (JR/fset this :UNK "Unknown FormType")
     (JR/fset this :NULL_FORM_TYPE (FormType/jnew_1 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :NULL_STRING)))
     (JR/fset this :TEMP_HORIZONTAL_FORM (FormType/jnew_1 "TempHorizontal"))

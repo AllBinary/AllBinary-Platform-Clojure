@@ -20,15 +20,17 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :textFieldItem nil)
-  (JR/fset this :min 0)
-  (JR/fset this :max 0)
-  (JR/fset this :allowOnEmpty false)
+  (JR/fdefault this :textFieldItem nil)
+  (JR/fdefault this :min 0)
+  (JR/fdefault this :max 0)
+  (JR/fdefault this :allowOnEmpty false)
   this)
 
     

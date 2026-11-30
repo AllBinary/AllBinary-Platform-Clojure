@@ -23,13 +23,15 @@
 (defn jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
 (defn jstatic_set_NULL_PLATFORM_TEXTURE_BASE_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_PLATFORM_TEXTURE_BASE_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_PLATFORM_TEXTURE_BASE_FACTORY (PlatformTextureBaseFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
+  (JR/fdefault this :commonStrings nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
   this)
 

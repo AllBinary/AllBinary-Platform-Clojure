@@ -23,14 +23,16 @@
 (defn jstatic_gameKeyEventHandler [] (JR/ensure-init jclinit-state jclinit) @jsv_gameKeyEventHandler)
 (defn jstatic_set_gameKeyEventHandler [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_gameKeyEventHandler v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_gameKeyEventHandler (VirtualKeyboardEventHandler/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SHOW_EVENT nil)
-  (JR/fset this :HIDE_EVENT nil)
+  (JR/fdefault this :SHOW_EVENT nil)
+  (JR/fdefault this :HIDE_EVENT nil)
     (JR/fset this :SHOW_EVENT (VirtualKeyboardEvent/jnew_1 (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :TRUE)))
     (JR/fset this :HIDE_EVENT (VirtualKeyboardEvent/jnew_1 (JR/fget (JR/scall 'BooleanFactory :jm_getInstance_0) :FALSE)))
   this)

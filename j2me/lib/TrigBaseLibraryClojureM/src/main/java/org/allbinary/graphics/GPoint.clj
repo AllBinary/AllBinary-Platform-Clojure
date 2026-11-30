@@ -23,15 +23,17 @@
 (defn jstatic_POINT_LABEL [] (JR/ensure-init jclinit-state jclinit) @jsv_POINT_LABEL)
 (defn jstatic_set_POINT_LABEL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_POINT_LABEL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_POINT_LABEL "Point: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :x 0)
-  (JR/fset this :y 0)
-  (JR/fset this :z 0)
+  (JR/fdefault this :x 0)
+  (JR/fdefault this :y 0)
+  (JR/fdefault this :z 0)
   this)
 
     

@@ -23,16 +23,18 @@
 (defn jstatic_STATE [] (JR/ensure-init jclinit-state jclinit) @jsv_STATE)
 (defn jstatic_set_STATE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_STATE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_STATE (DemoGameMidletStateFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :NONE nil)
-  (JR/fset this :START_DEMO nil)
-  (JR/fset this :START_GAME nil)
-  (JR/fset this :START_INPUT_MAPPING nil)
+  (JR/fdefault this :NONE nil)
+  (JR/fdefault this :START_DEMO nil)
+  (JR/fdefault this :START_GAME nil)
+  (JR/fdefault this :START_INPUT_MAPPING nil)
     (JR/fset this :NONE (DemoGameMidletState/jnew_0))
     (JR/fset this :START_DEMO (DemoGameMidletState/jnew_0))
     (JR/fset this :START_GAME (DemoGameMidletState/jnew_0))

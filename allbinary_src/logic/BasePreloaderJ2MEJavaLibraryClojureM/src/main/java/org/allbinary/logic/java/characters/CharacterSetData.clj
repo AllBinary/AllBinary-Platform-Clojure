@@ -23,18 +23,20 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (CharacterSetData/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :US_ASCII nil)
-  (JR/fset this :ISO_8859_1 nil)
-  (JR/fset this :UTF_8 nil)
-  (JR/fset this :UTF_16 nil)
-  (JR/fset this :UTF_16BE nil)
-  (JR/fset this :UTF_16LE nil)
+  (JR/fdefault this :US_ASCII nil)
+  (JR/fdefault this :ISO_8859_1 nil)
+  (JR/fdefault this :UTF_8 nil)
+  (JR/fdefault this :UTF_16 nil)
+  (JR/fdefault this :UTF_16BE nil)
+  (JR/fdefault this :UTF_16LE nil)
     (JR/fset this :US_ASCII "US-ASCII")
     (JR/fset this :ISO_8859_1 "ISO-8859-1")
     (JR/fset this :UTF_8 "UTF-8")

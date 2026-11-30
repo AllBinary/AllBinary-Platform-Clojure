@@ -23,16 +23,18 @@
 (defn jstatic_NULL_RELATIVE_RELATIONSHIP [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_RELATIVE_RELATIONSHIP)
 (defn jstatic_set_NULL_RELATIVE_RELATIONSHIP [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_RELATIVE_RELATIONSHIP v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_RELATIVE_RELATIONSHIP (RelativeRelationship/jnew_2 (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO) (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0)))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :typesAllowedList nil)
-  (JR/fset this :x 0)
-  (JR/fset this :y 0)
-  (JR/fset this :z 0)
+  (JR/fdefault this :typesAllowedList nil)
+  (JR/fdefault this :x 0)
+  (JR/fdefault this :y 0)
+  (JR/fdefault this :z 0)
   this)
 
     

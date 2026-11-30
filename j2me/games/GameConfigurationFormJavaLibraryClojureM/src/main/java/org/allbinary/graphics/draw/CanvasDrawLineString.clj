@@ -23,17 +23,19 @@
 (defn jstatic_NULL_CANVAS_DRAW_LINE_STRING [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_CANVAS_DRAW_LINE_STRING)
 (defn jstatic_set_NULL_CANVAS_DRAW_LINE_STRING [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_CANVAS_DRAW_LINE_STRING v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_CANVAS_DRAW_LINE_STRING (CanvasDrawLineString/jnew_2 0 0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :drawStringUtil nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :x 0)
-  (JR/fset this :y 0)
-  (JR/fset this :fontHeight 0)
+  (JR/fdefault this :drawStringUtil nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :x 0)
+  (JR/fdefault this :y 0)
+  (JR/fdefault this :fontHeight 0)
     (JR/fset this :drawStringUtil (JR/scall 'DrawStringUtil :jm_getInstance_0))
     (JR/fset this :myFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :fontHeight 0)

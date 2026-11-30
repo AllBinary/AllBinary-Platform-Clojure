@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameKey nil)
-  (JR/fset this :gameKeyEvent nil)
+  (JR/fdefault this :gameKey nil)
+  (JR/fdefault this :gameKeyEvent nil)
     (JR/fset this :gameKey (JR/sget 'GameKey "NULL_GAME_KEY"))
     (JR/fset this :gameKeyEvent (JR/sget 'GameKeyEvent "NONE"))
   this)

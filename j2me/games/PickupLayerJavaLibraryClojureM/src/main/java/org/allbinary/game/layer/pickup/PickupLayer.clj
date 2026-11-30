@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :pickedUpLayerInterfaceFactoryInterface nil)
-  (JR/fset this :destroyed false)
-  (JR/fset this :animationInterface nil)
+  (JR/fdefault this :pickedUpLayerInterfaceFactoryInterface nil)
+  (JR/fdefault this :destroyed false)
+  (JR/fdefault this :animationInterface nil)
     (JR/fset this :pickedUpLayerInterfaceFactoryInterface (JR/sget 'CountedPickedUpLayerInterfaceFactory "NULL_COUNTED_PICKUP_LAYER_FACTORY"))
     (JR/fset this :animationInterface (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0))
   this)

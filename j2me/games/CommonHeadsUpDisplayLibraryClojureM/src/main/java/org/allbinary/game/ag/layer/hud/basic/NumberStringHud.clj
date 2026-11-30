@@ -20,19 +20,21 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :primitiveLongUtil nil)
-  (JR/fset this :prependString nil)
-  (JR/fset this :PREPEND_STRING nil)
-  (JR/fset this :value 0)
-  (JR/fset this :max 0)
-  (JR/fset this :offset 0)
-  (JR/fset this :valueString nil)
-  (JR/fset this :valueTotalDigits 0)
+  (JR/fdefault this :primitiveLongUtil nil)
+  (JR/fdefault this :prependString nil)
+  (JR/fdefault this :PREPEND_STRING nil)
+  (JR/fdefault this :value 0)
+  (JR/fdefault this :max 0)
+  (JR/fdefault this :offset 0)
+  (JR/fdefault this :valueString nil)
+  (JR/fdefault this :valueTotalDigits 0)
   this)
 
     
@@ -57,7 +59,7 @@
 (defn jm_updateMeasurement_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
-        (JR/fset this :offset (+ (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :prependString)) (JR/scall 'MyFontProcessor :jm_defaultCharWidth_1 @l_font)))
+        (JR/fset this :offset (JR/add (JR/invoke @l_font :jm_stringWidth_1 (JR/fget this :prependString)) (JR/scall 'MyFontProcessor :jm_defaultCharWidth_1 @l_font)))
         (JR/invoke-super 'BasicHud this :jm_updateMeasurement_1 @l_graphics)))
 
     

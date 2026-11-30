@@ -20,22 +20,24 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :touchButtonInput nil)
-  (JR/fset this :animationInterface nil)
-  (JR/fset this :rawRectangle nil)
-  (JR/fset this :xBorder 0)
-  (JR/fset this :yBorder 0)
-  (JR/fset this :rectangle nil)
-  (JR/fset this :cellPosition nil)
-  (JR/fset this :animationX 0)
-  (JR/fset this :animationY 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :touchButtonInput nil)
+  (JR/fdefault this :animationInterface nil)
+  (JR/fdefault this :rawRectangle nil)
+  (JR/fdefault this :xBorder 0)
+  (JR/fdefault this :yBorder 0)
+  (JR/fdefault this :rectangle nil)
+  (JR/fdefault this :cellPosition nil)
+  (JR/fdefault this :animationX 0)
+  (JR/fdefault this :animationY 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :rectangle (JR/sget 'RectangleFactory "SINGLETON"))

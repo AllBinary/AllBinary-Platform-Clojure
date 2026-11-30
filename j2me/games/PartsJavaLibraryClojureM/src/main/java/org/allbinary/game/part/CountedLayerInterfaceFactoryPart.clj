@@ -23,20 +23,22 @@
 (defn jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_COUNTED_LAYER_INTERFACE_FACTORY)
 (defn jstatic_set_NULL_COUNTED_LAYER_INTERFACE_FACTORY [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_COUNTED_LAYER_INTERFACE_FACTORY v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_COUNTED_LAYER_INTERFACE_FACTORY (CountedLayerInterfaceFactoryPart/jnew_2 0 (JR/sget 'CountedPickedUpLayerInterfaceFactory "NULL_COUNTED_PICKUP_LAYER_FACTORY")))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :updateMyFontProcessor nil)
-  (JR/fset this :myFontProcessor nil)
-  (JR/fset this :animationInterface nil)
-  (JR/fset this :total 0)
-  (JR/fset this :totalString nil)
-  (JR/fset this :xOffset 0)
-  (JR/fset this :countedPickedUpLayerInterfaceFactory nil)
-  (JR/fset this :primitiveLongUtil nil)
+  (JR/fdefault this :updateMyFontProcessor nil)
+  (JR/fdefault this :myFontProcessor nil)
+  (JR/fdefault this :animationInterface nil)
+  (JR/fdefault this :total 0)
+  (JR/fdefault this :totalString nil)
+  (JR/fdefault this :xOffset 0)
+  (JR/fdefault this :countedPickedUpLayerInterfaceFactory nil)
+  (JR/fdefault this :primitiveLongUtil nil)
     (JR/fset this :updateMyFontProcessor (UpdateMyFontProcessor/jnew_1 this))
     (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))
     (JR/fset this :animationInterface (JR/invoke (JR/scall 'NullAnimationFactory :jm_getFactoryInstance_0) :jm_getInstance_1 0))
@@ -59,7 +61,7 @@
 (defn jm_updateMeasurement_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics) l_font (volatile! nil)]
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
-        (JR/invoke this :jm_setXOffset_1 (+ (JR/invoke @l_font :jm_charsWidth_3 (JR/fget this :totalString) 0 (JR/invoke (JR/fget this :primitiveLongUtil) :jm_getCurrentTotalDigits_0)) (JR/ishr (JR/invoke @l_font :jm_getSize_0) 1)))
+        (JR/invoke this :jm_setXOffset_1 (JR/add (JR/invoke @l_font :jm_charsWidth_3 (JR/fget this :totalString) 0 (JR/invoke (JR/fget this :primitiveLongUtil) :jm_getCurrentTotalDigits_0)) (JR/ishr (JR/invoke @l_font :jm_getSize_0) 1)))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
 
     

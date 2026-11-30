@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :gameStateFactory nil)
-  (JR/fset this :gameCanvas nil)
-  (JR/fset this :WAIT 0)
+  (JR/fdefault this :gameStateFactory nil)
+  (JR/fdefault this :gameCanvas nil)
+  (JR/fdefault this :WAIT 0)
     (JR/fset this :gameStateFactory (JR/scall 'GameStateFactory :jm_getInstance_0))
     (JR/fset this :WAIT 5000)
   this)

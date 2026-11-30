@@ -23,20 +23,22 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (PositionStrings/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :X nil)
-  (JR/fset this :Y nil)
-  (JR/fset this :X_LABEL nil)
-  (JR/fset this :Y_LABEL nil)
-  (JR/fset this :Z_LABEL nil)
-  (JR/fset this :DX_LABEL nil)
-  (JR/fset this :DY_LABEL nil)
-  (JR/fset this :DZ_LABEL nil)
+  (JR/fdefault this :X nil)
+  (JR/fdefault this :Y nil)
+  (JR/fdefault this :X_LABEL nil)
+  (JR/fdefault this :Y_LABEL nil)
+  (JR/fdefault this :Z_LABEL nil)
+  (JR/fdefault this :DX_LABEL nil)
+  (JR/fdefault this :DY_LABEL nil)
+  (JR/fdefault this :DZ_LABEL nil)
     (JR/fset this :X "x")
     (JR/fset this :Y "y")
     (JR/fset this :X_LABEL "x: ")

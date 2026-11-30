@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (AnalogControllerConfigurationFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :SCALE_FACTOR 0)
-  (JR/fset this :SCALE_VALUE 0)
-  (JR/fset this :available false)
-  (JR/fset this :analogControllerConfigurationEvent nil)
+  (JR/fdefault this :SCALE_FACTOR 0)
+  (JR/fdefault this :SCALE_VALUE 0)
+  (JR/fdefault this :available false)
+  (JR/fdefault this :analogControllerConfigurationEvent nil)
     (JR/fset this :SCALE_FACTOR (JR/fget (JR/scall 'ScaleFactorFactory :jm_getInstance_0) :DEFAULT_SCALE_FACTOR))
     (JR/fset this :SCALE_VALUE (JR/fget (JR/scall 'ScaleFactorFactory :jm_getInstance_0) :DEFAULT_SCALE_VALUE))
     (JR/fset this :analogControllerConfigurationEvent (AnalogControllerConfigurationEvent/jnew_1 this))

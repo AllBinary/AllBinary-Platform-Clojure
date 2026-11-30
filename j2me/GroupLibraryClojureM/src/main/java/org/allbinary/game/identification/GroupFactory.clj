@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (GroupFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :NULL_GROUP_ARRAY nil)
-  (JR/fset this :list nil)
-  (JR/fset this :index 0)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :NULL_GROUP_ARRAY nil)
+  (JR/fdefault this :list nil)
+  (JR/fdefault this :index 0)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :NULL_GROUP_ARRAY (JR/anew "Object" 1 0))
     (JR/fset this :list (BasicArrayListD/jnew_0))

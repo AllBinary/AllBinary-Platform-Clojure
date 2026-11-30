@@ -23,21 +23,23 @@
 (defn jstatic_instanceC [] (JR/ensure-init jclinit-state jclinit) @jsv_instanceC)
 (defn jstatic_set_instanceC [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instanceC v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instanceC (CurrentlyPressedTouchButtonSingletonDebug/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :string nil)
-  (JR/fset this :listString nil)
-  (JR/fset this :appendText nil)
-  (JR/fset this :PRESSED_AND_FIRED nil)
-  (JR/fset this :PRESSED_AND_NOT_FIRED nil)
-  (JR/fset this :ASSOCIATED_RELEASED_AND_FIRED nil)
-  (JR/fset this :RELEASED_AND_FIRED nil)
-  (JR/fset this :RELEASED_AND_FIRED_2 nil)
-  (JR/fset this :RELEASED_AND_NOT_FIRED nil)
+  (JR/fdefault this :string nil)
+  (JR/fdefault this :listString nil)
+  (JR/fdefault this :appendText nil)
+  (JR/fdefault this :PRESSED_AND_FIRED nil)
+  (JR/fdefault this :PRESSED_AND_NOT_FIRED nil)
+  (JR/fdefault this :ASSOCIATED_RELEASED_AND_FIRED nil)
+  (JR/fdefault this :RELEASED_AND_FIRED nil)
+  (JR/fdefault this :RELEASED_AND_FIRED_2 nil)
+  (JR/fdefault this :RELEASED_AND_NOT_FIRED nil)
     (JR/fset this :string (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :listString (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
     (JR/fset this :appendText (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))

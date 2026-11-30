@@ -20,14 +20,16 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :onDemandResourcesFactory nil)
-  (JR/fset this :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory nil)
-  (JR/fset this :resourceAnimationInterfaceFactoryInterfaceFactory nil)
+  (JR/fdefault this :onDemandResourcesFactory nil)
+  (JR/fdefault this :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory nil)
+  (JR/fdefault this :resourceAnimationInterfaceFactoryInterfaceFactory nil)
   this)
 
     

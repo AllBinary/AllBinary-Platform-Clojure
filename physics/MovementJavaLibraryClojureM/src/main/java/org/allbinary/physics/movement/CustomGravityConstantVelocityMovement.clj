@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :customGravity 0)
-  (JR/fset this :gravityUtil nil)
+  (JR/fdefault this :customGravity 0)
+  (JR/fdefault this :gravityUtil nil)
     (JR/fset this :gravityUtil (JR/scall 'GravityUtil :jm_getInstance_0))
   this)
 

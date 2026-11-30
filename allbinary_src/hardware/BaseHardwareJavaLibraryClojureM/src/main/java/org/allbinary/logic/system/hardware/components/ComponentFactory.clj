@@ -23,25 +23,27 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ComponentFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :VGA nil)
-  (JR/fset this :IDE nil)
-  (JR/fset this :SCSI nil)
-  (JR/fset this :BRIDGE nil)
-  (JR/fset this :ETHERNET nil)
-  (JR/fset this :USB nil)
-  (JR/fset this :MULTIMEDIA nil)
-  (JR/fset this :PCI nil)
-  (JR/fset this :RAID nil)
-  (JR/fset this :SMBUS nil)
-  (JR/fset this :PIC nil)
-  (JR/fset this :Class nil)
-  (JR/fset this :UNKNOWN nil)
+  (JR/fdefault this :VGA nil)
+  (JR/fdefault this :IDE nil)
+  (JR/fdefault this :SCSI nil)
+  (JR/fdefault this :BRIDGE nil)
+  (JR/fdefault this :ETHERNET nil)
+  (JR/fdefault this :USB nil)
+  (JR/fdefault this :MULTIMEDIA nil)
+  (JR/fdefault this :PCI nil)
+  (JR/fdefault this :RAID nil)
+  (JR/fdefault this :SMBUS nil)
+  (JR/fdefault this :PIC nil)
+  (JR/fdefault this :Class nil)
+  (JR/fdefault this :UNKNOWN nil)
     (JR/fset this :VGA (Component/jnew_1 "VGA"))
     (JR/fset this :IDE (Component/jnew_1 "IDE"))
     (JR/fset this :SCSI (Component/jnew_1 "SCSI"))

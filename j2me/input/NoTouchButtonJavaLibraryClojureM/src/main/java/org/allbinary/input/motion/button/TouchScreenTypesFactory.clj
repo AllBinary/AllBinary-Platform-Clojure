@@ -23,16 +23,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (TouchScreenTypesFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :FINGER nil)
-  (JR/fset this :NOTOUCH nil)
-  (JR/fset this :STYLUS nil)
-  (JR/fset this :UNDEFINED nil)
+  (JR/fdefault this :FINGER nil)
+  (JR/fdefault this :NOTOUCH nil)
+  (JR/fdefault this :STYLUS nil)
+  (JR/fdefault this :UNDEFINED nil)
     (JR/fset this :FINGER (TouchScreenType/jnew_1 "Finger"))
     (JR/fset this :NOTOUCH (TouchScreenType/jnew_1 "No Touch"))
     (JR/fset this :STYLUS (TouchScreenType/jnew_1 "Stylus"))

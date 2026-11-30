@@ -24,16 +24,18 @@
 (defn jstatic_CONTROL_TYPE [] (JR/ensure-init jclinit-state jclinit) @jsv_CONTROL_TYPE)
 (defn jstatic_set_CONTROL_TYPE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_CONTROL_TYPE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_CONTROL_TYPE "ToneControl")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :listenersList nil)
-  (JR/fset this :stateP 0)
-  (JR/fset this :loopCountP 0)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :listenersList nil)
+  (JR/fdefault this :stateP 0)
+  (JR/fdefault this :loopCountP 0)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :listenersList (BasicArrayListD/jnew_0))
   this)

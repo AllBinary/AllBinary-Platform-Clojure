@@ -26,18 +26,20 @@
 (defn jstatic_HASHCODE [] (JR/ensure-init jclinit-state jclinit) @jsv_HASHCODE)
 (defn jstatic_set_HASHCODE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_HASHCODE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_PREVIOUS " Previous: ")
     (reset! jsv_HASHCODE " hashcode: ")
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :motionGesture nil)
-  (JR/fset this :id 0)
-  (JR/fset this :previousPoint nil)
-  (JR/fset this :currentPoint nil)
-  (JR/fset this :commonLabels nil)
+  (JR/fdefault this :motionGesture nil)
+  (JR/fdefault this :id 0)
+  (JR/fdefault this :previousPoint nil)
+  (JR/fdefault this :currentPoint nil)
+  (JR/fdefault this :commonLabels nil)
     (JR/fset this :motionGesture (JR/fget (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0) :NO_MOTION))
     (JR/fset this :previousPoint (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO))
     (JR/fset this :currentPoint (JR/fget (JR/scall 'PointFactory :jm_getInstance_0) :ZERO_ZERO))

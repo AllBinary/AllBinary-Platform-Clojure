@@ -23,26 +23,28 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (CurrentDisplayableFactory/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :canvasStrings nil)
-  (JR/fset this :stringUtil nil)
-  (JR/fset this :SET_DISPLAYABLE nil)
-  (JR/fset this :SET_RUNNABLE nil)
-  (JR/fset this :CLEAR_RUNNABLE nil)
-  (JR/fset this :SET_USED_RUNNABLE nil)
-  (JR/fset this :RUNNABLE nil)
-  (JR/fset this :RUNNABLE_WAS_ALREADY_IN_USE nil)
-  (JR/fset this :DEFAULT_CHILD_NAME_LIST nil)
-  (JR/fset this :displayable nil)
-  (JR/fset this :openGlReadydisplayable nil)
-  (JR/fset this :runnable nil)
-  (JR/fset this :usedRunnable nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :canvasStrings nil)
+  (JR/fdefault this :stringUtil nil)
+  (JR/fdefault this :SET_DISPLAYABLE nil)
+  (JR/fdefault this :SET_RUNNABLE nil)
+  (JR/fdefault this :CLEAR_RUNNABLE nil)
+  (JR/fdefault this :SET_USED_RUNNABLE nil)
+  (JR/fdefault this :RUNNABLE nil)
+  (JR/fdefault this :RUNNABLE_WAS_ALREADY_IN_USE nil)
+  (JR/fdefault this :DEFAULT_CHILD_NAME_LIST nil)
+  (JR/fdefault this :displayable nil)
+  (JR/fdefault this :openGlReadydisplayable nil)
+  (JR/fdefault this :runnable nil)
+  (JR/fdefault this :usedRunnable nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :canvasStrings (JR/scall 'CanvasStrings :jm_getInstance_0))
     (JR/fset this :stringUtil (JR/scall 'StringUtil :jm_getInstance_0))

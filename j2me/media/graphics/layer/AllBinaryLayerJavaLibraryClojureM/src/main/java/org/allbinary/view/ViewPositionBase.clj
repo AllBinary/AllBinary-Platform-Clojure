@@ -23,10 +23,12 @@
 (defn jstatic_NULL_VIEW_POSITION [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_VIEW_POSITION)
 (defn jstatic_set_NULL_VIEW_POSITION [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_VIEW_POSITION v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_VIEW_POSITION (ViewPositionBase/jnew_3 0 0 0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

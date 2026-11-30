@@ -20,19 +20,21 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :diagonalMotionGestureAllowed false)
-  (JR/fset this :diagonalTolerance 0)
-  (JR/fset this :minimumMotionGesture 0)
-  (JR/fset this :button nil)
-  (JR/fset this :color nil)
-  (JR/fset this :executingActions false)
-  (JR/fset this :mouseButtonMask 0)
-  (JR/fset this :activeCommands nil)
+  (JR/fdefault this :diagonalMotionGestureAllowed false)
+  (JR/fdefault this :diagonalTolerance 0)
+  (JR/fdefault this :minimumMotionGesture 0)
+  (JR/fdefault this :button nil)
+  (JR/fdefault this :color nil)
+  (JR/fdefault this :executingActions false)
+  (JR/fdefault this :mouseButtonMask 0)
+  (JR/fdefault this :activeCommands nil)
     (JR/fset this :diagonalMotionGestureAllowed true)
     (JR/fset this :diagonalTolerance 7)
     (JR/fset this :minimumMotionGesture 9)

@@ -11,10 +11,12 @@
 (defn jstatic_NULL_GAUGE_ITEM [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_GAUGE_ITEM)
 (defn jstatic_set_NULL_GAUGE_ITEM [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_GAUGE_ITEM v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_GAUGE_ITEM (ABCustomGaugeItem/jnew_5 (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING) 1 0 (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :BLACK) (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :WHITE)))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

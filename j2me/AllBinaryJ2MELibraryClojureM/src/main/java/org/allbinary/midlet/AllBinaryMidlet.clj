@@ -23,20 +23,22 @@
 (defn jstatic_NULL_ALLBINARY_MIDLET [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_ALLBINARY_MIDLET)
 (defn jstatic_set_NULL_ALLBINARY_MIDLET [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_ALLBINARY_MIDLET v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_ALLBINARY_MIDLET (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :logUtil nil)
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :SET_DISPLAY nil)
-  (JR/fset this :SETTING_ nil)
-  (JR/fset this :_DISPLAY_ nil)
-  (JR/fset this :SETTING_NO_TITLE nil)
-  (JR/fset this :hashtable nil)
-  (JR/fset this :midletDestroyed false)
+  (JR/fdefault this :logUtil nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :SET_DISPLAY nil)
+  (JR/fdefault this :SETTING_ nil)
+  (JR/fdefault this :_DISPLAY_ nil)
+  (JR/fdefault this :SETTING_NO_TITLE nil)
+  (JR/fdefault this :hashtable nil)
+  (JR/fdefault this :midletDestroyed false)
     (JR/fset this :logUtil (JR/scall 'LogUtil :jm_getInstance_0))
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :SET_DISPLAY "setDisplay")

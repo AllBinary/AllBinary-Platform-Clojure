@@ -20,13 +20,15 @@
 (def jclinit-state (atom 0))
 (declare jclinit)
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :animation nil)
-  (JR/fset this :lockedIndex 0)
+  (JR/fdefault this :animation nil)
+  (JR/fdefault this :lockedIndex 0)
     (JR/fset this :animation (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_get_1 (JR/fget (JR/scall 'LockedResources :jm_getInstance_0) :LOCKED_DEMO_GAME_FEATURE_RESOURCE)) :jm_getInstance_1 0))
   this)
 

@@ -23,26 +23,28 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :LEFT nil)
-  (JR/fset this :RIGHT nil)
-  (JR/fset this :UP nil)
-  (JR/fset this :DOWN nil)
-  (JR/fset this :PRESSED nil)
-  (JR/fset this :RELEASED nil)
-  (JR/fset this :DIAGONAL_DOWN_RIGHT nil)
-  (JR/fset this :DIAGONAL_DOWN_LEFT nil)
-  (JR/fset this :DIAGONAL_UP_RIGHT nil)
-  (JR/fset this :DIAGONAL_UP_LEFT nil)
-  (JR/fset this :SCROLL_UP nil)
-  (JR/fset this :SCROLL_DOWN nil)
-  (JR/fset this :NO_MOTION nil)
-  (JR/fset this :LAST_MOTION nil)
+  (JR/fdefault this :LEFT nil)
+  (JR/fdefault this :RIGHT nil)
+  (JR/fdefault this :UP nil)
+  (JR/fdefault this :DOWN nil)
+  (JR/fdefault this :PRESSED nil)
+  (JR/fdefault this :RELEASED nil)
+  (JR/fdefault this :DIAGONAL_DOWN_RIGHT nil)
+  (JR/fdefault this :DIAGONAL_DOWN_LEFT nil)
+  (JR/fdefault this :DIAGONAL_UP_RIGHT nil)
+  (JR/fdefault this :DIAGONAL_UP_LEFT nil)
+  (JR/fdefault this :SCROLL_UP nil)
+  (JR/fdefault this :SCROLL_DOWN nil)
+  (JR/fdefault this :NO_MOTION nil)
+  (JR/fdefault this :LAST_MOTION nil)
   this)
 
     

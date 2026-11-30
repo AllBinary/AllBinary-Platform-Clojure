@@ -30,20 +30,22 @@
 (defn jstatic_TYPE [] (JR/ensure-init jclinit-state jclinit) @jsv_TYPE)
 (defn jstatic_set_TYPE [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_TYPE v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_OPENGL_IMAGE (OpenGLESImage/jnew_3 (JR/sget 'NullImage "NULL_IMAGE") (JR/sget 'PlatformBitmapBaseFactory "NULL_PLATFORM_BITMAP_BASE_FACTORY") (JR/sget 'PlatformTextureBaseFactory "NULL_PLATFORM_TEXTURE_BASE_FACTORY")))
     (reset! jsv_texture2dList (BasicArrayListD/jnew_0))
     (reset! jsv_TYPE 4)
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :commonStrings nil)
-  (JR/fset this :textureFactory nil)
-  (JR/fset this :openGLBitmap nil)
-  (JR/fset this :openGLESImageProperties nil)
-  (JR/fset this :imageProcessor nil)
-  (JR/fset this :openGLESImageTranslate nil)
+  (JR/fdefault this :commonStrings nil)
+  (JR/fdefault this :textureFactory nil)
+  (JR/fdefault this :openGLBitmap nil)
+  (JR/fdefault this :openGLESImageProperties nil)
+  (JR/fdefault this :imageProcessor nil)
+  (JR/fdefault this :openGLESImageTranslate nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :openGLESImageProperties (OpenGLESImageProperties/jnew_0))
     (JR/fset this :imageProcessor (JR/scall 'OpenGLESImageProcessor :jm_getInstance_0))

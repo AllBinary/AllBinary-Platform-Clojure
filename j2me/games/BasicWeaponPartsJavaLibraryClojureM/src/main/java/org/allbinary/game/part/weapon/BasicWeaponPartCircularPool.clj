@@ -23,13 +23,15 @@
 (defn jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL [] (JR/ensure-init jclinit-state jclinit) @jsv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL)
 (defn jstatic_set_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL (BasicWeaponPartCircularPool/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :basicWeaponPart nil)
+  (JR/fdefault this :basicWeaponPart nil)
     (JR/fset this :basicWeaponPart (JR/sget 'BasicWeaponPart "NULL_BASIC_WEAPON_PART"))
   this)
 

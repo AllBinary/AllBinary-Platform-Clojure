@@ -24,16 +24,18 @@
 (defn jstatic_instance [] (JR/ensure-init jclinit-state jclinit) @jsv_instance)
 (defn jstatic_set_instance [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_instance v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (SystemProperties/jnew_0))
     nil))
 
+(defn jclinit [] (jclinit_p1) nil)
+
 (defn jinitfields [this]
-  (JR/fset this :OS_NAME nil)
-  (JR/fset this :OS_ARCH nil)
-  (JR/fset this :OS_VERSION nil)
-  (JR/fset this :USER_HOME nil)
+  (JR/fdefault this :OS_NAME nil)
+  (JR/fdefault this :OS_ARCH nil)
+  (JR/fdefault this :OS_VERSION nil)
+  (JR/fdefault this :USER_HOME nil)
     (JR/fset this :OS_NAME "os.name")
     (JR/fset this :OS_ARCH "os.arch")
     (JR/fset this :OS_VERSION "os.version")

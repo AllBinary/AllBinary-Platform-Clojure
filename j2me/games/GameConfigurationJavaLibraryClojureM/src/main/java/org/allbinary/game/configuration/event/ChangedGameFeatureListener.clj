@@ -23,10 +23,12 @@
 (defn jstatic_gameFeatureListener [] (JR/ensure-init jclinit-state jclinit) @jsv_gameFeatureListener)
 (defn jstatic_set_gameFeatureListener [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_gameFeatureListener v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_gameFeatureListener (ChangedGameFeatureListener/jnew_0))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)
