@@ -33,21 +33,21 @@
 
         <!--
         -->
-        <module>../../AllBinary-Platform-Integration</module>
+        <module>../../AllBinary-Platform-Integrationclojure</module>
         
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryClojureM</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryClojureM</module>
         
-        <!--<module>../j2me/FullScreenJavaLibraryClojureM</module>-->
+        <module>../j2me/FullScreenJavaLibraryClojureM</module>
 
-        <!--<module>../j2me/SWTToJ2MELibraryClojureM</module>-->
+        <module>../j2me/SWTToJ2MELibraryClojureM</module>
         
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryClojureM</module>
         <module>../graphics/opengl/Min3dForNullJavaLibraryClojureM</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryClojureM</module>
         <module>../graphics/opengl/OpenGLESJavaLibraryClojureM</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryClojureM</module>
-        <!--<module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryClojureM</module>-->
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryClojureM</module>
 
         <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryClojureM</module>        
         <module>../j2me/media/graphics/geography/map/GeographicMapLibraryClojureM</module>

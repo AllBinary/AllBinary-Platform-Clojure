@@ -23,10 +23,12 @@
 (defn jstatic_PROGRESS_FORM_SCREEN [] (JR/ensure-init jclinit-state jclinit) @jsv_PROGRESS_FORM_SCREEN)
 (defn jstatic_set_PROGRESS_FORM_SCREEN [v] (JR/ensure-init jclinit-state jclinit) (reset! jsv_PROGRESS_FORM_SCREEN v))
 
-(defn jclinit []
+(defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_PROGRESS_FORM_SCREEN (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT))
     nil))
+
+(defn jclinit [] (jclinit_p1) nil)
 
 (defn jinitfields [this]
   this)

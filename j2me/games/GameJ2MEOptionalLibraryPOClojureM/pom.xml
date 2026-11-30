@@ -27,7 +27,7 @@
 
     <modules>
         
-        <!--<module>../../ProgressLazyJ2MEJavaLibraryClojureM</module>-->
+        <module>../../ProgressLazyJ2MEJavaLibraryClojureM</module>
         <!--
                 <module>../../games/GameScoresBaseHTMLLibraryClojureM</module>
                 <module>../../games/GameScoresJ2MEJavaLibraryClojureM</module>
@@ -36,7 +36,7 @@
                 <module>../../games/GameScoresRemoteAndLocalLibraryClojureM</module>
         -->
 <!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryClojureM</module>-->
-        <!--<module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryClojureM</module>-->
+        <module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryClojureM</module>
         <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryClojureM</module>-->
         <module>../../media/graphics/LazyGameResourceNoneJavaLibraryClojureM</module>
 
@@ -63,9 +63,9 @@
         <module>../../../../workclojure/j2me/media/graphics/FormJSEJavaLibraryClojureM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryClojureM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryClojureM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryClojureM</module>-->
-        <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryClojureM</module>-->
+        <module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryClojureM</module>
 
         <!--
                 <module>../../../../workclojure/j2me/ScreenCaptureAndroidJavaLibraryClojureM</module>
