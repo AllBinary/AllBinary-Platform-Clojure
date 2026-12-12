@@ -75,11 +75,13 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Key Event Error" this (JR/fget (JR/fget this :gameInputStrings) :ADD_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'GameCanvasInputProcessor :jm_keyPressedByDevice_2 "II" 'jm_keyPressedByDevice_2)
 
     
 (defn jm_keyReleasedByDevice_3 [this p_canvas p_keyCode p_deviceId]
   (let [ l_canvas (volatile! p_canvas) l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
-        (JR/invoke this :jm_removeGameKeyEvent_4 @l_canvas @l_keyCode @l_deviceId false)))
+        (GameCanvasInputProcessor/jm_removeGameKeyEvent_4 this @l_canvas @l_keyCode @l_deviceId false)))
+(JR/signature 'GameCanvasInputProcessor :jm_keyReleasedByDevice_3 "Ljavax/microedition/lcdui/Canvas;II" 'jm_keyReleasedByDevice_3)
 
     
 (defn jm_removeGameKeyEvent_4 [this p_canvas p_keyCode p_deviceId p_repeated]
@@ -97,6 +99,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Key Event Error" this (JR/fget (JR/fget this :gameInputStrings) :REMOVE_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'GameCanvasInputProcessor :jm_removeGameKeyEvent_4 "Ljavax/microedition/lcdui/Canvas;IIZ" 'jm_removeGameKeyEvent_4)
 
 
 

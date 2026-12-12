@@ -58,11 +58,12 @@
             (JR/invoke this :jm_initGame_0)
             (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :GAME_RESOURCES)) :jm_init_0)))
         (JR/invoke-super 'BaseGameInitialization this :jm_resourceInitialization_1 @l_level)))
+(JR/signature 'CommonGameInitialization :jm_init_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Ljavax/microedition/lcdui/CommandListener;I" 'jm_init_3)
 
     
 (defn jm_initGame_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
 
 

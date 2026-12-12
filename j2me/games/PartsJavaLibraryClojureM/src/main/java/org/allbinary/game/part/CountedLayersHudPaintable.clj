@@ -70,6 +70,7 @@
             (vreset! l_XXString "XX")
             (CountedLayersHudPaintable/jstatic_set_XXStringWidth (JR/invoke @l_font :jm_stringWidth_1 @l_XXString))))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'CountedLayersHudPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -103,11 +104,13 @@
             (do
             (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :countedPartsBorder))
             (JR/invoke @l_graphics :jm_drawRect_4 (unchecked-int (unchecked-subtract @l_lastWidth (unchecked-int (unchecked-add (CountedLayersHudPaintable/jstatic_XXStringWidth) (JR/fget this :dropSize))))) 40 (unchecked-int (unchecked-add (CountedLayersHudPaintable/jstatic_XXStringWidth) (JR/fget this :dropSize))) (unchecked-int (unchecked-add (unchecked-int (unchecked-multiply @l_count (JR/fget this :height))) 3)))))))
+(JR/signature 'CountedLayersHudPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'CountedLayersHudPaintable :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
 
 

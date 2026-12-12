@@ -55,7 +55,7 @@
     
 (defn jm_getMin_0 [this]
   (let [ l_minAllowed (volatile! nil) l_logUtil (volatile! nil)]
-        (vreset! l_minAllowed (JR/invoke this :jm_getMinAllowed_0))
+        (vreset! l_minAllowed (SmallIntegerSingletonFactory/jm_getMinAllowed_0 this))
         (if (<= (JR/fget this :MIN) @l_minAllowed)
             (do
             (if (JR/scall 'J2MEUtil :jm_isJ2ME_0)
@@ -73,7 +73,7 @@
         (if (<= (JR/fget this :MIN) @l_minAllowed)
             (do
             (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
-            (JR/invoke @l_logUtil :jm_put_4 "This means you loaded the InputFactory before determining the platform input size requirements." this "getMin" (new java.lang.Exception))))
+            (JR/invoke @l_logUtil :jm_put_4 "This means you loaded the InputFactory before determining the platform input size requirements." this "getMin" (JR/jvm-new java.lang.Exception))))
         (JR/fget this :MIN)))
 
     
@@ -105,6 +105,7 @@
         (if (< (JR/fget this :lastNegativeMin) @l_negativeValue)
             (do
             (JR/fset this :lastNegativeMin @l_negativeValue)))))
+(JR/signature 'SmallIntegerSingletonFactory :jm_initWithRange_2 "II" 'jm_initWithRange_2)
 
     
 (defn jm_init_0 [this]
@@ -135,6 +136,7 @@
 (defn jm_getAt_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         (JR/aget* (JR/fget this :INTEGER_ARRAY) (unchecked-int (unchecked-add @l_index (JR/fget this :NEGATIVE_MAX))))))
+(JR/signature 'SmallIntegerSingletonFactory :jm_getAt_1 "I" 'jm_getAt_1)
 
     
 (defn jm_getAtNoThrow_1 [this p_index]
@@ -143,6 +145,7 @@
             (do
             (JR/jreturn (JR/aget* (JR/fget this :INTEGER_ARRAY) (unchecked-int (unchecked-add (unchecked-int (unchecked-negate (JR/c2i 1))) (JR/fget this :NEGATIVE_MAX)))))))
         (JR/aget* (JR/fget this :INTEGER_ARRAY) (unchecked-int (unchecked-add @l_index (JR/fget this :NEGATIVE_MAX)))))))
+(JR/signature 'SmallIntegerSingletonFactory :jm_getAtNoThrow_1 "I" 'jm_getAtNoThrow_1)
 
     
 (defn jm_createInstance_1 [this p_index]
@@ -152,6 +155,7 @@
             (do
             (vreset! l_integer (long @l_index))))
         @l_integer))
+(JR/signature 'SmallIntegerSingletonFactory :jm_createInstance_1 "I" 'jm_createInstance_1)
 
     
 (defn jm_getString_1 [this p_index]
@@ -161,6 +165,7 @@
             (do
             (JR/aset* (JR/fget this :STRING_ARRAY) @l_i (JR/to-string-of (JR/aget* (JR/fget this :INTEGER_ARRAY) @l_i)))))
         (JR/aget* (JR/fget this :STRING_ARRAY) @l_i)))
+(JR/signature 'SmallIntegerSingletonFactory :jm_getString_1 "I" 'jm_getString_1)
 
 
 

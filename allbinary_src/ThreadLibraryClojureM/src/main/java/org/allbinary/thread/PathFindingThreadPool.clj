@@ -52,21 +52,25 @@
 (defn jm_runTaskWithPriority_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         (JR/invoke-super 'ThreadPool this :jm_runTaskWithPriority_1 @l_task)))
+(JR/signature 'PathFindingThreadPool :jm_runTaskWithPriority_1 "Lorg/allbinary/thread/PriorityRunnable;" 'jm_runTaskWithPriority_1)
 
     
 (defn jm_runTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         (JR/invoke-super 'ThreadPool this :jm_runTask_1 @l_task)))
+(JR/signature 'PathFindingThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
     
 (defn jm_startTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         nil))
+(JR/signature 'PathFindingThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         nil))
+(JR/signature 'PathFindingThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 
 
 

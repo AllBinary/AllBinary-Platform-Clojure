@@ -49,6 +49,7 @@
 (defn jm_add_1 [this p_damage]
   (let [ l_damage (volatile! p_damage)]
         nil))
+(JR/signature 'DamageFloaters :jm_add_1 "I" 'jm_add_1)
 
 
 

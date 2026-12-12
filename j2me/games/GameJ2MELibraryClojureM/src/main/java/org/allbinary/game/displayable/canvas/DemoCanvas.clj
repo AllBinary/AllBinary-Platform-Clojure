@@ -145,6 +145,7 @@
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
+(JR/signature 'DemoCanvas :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onDisplayChangeEvent_1 [this p_displayChangeEvent]
@@ -161,6 +162,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :canvasStrings) :ON_DISPLAY_CHANGE_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'DemoCanvas :jm_onDisplayChangeEvent_1 "Lorg/allbinary/graphics/displayable/event/DisplayChangeEvent;" 'jm_onDisplayChangeEvent_1)
 
     
 (defn jm_getCustomCommands_0 [this]
@@ -209,6 +211,7 @@
             (JR/invoke this :jm_addCommand_1 (JR/aget* @l_commandArray @l_index))))
         (JR/scall 'CustomGameMenuUtil :jm_add_1 this)
         (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+(JR/signature 'DemoCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_initPostPaint_0 [this]
@@ -224,6 +227,7 @@
 (defn jm_itemStateChanged_1 [this p_item]
   (let [ l_item (volatile! p_item)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED) this)))
+(JR/signature 'DemoCanvas :jm_itemStateChanged_1 "Ljavax/microedition/lcdui/Item;" 'jm_itemStateChanged_1)
 
     
 (defn jm_initMenu_0 [this]
@@ -265,33 +269,39 @@
 (defn jm_keyPressed_1 [this p_keyCode]
   (let [ l_keyCode (volatile! p_keyCode)]
         (JR/invoke this :jm_keyPressedByDevice_2 @l_keyCode 0)))
+(JR/signature 'DemoCanvas :jm_keyPressed_1 "I" 'jm_keyPressed_1)
 
     
 (defn jm_keyReleased_1 [this p_keyCode]
   (let [ l_keyCode (volatile! p_keyCode)]
         (JR/invoke this :jm_keyReleasedByDevice_2 @l_keyCode 0)))
+(JR/signature 'DemoCanvas :jm_keyReleased_1 "I" 'jm_keyReleased_1)
 
     
 (defn jm_keyRepeated_1 [this p_keyCode]
   (let [ l_keyCode (volatile! p_keyCode)]
         (JR/invoke this :jm_keyRepeatedByDevice_2 @l_keyCode 0)))
+(JR/signature 'DemoCanvas :jm_keyRepeated_1 "I" 'jm_keyRepeated_1)
 
     
 (defn jm_keyPressedByDevice_2 [this p_keyCode p_deviceId]
   (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
-        (JR/invoke this :jm_addGameKeyEvent_2 @l_keyCode false)))
+        (DemoCanvas/jm_addGameKeyEvent_2 this @l_keyCode false)))
+(JR/signature 'DemoCanvas :jm_keyPressedByDevice_2 "II" 'jm_keyPressedByDevice_2)
 
     
 (defn jm_keyReleasedByDevice_2 [this p_keyCode p_deviceId]
   (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
-        (JR/invoke this :jm_removeGameKeyEvent_2 @l_keyCode false)))
+        (DemoCanvas/jm_removeGameKeyEvent_2 this @l_keyCode false)))
+(JR/signature 'DemoCanvas :jm_keyReleasedByDevice_2 "II" 'jm_keyReleasedByDevice_2)
 
     
 (defn jm_keyRepeatedByDevice_2 [this p_keyCode p_deviceId]
   (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
         (if (JR/fget this :isSingleKeyRepeatableProcessing)
             (do
-            (JR/invoke this :jm_addGameKeyEvent_2 @l_keyCode true)))))
+            (DemoCanvas/jm_addGameKeyEvent_2 this @l_keyCode true)))))
+(JR/signature 'DemoCanvas :jm_keyRepeatedByDevice_2 "II" 'jm_keyRepeatedByDevice_2)
 
     
 (defn jm_addGameKeyEvent_2 [this p_keyCode p_repeated]
@@ -310,6 +320,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Key Event Error" this (JR/fget (JR/fget this :gameInputStrings) :ADD_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'DemoCanvas :jm_addGameKeyEvent_2 "IZ" 'jm_addGameKeyEvent_2)
 
     
 (defn jm_removeGameKeyEvent_2 [this p_keyCode p_repeated]
@@ -325,22 +336,23 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Key Event Error" this (JR/fget (JR/fget this :gameInputStrings) :REMOVE_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'DemoCanvas :jm_removeGameKeyEvent_2 "IZ" 'jm_removeGameKeyEvent_2)
 
     
 (defn jm_pause_0 [this]
-  (let []
+  (locking this (let []
         (JR/invoke this :jm_close_0)
         (JR/invoke this :jm_setPaused_1 true)
         (JR/fset this :gameRunnable (JR/scall 'NullWaitGameRunnable :jm_getInstance_0))
-        (JR/invoke (JR/fget this :gameCanvas) :jm_pause_0)))
+        (JR/invoke (JR/fget this :gameCanvas) :jm_pause_0))))
 
     
 (defn jm_unPause_0 [this]
-  (let []
+  (locking this (let []
         (JR/invoke this :jm_open_0)
         (JR/invoke (JR/fget this :gameCanvas) :jm_unPause_0)
         (JR/fset this :gameRunnable (JR/fget (JR/fget this :gameCanvas) :gameRunnable))
-        (JR/invoke this :jm_setPaused_1 false)))
+        (JR/invoke this :jm_setPaused_1 false))))
 
     
 (defn jm_isPausable_0 [this]
@@ -361,6 +373,7 @@
 (defn jm_setLoadStateHashtable_1 [this p_hashtable]
   (let [ l_hashtable (volatile! p_hashtable)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Trying to continue a demo lol - only continue a game canvas not the demo" this "setLoadStateHashtable")))
+(JR/signature 'DemoCanvas :jm_setLoadStateHashtable_1 "Lorg/allbinary/util/ABHashtable;" 'jm_setLoadStateHashtable_1)
 
     
 (defn jm_getLoadStateHashtable_0 [this]
@@ -378,6 +391,7 @@
 (defn jm_setHighScoreSubmitted_1 [this p_isNotUsed]
   (let [ l_isNotUsed (volatile! p_isNotUsed)]
         nil))
+(JR/signature 'DemoCanvas :jm_setHighScoreSubmitted_1 "Z" 'jm_setHighScoreSubmitted_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -389,17 +403,19 @@
         (JR/invoke (JR/fget this :overlayPaintable) :jm_paint_1 @l_graphics)
         (JR/invoke (JR/fget this :fullscreenPaintable) :jm_paint_1 @l_graphics)
         (JR/invoke (JR/fget this :progressPaintable) :jm_paint_1 @l_graphics)))
+(JR/signature 'DemoCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :paintableInterface) :jm_paintThreed_1 @l_graphics)
         (JR/invoke (JR/fget this :paintedSpecialAnimationInterface) :jm_paintThreedXYZ_4 @l_graphics 0 0 0)))
+(JR/signature 'DemoCanvas :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     
 (defn jm_processGameOver_0 [this]
-  (let []
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Not Implemented since not a game" this "setGameOver")))
+  (locking this (let []
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Not Implemented since not a game" this "setGameOver"))))
 
     
 (defn jm_demoStateChange_0 [this]
@@ -447,17 +463,19 @@
     
 (defn jm_getNextRandom_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_createGameLayerManager_1 [this p_randomValue]
   (let [ l_randomValue (volatile! p_randomValue)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'DemoCanvas :jm_createGameLayerManager_1 "I" 'jm_createGameLayerManager_1)
 
     
 (defn jm_createRunnable_1 [this p_randomLevel]
   (let [ l_randomLevel (volatile! p_randomLevel)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'DemoCanvas :jm_createRunnable_1 "I" 'jm_createRunnable_1)
 
     
 (defn jm_create_0 [this]
@@ -521,7 +539,7 @@
                 (do
                 (if (not (JR/invoke (JR/fget this :demoGameRunnable) :jm_isRunning_0))
                     (do
-                    (JR/invoke this :jm_startDemoGame_0)
+                    (DemoCanvas/jm_startDemoGame_0 this)
                     (JR/invoke (JR/fget this :demoGameRunnable) :jm_setRunning_1 true)
                     (vreset! l_thread (JR/invoke (JR/fget this :threadFactoryUtil) :jm_getInstanceForRunnable_1 (JR/fget this :demoGameRunnable)))
                     (JR/invoke (JR/fget this :demoGameRunnable) :jm_setThread_1 @l_thread)
@@ -647,6 +665,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget this :SET_RUNNING) @l_e)) :else (throw jt)))))))
+(JR/signature 'DemoCanvas :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_end_0 [this]
@@ -667,6 +686,7 @@
 (defn jm_setGameState_1 [this p_gameState]
   (let [ l_gameState (volatile! p_gameState)]
         nil))
+(JR/signature 'DemoCanvas :jm_setGameState_1 "Lorg/allbinary/game/state/GameState;" 'jm_setGameState_1)
 
     
 (defn jm_getGameState_0 [this]
@@ -699,6 +719,7 @@
 (defn jm_setState_1 [this p_state]
   (let [ l_state (volatile! p_state)]
         (JR/fset this :state @l_state)))
+(JR/signature 'DemoCanvas :jm_setState_1 "I" 'jm_setState_1)
 
     
 (defn jm_isHighScoreSubmitted_0 [this]
@@ -716,6 +737,7 @@
   (let [ l_specialAnimationInterface (volatile! p_specialAnimationInterface)]
         (JR/invoke @l_specialAnimationInterface :jm_setFrame_1 0)
         (JR/fset this :specialAnimationInterface @l_specialAnimationInterface)))
+(JR/signature 'DemoCanvas :jm_setSpecialAnimationInterface_1 "Lorg/allbinary/animation/special/SpecialAnimation;" 'jm_setSpecialAnimationInterface_1)
 
     
 (defn jm_getSpecialAnimationInterface_0 [this]
@@ -726,6 +748,7 @@
 (defn jm_setPaintableInterface_1 [this p_paintableInterface]
   (let [ l_paintableInterface (volatile! p_paintableInterface)]
         (JR/fset this :paintableInterface @l_paintableInterface)))
+(JR/signature 'DemoCanvas :jm_setPaintableInterface_1 "Lorg/allbinary/graphics/paint/PaintableInterface;" 'jm_setPaintableInterface_1)
 
     
 (defn jm_getPaintableInterface_0 [this]
@@ -736,6 +759,7 @@
 (defn jm_setDefaultPaintableInterface_1 [this p_defaultPaintableInterface]
   (let [ l_defaultPaintableInterface (volatile! p_defaultPaintableInterface)]
         (JR/fset this :defaultPaintableInterface @l_defaultPaintableInterface)))
+(JR/signature 'DemoCanvas :jm_setDefaultPaintableInterface_1 "Lorg/allbinary/graphics/paint/Paintable;" 'jm_setDefaultPaintableInterface_1)
 
     
 (defn jm_getDefaultPaintableInterface_0 [this]
@@ -751,6 +775,7 @@
 (defn jm_setMenuInputProcessor_1 [this p_menuInputProcessor]
   (let [ l_menuInputProcessor (volatile! p_menuInputProcessor)]
         (JR/fset this :menuInputProcessor @l_menuInputProcessor)))
+(JR/signature 'DemoCanvas :jm_setMenuInputProcessor_1 "Lorg/allbinary/game/displayable/canvas/BasicMenuInputProcessor;" 'jm_setMenuInputProcessor_1)
 
     
 (defn jm_getMenuInputProcessor_0 [this]
@@ -766,6 +791,7 @@
 (defn jm_setMenuForm_1 [this p_menuForm]
   (let [ l_menuForm (volatile! p_menuForm)]
         (JR/fset this :menuForm @l_menuForm)))
+(JR/signature 'DemoCanvas :jm_setMenuForm_1 "Lorg/allbinary/graphics/form/ScrollSelectionForm;" 'jm_setMenuForm_1)
 
     
 (defn jm_isInitialized_0 [this]
@@ -781,6 +807,7 @@
 (defn jm_setBasicGameDemoPaintable_1 [this p_basicGameDemoPaintable]
   (let [ l_basicGameDemoPaintable (volatile! p_basicGameDemoPaintable)]
         (JR/fset this :basicGameDemoPaintable @l_basicGameDemoPaintable)))
+(JR/signature 'DemoCanvas :jm_setBasicGameDemoPaintable_1 "Lorg/allbinary/graphics/paint/StatePaintable;" 'jm_setBasicGameDemoPaintable_1)
 
     
 (defn jm_getBasicGameDemoPaintable_0 [this]
@@ -791,6 +818,7 @@
 (defn jm_setTempWait_1 [this p_tempWait]
   (let [ l_tempWait (volatile! p_tempWait)]
         (JR/fset this :tempWait @l_tempWait)))
+(JR/signature 'DemoCanvas :jm_setTempWait_1 "I" 'jm_setTempWait_1)
 
     
 (defn jm_getTempWait_0 [this]

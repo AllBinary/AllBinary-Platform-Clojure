@@ -44,6 +44,7 @@
 (defn jm_setInputToGameKeyMapping_1 [this p_inputToGameKeyMapping]
   (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
         (JR/fset this :inputToGameKeyMapping @l_inputToGameKeyMapping)))
+(JR/signature 'InputMappingEvent :jm_setInputToGameKeyMapping_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_setInputToGameKeyMapping_1)
 
     
 (defn jm_getInputToGameKeyMapping_0 [this]

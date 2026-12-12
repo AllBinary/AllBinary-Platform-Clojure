@@ -60,15 +60,16 @@
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget @l_commonStrings :GET_INSTANCE))
         (if (> (unchecked-int (unchecked-subtract (JR/alen @l_artificialIntelligenceInterface) 1)) (JR/invoke @l_list :jm_size_0))
             (do
-            (JR/jthrow (new java.lang.Exception "Not enough AI properties."))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "Not enough AI properties."))))
         (if (< (unchecked-int (unchecked-subtract (JR/alen @l_artificialIntelligenceInterface) 1)) (JR/invoke @l_list :jm_size_0))
             (do
-            (JR/jthrow (new java.lang.Exception "Too Many AI properties."))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "Too Many AI properties."))))
         (vreset! l_numberOnSameTeam (JR/anew "Object" 1 (JR/invoke @l_list :jm_size_0)))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/alen @l_numberOnSameTeam)) (do (JR/vinc l_index 1 :int false))
             (JR/aset* @l_numberOnSameTeam @l_index (JR/aget* (JR/fget @l_list :objectArray) @l_index))))
         (NumberOnOwnGroupSequenceAI/jnew_4 @l_numberOnSameTeam @l_artificialIntelligenceInterface @l_ownerLayerInterface @l_gameInput)))
+(JR/signature 'NumberOnOwnGroupSequenceAIFactory :jm_getInstance_4 "Lorg/allbinary/util/ABHashtable;[Lorg/allbinary/ai/ArtificialIntelligenceInterface;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_4)
 
 
 

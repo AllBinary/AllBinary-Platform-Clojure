@@ -51,7 +51,7 @@
         (JR/invoke this :jm_setOriginalKey_1 @l_originalKey)
         (JR/fset this :key @l_key)
         (JR/invoke this :jm_setGameActionKey_1 @l_gameActionKey)
-        (JR/invoke this :jm_setRepeatEvents_1 @l_repeated))
+        (GameKeyEvent/jm_setRepeatEvents_1 this @l_repeated))
   this)
 
 (defn jnew_6 [p_anyType p_sourceId p_originalKey p_gameActionKey p_key p_repeated ]
@@ -61,11 +61,13 @@
 (defn jm_init_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         (JR/invoke this :jm_setSource_1 @l_anyType)))
+(JR/signature 'GameKeyEvent :jm_init_1 "Ljava/lang/Object;" 'jm_init_1)
 
     
 (defn jm_setRepeatEvents_1 [this p_repeated]
   (let [ l_repeated (volatile! p_repeated)]
         (JR/fset this :repeated @l_repeated)))
+(JR/signature 'GameKeyEvent :jm_setRepeatEvents_1 "Z" 'jm_setRepeatEvents_1)
 
     
 (defn jm_hasRepeatEvents_0 [this]
@@ -94,6 +96,7 @@
 (defn jm_setOriginalKey_1 [this p_originalKey]
   (let [ l_originalKey (volatile! p_originalKey)]
         (JR/fset this :originalKey @l_originalKey)))
+(JR/signature 'GameKeyEvent :jm_setOriginalKey_1 "I" 'jm_setOriginalKey_1)
 
     
 (defn jm_getGameActionKey_0 [this]
@@ -104,6 +107,7 @@
 (defn jm_setGameActionKey_1 [this p_gameActionKey]
   (let [ l_gameActionKey (volatile! p_gameActionKey)]
         (JR/fset this :gameActionKey @l_gameActionKey)))
+(JR/signature 'GameKeyEvent :jm_setGameActionKey_1 "I" 'jm_setGameActionKey_1)
 
     
 (defn jm_getSourceId_0 [this]

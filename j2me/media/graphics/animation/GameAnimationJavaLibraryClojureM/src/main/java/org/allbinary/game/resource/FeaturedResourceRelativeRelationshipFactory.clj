@@ -63,8 +63,9 @@
                 (vreset! l_list (JR/invoke @l_featureInterface :jm_getResourceRelativeRelationshipList_1 @l_resource))
                 (if (not (JR/eq @l_list (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getImmutableInstance_0)))
                     (do
-                    (JR/jreturn (JR/invoke this :jm_duplicate_2 @l_list @l_layer))))))))
-        (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Not available for current feature selection or Resource: ") :jm_append_1 @l_resource)))))))
+                    (JR/jreturn (FeaturedResourceRelativeRelationshipFactory/jm_duplicate_2 this @l_list @l_layer))))))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Not available for current feature selection or Resource: ") :jm_append_1 @l_resource)))))))
+(JR/signature 'FeaturedResourceRelativeRelationshipFactory :jm_getRelativeRelationshipList_2 "Ljava/lang/String;Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getRelativeRelationshipList_2)
 
     
 (defn jm_duplicate_2 [this p_list p_layer]
@@ -77,6 +78,7 @@
             (vreset! l_relativeRelationship (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (JR/invoke @l_newList :jm_add_1 (RelativeLayerRelationship/jnew_3 @l_layer (JR/invoke @l_pointFactory :jm_createXY_2 (JR/invoke @l_relativeRelationship :jm_getX_0) (JR/invoke @l_relativeRelationship :jm_getY_0)) (JR/invoke (JR/scall 'BasicArrayListUtil :jm_getInstance_0) :jm_getImmutableInstance_0)))))
         @l_newList))
+(JR/signature 'FeaturedResourceRelativeRelationshipFactory :jm_duplicate_2 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/layer/AllBinaryLayer;" 'jm_duplicate_2)
 
 
 

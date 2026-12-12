@@ -45,11 +45,13 @@
   (let [ l_e (volatile! p_e)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget this :name) this)
         true))
+(JR/signature 'ImmutableBasicArrayList :jm_add_1 "Ljava/lang/Object;" 'jm_add_1)
 
     
 (defn jm_addAt_2 [this p_index p_element]
   (let [ l_index (volatile! p_index) l_element (volatile! p_element)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget this :name) this)))
+(JR/signature 'ImmutableBasicArrayList :jm_addAt_2 "ILjava/lang/Object;" 'jm_addAt_2)
 
     
 (defn jm_toString_0 [this]

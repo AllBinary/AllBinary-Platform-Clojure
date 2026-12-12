@@ -58,11 +58,12 @@
                 (do
                 (JR/invoke this :jm_append_2 @l_ROOT (JR/aget* @l_SIZE (unchecked-int (unchecked-subtract @l_scale 1)))))
                 (do
-                (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Invalid Value: ") :jm_appendint_1 @l_scale)))))))
+                (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Invalid Value: ") :jm_appendint_1 @l_scale)))))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :INIT) @l_e)) :else (throw jt)))))))
+(JR/signature 'BasicGameResources :jm_init_2 "Ljava/lang/String;[Ljava/lang/String;" 'jm_init_2)
 
     
 (defn jm_append_2 [this p_ROOT p_sizeString]
@@ -80,6 +81,7 @@
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_string)
         (JR/invoke (BasicGameResources/jstatic_stringBuffer) :jm_append_1 @l_sizeString)
         (JR/fset this :RESOURCE_DESTROY (JR/to-string-of (BasicGameResources/jstatic_stringBuffer)))))
+(JR/signature 'BasicGameResources :jm_append_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_append_2)
 
     
 (defn jm_getString_0 [this]

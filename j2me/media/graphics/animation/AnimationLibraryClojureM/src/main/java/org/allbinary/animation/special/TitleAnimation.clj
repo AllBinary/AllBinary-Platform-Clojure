@@ -97,6 +97,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'TitleAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]
@@ -119,6 +120,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/fget this :sizeP)) (do (JR/vinc l_index 1 :int false))
             (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_setFrame_1 @l_frame)))))
+(JR/signature 'TitleAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_setLastFrame_0 [this]
@@ -144,6 +146,7 @@
   (let [ l_graphics (volatile! p_graphics) l_frame (volatile! p_frame) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke this :jm_setFrame_1 @l_frame)
         (JR/invoke this :jm_paintXY_3 @l_graphics @l_x @l_y)))
+(JR/signature 'TitleAnimation :jm_paintFrameXY_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintFrameXY_4)
 
     
 (defn jm_paintXY_3 [this p_graphics p_ax p_ay]
@@ -162,6 +165,7 @@
                 (do
                 (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/aget* (JR/fget this :basicColorArray) @l_index))))
             (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintXY_3 @l_graphics @l_deltaX @l_deltaY)))))
+(JR/signature 'TitleAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 
 

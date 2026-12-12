@@ -44,6 +44,7 @@
 (defn jm_loadAll_1 [this p_abeClientInformation]
   (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
         (JR/invoke this :jm_loadAllSize_2 @l_abeClientInformation 1)))
+(JR/signature 'KeyValuePersistance :jm_loadAll_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_loadAll_1)
 
     
 (defn jm_loadAllSize_2 [this p_abeClientInformation p_size]
@@ -67,8 +68,8 @@
                 (vreset! l_recordAsBytes (JR/invoke (JR/fget this :tsUtil) :jm_getRecord_2 @l_recordStore @l_id))
                 (if (some? @l_recordAsBytes)
                     (do
-                    (vreset! l_byteArrayInputStream (new java.io.ByteArrayInputStream @l_recordAsBytes))
-                    (vreset! l_inputStream (new java.io.DataInputStream @l_byteArrayInputStream))
+                    (vreset! l_byteArrayInputStream (JR/jvm-new java.io.ByteArrayInputStream @l_recordAsBytes))
+                    (vreset! l_inputStream (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStream))
                     (vreset! l_hashtable (ABHashtable/jnew_0))
                     (do (vreset! l_index 0)
                         (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
@@ -86,6 +87,7 @@
                 (do
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :persistanceStrings) :CLOSING_RECORDSTORE) this (JR/fget (JR/fget this :persistanceStrings) :LOAD_ALL))
                 (JR/invoke @l_recordStore :jm_closeRecordStore_0)))))))
+(JR/signature 'KeyValuePersistance :jm_loadAllSize_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;I" 'jm_loadAllSize_2)
 
     
 (defn jm_save_2 [this p_abeClientInformation p_hashtable]
@@ -94,8 +96,8 @@
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :persistanceStrings) :SAVING)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_hashtable))) this (JR/fget (JR/fget this :commonStrings) :SAVE))
             (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
-            (vreset! l_byteArrayOutputStream (new java.io.ByteArrayOutputStream))
-            (vreset! l_outputStream (new java.io.DataOutputStream @l_byteArrayOutputStream))
+            (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
+            (vreset! l_outputStream (JR/jvm-new java.io.DataOutputStream @l_byteArrayOutputStream))
             (vreset! l_value nil)
             (vreset! l_commonSeps (JR/scall 'CommonSeps :jm_getInstance_0))
             (vreset! l_objectArray (JR/invoke (JR/scall 'HashtableUtil :jm_getInstance_0) :jm_getKeysAsArray_1 @l_hashtable))
@@ -119,12 +121,14 @@
                 (do
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :persistanceStrings) :CLOSING_RECORDSTORE) this (JR/fget (JR/fget this :commonStrings) :SAVE))
                 (JR/invoke @l_recordStore :jm_closeRecordStore_0)))))))
+(JR/signature 'KeyValuePersistance :jm_save_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/util/ABHashtable;" 'jm_save_2)
 
     
 (defn jm_get_1 [this p_index]
   (let [ l_index (volatile! p_index) l_hashtable (volatile! nil)]
         (vreset! l_hashtable (JR/aget* (JR/fget (JR/fget this :valueList) :objectArray) @l_index))
         @l_hashtable))
+(JR/signature 'KeyValuePersistance :jm_get_1 "I" 'jm_get_1)
 
 
 

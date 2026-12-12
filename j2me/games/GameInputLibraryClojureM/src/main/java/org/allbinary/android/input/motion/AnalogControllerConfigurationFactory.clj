@@ -65,6 +65,7 @@
   (let [ l_available (volatile! p_available)]
         (JR/fset this :available @l_available)
         (JR/invoke (JR/scall 'AnalogControllerConfigurationEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :analogControllerConfigurationEvent))))
+(JR/signature 'AnalogControllerConfigurationFactory :jm_setAvailable_1 "Z" 'jm_setAvailable_1)
 
 
 

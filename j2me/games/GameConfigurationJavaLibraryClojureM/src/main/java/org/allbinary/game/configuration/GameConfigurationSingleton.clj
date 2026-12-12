@@ -55,6 +55,7 @@
 (defn jm_getInstanceByName_1 [this p_name]
   (let [ l_name (volatile! p_name)]
         (JR/invoke (JR/fget this :hashtable) :jm_get_1 @l_name)))
+(JR/signature 'GameConfigurationSingleton :jm_getInstanceByName_1 "Ljava/lang/String;" 'jm_getInstanceByName_1)
 
     
 (defn jm_getOptionsBasicArrayList_0 [this]
@@ -65,6 +66,7 @@
 (defn jm_add_1 [this p_gameConfiguration]
   (let [ l_gameConfiguration (volatile! p_gameConfiguration)]
         (JR/invoke (JR/fget this :list) :jm_add_1 @l_gameConfiguration)))
+(JR/signature 'GameConfigurationSingleton :jm_add_1 "Lorg/allbinary/game/configuration/GameConfiguration;" 'jm_add_1)
 
     
 (defn jm_getHashtable_0 [this]

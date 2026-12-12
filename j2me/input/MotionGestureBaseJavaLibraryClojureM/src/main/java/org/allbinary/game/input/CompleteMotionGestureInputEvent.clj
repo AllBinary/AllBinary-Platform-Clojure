@@ -55,6 +55,7 @@
 (defn jm_setName_1 [this p_name]
   (let [ l_name (volatile! p_name)]
         (JR/fset this :name @l_name)))
+(JR/signature 'CompleteMotionGestureInputEvent :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_getName_0 [this]
@@ -65,6 +66,7 @@
 (defn jm_setMotionGestureInput_1 [this p_motionGestureInput]
   (let [ l_motionGestureInput (volatile! p_motionGestureInput)]
         (JR/fset this :motionGestureInput @l_motionGestureInput)))
+(JR/signature 'CompleteMotionGestureInputEvent :jm_setMotionGestureInput_1 "Lorg/allbinary/input/motion/gesture/MotionGestureInput;" 'jm_setMotionGestureInput_1)
 
     
 (defn jm_getMotionGestureInput_0 [this]

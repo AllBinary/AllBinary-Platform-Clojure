@@ -59,6 +59,7 @@
   (let [ l_xAdjustment (volatile! p_xAdjustment) l_yAdjustment (volatile! p_yAdjustment)]
         (JR/fset this :xAdjustment @l_xAdjustment)
         (JR/fset this :yAdjustment @l_yAdjustment)))
+(JR/signature 'AdjustedCircleAnimation :jm_initXY_2 "II" 'jm_initXY_2)
 
     
 (defn jm_init_1 [this p_innerWidth]
@@ -71,12 +72,14 @@
             (do
             (JR/fset this :xAdjustment (- (- (JR/ishr (JR/fget this :width) 1) @l_innerWidth)))
             (JR/fset this :yAdjustment (JR/fget this :xAdjustment))))))
+(JR/signature 'AdjustedCircleAnimation :jm_init_1 "I" 'jm_init_1)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0))
         (JR/invoke @l_graphics :jm_drawArc_6 (unchecked-int (unchecked-add @l_x (JR/fget this :xAdjustment))) (unchecked-int (unchecked-add @l_y (JR/fget this :yAdjustment))) (JR/fget this :width) (JR/fget this :height) 0 (JR/fget this :TOTAL_ANGLE))))
+(JR/signature 'AdjustedCircleAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 
 

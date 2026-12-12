@@ -25,7 +25,7 @@
 
 (defn jclinit_p1 []
   (let [this nil]
-    (reset! jsv_NULL_THREAD (new java.lang.Thread))
+    (reset! jsv_NULL_THREAD (JR/jvm-new java.lang.Thread))
     nil))
 
 (defn jclinit [] (jclinit_p1) nil)

@@ -47,6 +47,7 @@
         (do (vreset! l_localIndex 0)
             (JR/jfor false false (< @l_localIndex @l_total) (do (JR/vinc l_localIndex 1 :int false))
             (JR/aset* (JR/fget this :OBJECT_ARRAY) @l_localIndex (JR/invoke @l_allbinaryLayerFactoryInterface :jm_getInstance_0))))))
+(JR/signature 'AllBinaryLayerCircularPool :jm_initAllBinaryLayerCircularPool_2 "Lorg/allbinary/layer/AllBinaryLayerFactoryInterface;I" 'jm_initAllBinaryLayerCircularPool_2)
 
 
 

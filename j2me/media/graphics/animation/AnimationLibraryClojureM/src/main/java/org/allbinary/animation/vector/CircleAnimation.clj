@@ -55,6 +55,7 @@
   (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0))
         (JR/invoke @l_graphics :jm_drawArc_6 @l_x @l_y (JR/fget this :width) (JR/fget this :height) 0 (JR/fget this :TOTAL_ANGLE))))
+(JR/signature 'CircleAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -65,6 +66,7 @@
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/invoke-super 'Animation this :jm_setBasicColorP_1 @l_basicColor)))
+(JR/signature 'CircleAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
 
 

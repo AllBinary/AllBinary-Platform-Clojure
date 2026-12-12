@@ -78,11 +78,13 @@
             (AdjustedSpriteIndexedAnimation/jnew_6 @l_sprite (JR/invoke this :jm_getImage_0) (JR/fget this :basicColorArray) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0)))
             (do
             (SpriteIndexedAnimation/jnew_4 @l_sprite (JR/invoke this :jm_getImage_0) (JR/fget this :basicColorArray) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))))
+(JR/signature 'SpriteIndexedAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
   (let [ l_animationInterface (volatile! p_animationInterface)]
         (JR/invoke this :jm_getInstance_1 0)))
+(JR/signature 'SpriteIndexedAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
 
 

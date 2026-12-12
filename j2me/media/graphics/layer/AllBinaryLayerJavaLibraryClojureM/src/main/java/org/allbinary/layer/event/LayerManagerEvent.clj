@@ -51,6 +51,7 @@
 (defn jm_setLayerInterface_1 [this p_layerInterface]
   (let [ l_layerInterface (volatile! p_layerInterface)]
         (JR/fset this :layerInterface @l_layerInterface)))
+(JR/signature 'LayerManagerEvent :jm_setLayerInterface_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_setLayerInterface_1)
 
     
 (defn jm_toString_0 [this]

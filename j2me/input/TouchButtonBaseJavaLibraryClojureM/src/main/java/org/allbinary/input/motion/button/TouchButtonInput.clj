@@ -58,6 +58,7 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :UPDATE) @l_e)) :else (throw jt)))))))
+(JR/signature 'TouchButtonInput :jm_update_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_update_1)
 
     
 (defn jm_getSourceId_0 [this]

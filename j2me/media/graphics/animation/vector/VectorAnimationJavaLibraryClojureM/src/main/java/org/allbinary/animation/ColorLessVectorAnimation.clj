@@ -42,6 +42,7 @@
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke this :jm_paintVectors_3 @l_graphics @l_x @l_y)))
+(JR/signature 'ColorLessVectorAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 
 

@@ -37,8 +37,8 @@
 (defn jinit_2 [this p_name p_gameKey]
   (let [ l_name (volatile! p_name) l_gameKey (volatile! p_gameKey)]
     nil (jinitfields this)
-        (JR/invoke this :jm_setName_1 @l_name)
-        (JR/invoke this :jm_setGameKey_1 @l_gameKey))
+        (GameInputMapping/jm_setName_1 this @l_name)
+        (GameInputMapping/jm_setGameKey_1 this @l_gameKey))
   this)
 
 (defn jnew_2 [p_name p_gameKey ]
@@ -48,6 +48,7 @@
 (defn jm_setGameKey_1 [this p_gameKey]
   (let [ l_gameKey (volatile! p_gameKey)]
         (JR/fset this :gameKey @l_gameKey)))
+(JR/signature 'GameInputMapping :jm_setGameKey_1 "Lorg/allbinary/game/input/GameKey;" 'jm_setGameKey_1)
 
     
 (defn jm_getGameKey_0 [this]
@@ -58,6 +59,7 @@
 (defn jm_setName_1 [this p_name]
   (let [ l_name (volatile! p_name)]
         (JR/fset this :name @l_name)))
+(JR/signature 'GameInputMapping :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_getName_0 [this]

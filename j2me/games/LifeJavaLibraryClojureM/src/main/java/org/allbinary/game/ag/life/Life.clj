@@ -43,7 +43,7 @@
             (JR/jreturn (Life/jnew_2 (JR/i16 0) (JR/i16 0))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
-            (JR/jthrow (new java.lang.RuntimeException))) :else (throw jt))))))))
+            (JR/jthrow (JR/jvm-new java.lang.RuntimeException))) :else (throw jt))))))))
 
     
 (defn jinit_2 [this p_lives p_maxlives]
@@ -52,7 +52,7 @@
         (JR/fset this :maxlives @l_maxlives)
         (if (> @l_lives (JR/fget this :maxlives))
             (do
-            (JR/jthrow (new java.lang.Exception "To Many Lives"))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "To Many Lives"))))
         (JR/fset this :lives @l_lives)
         (JR/fset this :startLives @l_lives))
   this)
@@ -69,6 +69,7 @@
 (defn jm_set_1 [this p_lives]
   (let [ l_lives (volatile! p_lives)]
         (JR/fset this :lives @l_lives)))
+(JR/signature 'Life :jm_set_1 "S" 'jm_set_1)
 
     
 (defn jm_reset_0 [this]
@@ -78,13 +79,14 @@
     
 (defn jm_add_1 [this p_lives]
   (let [ l_lives (volatile! p_lives)]
-        (if (not (JR/invoke this :jm_reachedLimit_0))
+        (if (not (Life/jm_reachedLimit_0 this))
             (do
             (if (<= (unchecked-int (unchecked-add (JR/fget this :lives) @l_lives)) (JR/invoke this :jm_getMaxlives_0))
                 (do
                 (JR/fset this :lives (JR/i16 (unchecked-int (unchecked-add (JR/fget this :lives) @l_lives)))))
                 (do
                 (JR/fset this :lives (JR/invoke this :jm_getMaxlives_0))))))))
+(JR/signature 'Life :jm_add_1 "S" 'jm_add_1)
 
     
 (defn jm_isAlive_0 [this]
@@ -112,13 +114,14 @@
     
 (defn jm_deaths_1 [this p_lives]
   (let [ l_lives (volatile! p_lives)]
-        (if (not (JR/invoke this :jm_reachedLimit_0))
+        (if (not (Life/jm_reachedLimit_0 this))
             (do
             (if (>= (unchecked-int (unchecked-subtract (JR/fget this :lives) @l_lives)) 0)
                 (do
                 (JR/fset this :lives (JR/i16 (unchecked-int (unchecked-subtract (JR/fget this :lives) @l_lives)))))
                 (do
                 (JR/fset this :lives 0)))))))
+(JR/signature 'Life :jm_deaths_1 "S" 'jm_deaths_1)
 
     
 (defn jm_getStartLives_0 [this]
@@ -129,6 +132,7 @@
 (defn jm_setStartLives_1 [this p_startLives]
   (let [ l_startLives (volatile! p_startLives)]
         (JR/fset this :startLives @l_startLives)))
+(JR/signature 'Life :jm_setStartLives_1 "S" 'jm_setStartLives_1)
 
 
 

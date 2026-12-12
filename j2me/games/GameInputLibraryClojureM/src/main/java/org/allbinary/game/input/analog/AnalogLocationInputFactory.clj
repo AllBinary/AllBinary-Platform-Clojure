@@ -49,11 +49,13 @@
             (do
             (vreset! l_analogLocationInput (AnalogLocationInput/jnew_1 @l_playerInputId))
             (JR/invoke (JR/fget this :list) :jm_add_1 @l_analogLocationInput)))))
+(JR/signature 'AnalogLocationInputFactory :jm_addPlayer_1 "I" 'jm_addPlayer_1)
 
     
 (defn jm_getInstanceForPlayer_1 [this p_playerInputId]
   (let [ l_playerInputId (volatile! p_playerInputId)]
         (JR/invoke (JR/fget this :list) :jm_get_1 @l_playerInputId)))
+(JR/signature 'AnalogLocationInputFactory :jm_getInstanceForPlayer_1 "I" 'jm_getInstanceForPlayer_1)
 
     
 (defn jm_getList_0 [this]

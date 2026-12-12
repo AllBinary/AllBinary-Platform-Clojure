@@ -60,6 +60,7 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_eventListenerInterface (JR/invoke @l_vector :jm_get_1 @l_index))
             (JR/invoke this :jm_addListenerInterface_1 @l_eventListenerInterface)))))
+(JR/signature 'BasicEventHandler :jm_addListeners_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addListeners_1)
 
     
 (defn jm_removeListeners_1 [this p_vector]
@@ -70,6 +71,7 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_eventListenerInterface (JR/invoke @l_vector :jm_get_1 @l_index))
             (JR/invoke this :jm_removeListener_1 @l_eventListenerInterface)))))
+(JR/signature 'BasicEventHandler :jm_removeListeners_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_removeListeners_1)
 
     
 (defn jm_addListenerSingleThreaded_1 [this p_eventListenerInterface]
@@ -77,6 +79,7 @@
         (if (not (JR/invoke (JR/fget this :eventListenerInterfaceList) :jm_contains_1 @l_eventListenerInterface))
             (do
             (JR/invoke (JR/fget this :eventListenerInterfaceList) :jm_add_1 @l_eventListenerInterface)))))
+(JR/signature 'BasicEventHandler :jm_addListenerSingleThreaded_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_addListenerSingleThreaded_1)
 
     
 (defn jm_addListenerInterface_1 [this p_eventListenerInterface]
@@ -84,16 +87,19 @@
         (if (not (JR/invoke (JR/fget this :eventListenerInterfaceList) :jm_contains_1 @l_eventListenerInterface))
             (do
             (JR/invoke (JR/fget this :eventListenerInterfaceList) :jm_add_1 @l_eventListenerInterface)))))
+(JR/signature 'BasicEventHandler :jm_addListenerInterface_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_addListenerInterface_1)
 
     
 (defn jm_removeListenerSingleThreaded_1 [this p_eventListenerInterface]
   (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
         (JR/invoke (JR/fget this :eventListenerInterfaceList) :jm_remove_1 @l_eventListenerInterface)))
+(JR/signature 'BasicEventHandler :jm_removeListenerSingleThreaded_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListenerSingleThreaded_1)
 
     
 (defn jm_removeListener_1 [this p_eventListenerInterface]
   (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
         (JR/invoke (JR/fget this :eventListenerInterfaceList) :jm_remove_1 @l_eventListenerInterface)))
+(JR/signature 'BasicEventHandler :jm_removeListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListener_1)
 
     
 (defn jm_fireEvent_1 [this p_eventObject]
@@ -108,11 +114,13 @@
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :eventStrings) :FIRE_EVENT) @l_e)) :else (throw jt)))))
             (JR/vinc l_index 1 :int false))))
+(JR/signature 'BasicEventHandler :jm_fireEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_fireEvent_1)
 
     
 (defn jm_process_2 [this p_eventObject p_eventListenerInterface]
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface)]
         (JR/invoke @l_eventListenerInterface :jm_onEvent_1 @l_eventObject)))
+(JR/signature 'BasicEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
     
 (defn jm_getEventListenerInterfaceListP_0 [this]

@@ -60,6 +60,7 @@
 (defn jm_getFrameAngle_1 [this p_frame]
   (let [ l_frame (volatile! p_frame)]
         (JR/invoke (JR/fget this :frameUtil) :jm_getFrameAngle_2 @l_frame (JR/fget this :angleIncrement))))
+(JR/signature 'AngleIncrementInfo :jm_getFrameAngle_1 "I" 'jm_getFrameAngle_1)
 
     
 (defn jm_getAngleIncrement_0 [this]
@@ -88,6 +89,7 @@
             (do
             (vreset! l_closestDirection (JR/fget this :RIGHT_FRAME))))
         (JR/invoke @l_closestDirection :jm_intValue_0)))
+(JR/signature 'AngleIncrementInfo :jm_getClosestGeneralDirection_1 "S" 'jm_getClosestGeneralDirection_1)
 
 
 

@@ -51,6 +51,7 @@
 (defn jm_addListener_1 [this p_renderer]
   (let [ l_renderer (volatile! p_renderer)]
         nil))
+(JR/signature 'ImageCache :jm_addListener_1 "Ljava/lang/Object;" 'jm_addListener_1)
 
     
 (defn jm_getIndex_1 [this p_key]
@@ -64,7 +65,8 @@
                 (do
                 (JR/jreturn @l_index)))))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "unable to find key: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_key))) this (JR/fget (JR/fget this :commonStrings) :RUN))
-        (JR/jthrow (new java.lang.RuntimeException)))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException)))))
+(JR/signature 'ImageCache :jm_getIndex_1 "Ljava/lang/Object;" 'jm_getIndex_1)
 
     
 (defn jm_get_3 [this p_caller p_width p_height]
@@ -90,6 +92,7 @@
                     (JR/finc this :nextIndex 1 :any false)))
                 (JR/invoke (JR/aget* (JR/fget this :listOfList) @l_foundIndex) :jm_add_1 @l_image)))))
         @l_image))
+(JR/signature 'ImageCache :jm_get_3 "Ljava/lang/String;II" 'jm_get_3)
 
     
 (defn jm_getWithKey_1 [this p_key]
@@ -101,7 +104,7 @@
             (vreset! l_resourceInputStream (JR/invoke @l_resourceUtil :jm_getResourceAsStream_1 @l_key))
             (if (nil? @l_resourceInputStream)
                 (do
-                (JR/jthrow (new java.lang.RuntimeException (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Image resource is not available for key: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_key)))))))
+                (JR/jthrow (JR/jvm-new java.lang.RuntimeException (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Image resource is not available for key: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_key)))))))
             (try (do
                 (vreset! l_image (JR/invoke this :jm_createImageFromInputStream_2 @l_key @l_resourceInputStream)))
                 (catch Throwable jt (let [je (JR/caught jt)] (cond
@@ -120,6 +123,7 @@
                 (JR/invoke @l_resourceInputStream :jm_close_0)))
             (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_key @l_image)))
         @l_image))
+(JR/signature 'ImageCache :jm_getWithKey_1 "Ljava/lang/Object;" 'jm_getWithKey_1)
 
     
 (defn jm_loadImageForAnimation_0 [this]

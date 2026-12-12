@@ -92,6 +92,7 @@
             (vreset! l_scaledImage (JR/invoke (JR/fget this :openGLUtil) :jm_addImage_1 @l_image))
             (vreset! l_sprite (JR/invoke @l_spriteFactory :jm_createSprite_3 @l_scaledImage @l_width @l_height))))
         @l_sprite))
+(JR/signature 'AnimationFactorySpriteScaleUtil :jm_createImage_5 "Ljavax/microedition/lcdui/Image;IIII" 'jm_createImage_5)
 
 
 

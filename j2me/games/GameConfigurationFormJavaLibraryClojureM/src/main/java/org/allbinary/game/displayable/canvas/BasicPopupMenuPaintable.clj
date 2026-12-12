@@ -92,6 +92,7 @@
                 (JR/fset this :heightOffset (unchecked-int (unchecked-subtract (JR/fget this :heightOffset) (unchecked-int (unchecked-add (JR/invoke @l_font :jm_getHeight_0) 2)))))))))
         (JR/fset this :offset (unchecked-int (unchecked-add (JR/ishr (JR/fget this :heightOffset) 1) (if (JR/invoke (JR/scall 'SWTJOGLProcessor :jm_getInstance_0) :jm_isJOGL_0) 4 0))))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'BasicPopupMenuPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_init_1 [this p_rectangle]
@@ -106,6 +107,7 @@
             (vreset! l_rectangleFilledAnimation (JR/fget this :animationInterface))
             (JR/invoke @l_rectangleFilledAnimation :jm_setWidth_1 @l_width)
             (JR/invoke @l_rectangleFilledAnimation :jm_setHeight_1 @l_height)))))
+(JR/signature 'BasicPopupMenuPaintable :jm_init_1 "Lorg/allbinary/graphics/Rectangle;" 'jm_init_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -120,6 +122,7 @@
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/fget this :foregroundBasicColor))
         (JR/invoke (JR/fget this :drawStringUtil) :jm_paintVerticle_5 @l_graphics (JR/fget this :label) (unchecked-int (unchecked-add @l_x (JR/fget this :BORDER))) (unchecked-int (unchecked-add @l_y (JR/fget this :offset))) 0)
         (JR/invoke @l_graphics :jm_drawRect_4 @l_x @l_y @l_width @l_height)))
+(JR/signature 'BasicPopupMenuPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

@@ -43,6 +43,7 @@
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_layerInterface (volatile! p_layerInterface) l_index (volatile! p_index) l_artificialIntelligenceCompositeInterface (volatile! nil)]
         (vreset! l_artificialIntelligenceCompositeInterface @l_layerInterface)
         (JR/invoke (JR/invoke @l_artificialIntelligenceCompositeInterface :jm_getArtificialIntelligenceInterface_0) :jm_processAI_1 @l_allBinaryLayerManager)))
+(JR/signature 'OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer :jm_processAt_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_processAt_3)
 
     
 (defn jm_isProcessorLayer_1 [this p_layerInterface]
@@ -52,6 +53,7 @@
             true)
             (do
             false))))
+(JR/signature 'OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer :jm_isProcessorLayer_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_isProcessorLayer_1)
 
 
 

@@ -45,6 +45,7 @@
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (vreset! l_analogLocationInput (JR/invoke @l_analogLocationInputList :jm_get_1 @l_index))
             (JR/invoke @l_analogLocationInputProcessor :jm_process_2 @l_allbinaryLayerManager @l_analogLocationInput)))))
+(JR/signature 'AllAnalogControllerVisitor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/android/input/motion/AnalogLocationInputProcessor;" 'jm_process_2)
 
 
 

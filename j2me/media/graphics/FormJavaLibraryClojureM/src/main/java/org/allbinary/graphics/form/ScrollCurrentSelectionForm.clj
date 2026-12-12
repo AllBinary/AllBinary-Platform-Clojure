@@ -75,11 +75,13 @@
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_formTypeFactory :UNK) this (JR/fget (JR/fget this :commonStrings) :INIT)))))))
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
+(JR/signature 'ScrollCurrentSelectionForm :jm_init_2 "Lorg/allbinary/graphics/Rectangle;Lorg/allbinary/graphics/form/FormType;" 'jm_init_2)
 
     
 (defn jm_updateMeasurement_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'ScrollCurrentSelectionForm :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_processTempHorizontalForm_0 [this]
@@ -136,21 +138,25 @@
 (defn jm_getXTempHorizontalForm_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (JR/invoke this :jm_getDiffX_1 @l_item)))
+(JR/signature 'ScrollCurrentSelectionForm :jm_getXTempHorizontalForm_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getXTempHorizontalForm_4)
 
     
 (defn jm_getXHorizontalForm_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         0))
+(JR/signature 'ScrollCurrentSelectionForm :jm_getXHorizontalForm_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getXHorizontalForm_4)
 
     
 (defn jm_getXVerticalForm_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (JR/add (JR/invoke this :jm_getDiffX_1 @l_item) (JR/fget this :halfBorder))))
+(JR/signature 'ScrollCurrentSelectionForm :jm_getXVerticalForm_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getXVerticalForm_4)
 
     
 (defn jm_getDiffX_1 [this p_item]
   (let [ l_item (volatile! p_item)]
         (JR/ishr (unchecked-int (unchecked-subtract (JR/fget this :maxWidth) (JR/invoke @l_item :jm_getMinimumWidth_0))) 1)))
+(JR/signature 'ScrollCurrentSelectionForm :jm_getDiffX_1 "Lorg/allbinary/graphics/form/item/ABCustomItem;" 'jm_getDiffX_1)
 
     
 (defn jm_getDx_0 [this]
@@ -194,10 +200,11 @@
                     (do
                     (vreset! l_deltaY @l_delta))
                     (do
-                    (JR/jthrow (new java.lang.Exception (JR/fget @l_formTypeFactory :UNK))))))))))
+                    (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget @l_formTypeFactory :UNK))))))))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :canvasStrings) :PAINT) @l_e)) :else (throw jt)))))))
+(JR/signature 'ScrollCurrentSelectionForm :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

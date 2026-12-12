@@ -41,7 +41,7 @@
         (JR/fset this :basicColorArray @l_basicColorArray)
         (if (and (not (== (JR/alen (JR/fget this :basicColorArray)) 0)) (not (== (JR/invoke this :jm_getSize_0) (JR/alen (JR/fget this :basicColorArray)))))
             (do
-            (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :TOTAL_LABEL)) :jm_appendint_1 (JR/invoke this :jm_getSize_0)) :jm_append_1 "!=") :jm_appendint_1 (JR/alen (JR/fget this :basicColorArray)))))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :TOTAL_LABEL)) :jm_appendint_1 (JR/invoke this :jm_getSize_0)) :jm_append_1 "!=") :jm_appendint_1 (JR/alen (JR/fget this :basicColorArray)))))))))
   this)
 
 (defn jnew_4 [p_sprite p_image p_basicColorArray p_animationBehavior ]
@@ -61,6 +61,7 @@
                 (do
                 (JR/invoke this :jm_setFrame_1 @l_index)
                 (JR/jbreak)))))))
+(JR/signature 'SpriteIndexedAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -77,17 +78,20 @@
         (JR/invoke this :jm_setFrame_1 @l_frame)
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 @l_x @l_y)
         (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_graphics)))
+(JR/signature 'SpriteIndexedAnimation :jm_paintFrame_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintFrame_4)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 @l_x @l_y)
         (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_graphics)))
+(JR/signature 'SpriteIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_graphics)))
+(JR/signature 'SpriteIndexedAnimation :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_nextFrame_0 [this]
@@ -108,6 +112,7 @@
 (defn jm_setFrame_1 [this p_frame]
   (let [ l_frame (volatile! p_frame)]
         (JR/invoke (JR/fget this :sprite) :jm_setFrame_1 @l_frame)))
+(JR/signature 'SpriteIndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_getFrame_0 [this]
@@ -132,6 +137,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'SpriteIndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]

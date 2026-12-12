@@ -53,16 +53,19 @@
   (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/invoke this :jm_getBasicColorP_0) (JR/invoke this :jm_getColor_0))
         (JR/invoke-super 'RectangleFilledAnimation this :jm_paintXY_3 @l_graphics (unchecked-int (unchecked-add @l_x (JR/fget this :offsetX))) (unchecked-int (unchecked-add @l_y (JR/fget this :offsetY))))))
+(JR/signature 'RectangleFilledAdjustedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_setOffsetX_1 [this p_offsetX]
   (let [ l_offsetX (volatile! p_offsetX)]
         (JR/fset this :offsetX @l_offsetX)))
+(JR/signature 'RectangleFilledAdjustedAnimation :jm_setOffsetX_1 "I" 'jm_setOffsetX_1)
 
     
 (defn jm_setOffsetY_1 [this p_offsetY]
   (let [ l_offsetY (volatile! p_offsetY)]
         (JR/fset this :offsetY @l_offsetY)))
+(JR/signature 'RectangleFilledAdjustedAnimation :jm_setOffsetY_1 "I" 'jm_setOffsetY_1)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -73,6 +76,7 @@
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/invoke-super 'RectangleFilledAnimation this :jm_setBasicColorP_1 @l_basicColor)))
+(JR/signature 'RectangleFilledAdjustedAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
 
 

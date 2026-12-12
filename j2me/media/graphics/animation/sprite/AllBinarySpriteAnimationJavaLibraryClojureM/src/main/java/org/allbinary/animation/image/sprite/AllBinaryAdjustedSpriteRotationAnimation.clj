@@ -47,6 +47,7 @@
   (let [ l_g (volatile! p_g) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 (unchecked-int (unchecked-add @l_x (JR/fget this :dx))) (unchecked-int (unchecked-add @l_y (JR/fget this :dy))))
         (JR/invoke this :jm_paint_1 @l_g)))
+(JR/signature 'AllBinaryAdjustedSpriteRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 
 

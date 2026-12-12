@@ -52,17 +52,20 @@
   (let [ l_g (volatile! p_g) l_frame (volatile! p_frame) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke this :jm_setFrame_1 @l_frame)
         (JR/invoke this :jm_paintXY_3 @l_g @l_x @l_y)))
+(JR/signature 'HackRotationSpriteIndexedAnimation :jm_paintFrame_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintFrame_4)
 
     
 (defn jm_paintXY_3 [this p_g p_x p_y]
   (let [ l_g (volatile! p_g) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 @l_x @l_y)
         (JR/invoke this :jm_paint_1 @l_g)))
+(JR/signature 'HackRotationSpriteIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paint_1 [this p_g]
   (let [ l_g (volatile! p_g)]
         (JR/invoke (JR/fget this :sprite) :jm_paint_1 @l_g)))
+(JR/signature 'HackRotationSpriteIndexedAnimation :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_nextRotation_0 [this]
@@ -83,6 +86,7 @@
 (defn jm_setFrame_1 [this p_frame]
   (let [ l_frame (volatile! p_frame)]
         (JR/invoke (JR/fget this :sprite) :jm_setFrame_1 @l_frame)))
+(JR/signature 'HackRotationSpriteIndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_getFrame_0 [this]
@@ -93,6 +97,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'HackRotationSpriteIndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]

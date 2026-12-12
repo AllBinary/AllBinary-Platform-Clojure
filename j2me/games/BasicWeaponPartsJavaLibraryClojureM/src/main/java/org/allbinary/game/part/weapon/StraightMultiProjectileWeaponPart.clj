@@ -73,6 +73,7 @@
             (vreset! l_weaponLayer (JR/invoke (JR/fget this :weaponLayerCircularStaticPool) :jm_getInstanceWeaponLayer_8 @l_sourceLayerInterface (unchecked-int (unchecked-add @l_x @l_beamX)) (unchecked-int (unchecked-add @l_y @l_beamY)) 0 @l_angle @l_otherAngle @l_weaponProperties @l_scoreableInterface))
             (JR/invoke @l_allbinaryLayerManager :jm_append_1 @l_weaponLayer)
             (vreset! l_next (unchecked-int (unchecked-add @l_next @l_increment)))))))
+(JR/signature 'StraightMultiProjectileWeaponPart :jm_processScore_5 "Lorg/allbinary/layer/AllBinaryLayerManager;SSLorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;" 'jm_processScore_5)
 
 
 

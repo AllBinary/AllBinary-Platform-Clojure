@@ -39,6 +39,7 @@
 (defn jm_setListener_1 [this p_completeMotionGestureInputEventListenerInterface]
   (let [ l_completeMotionGestureInputEventListenerInterface (volatile! p_completeMotionGestureInputEventListenerInterface)]
         (JR/fset this :listener @l_completeMotionGestureInputEventListenerInterface)))
+(JR/signature 'AllBinaryOrientationSensor :jm_setListener_1 "Lorg/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface;" 'jm_setListener_1)
 
     
 (defn jinit_0 [this]
@@ -53,7 +54,7 @@
     
 (defn jm_getOrientation_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
 
 

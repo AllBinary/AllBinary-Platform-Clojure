@@ -104,7 +104,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_list (JR/aget* (JR/fget this :keyMappingArray) @l_index))
-            (vreset! l_keyMappings (JR/invoke this :jm_get_1 @l_list))
+            (vreset! l_keyMappings (InputMappingHelpPaintable/jm_get_1 this @l_list))
             (JR/invoke @l_stringMaker :jm_delete_2 0 (JR/invoke @l_stringMaker :jm_length_0))
             (vreset! l_actionString (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/aget* @l_inputInfo @l_index)) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :COLON)) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE)) :jm_append_1 (JR/fget (JR/fget this :commonSeps) :SPACE))))
             (JR/aset* (JR/fget @l_updateMyFontProperties :actionStringArray) @l_index @l_actionString)
@@ -136,6 +136,7 @@
                     (JR/aset* (JR/aget* (JR/fget @l_updateMyFontProperties :sepWidthArray) @l_index) @l_index2 (JR/invoke @l_font :jm_stringWidth_1 (JR/aget* (JR/aget* (JR/fget @l_updateMyFontProperties :sepArray) @l_index) @l_index2)))))))))
         (JR/fset this :updateMyFontProperties @l_updateMyFontProperties)
         (JR/invoke-super 'HelpPaintable this :jm_updateMeasurement_1 @l_graphics)))
+(JR/signature 'InputMappingHelpPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_update_2 [this p_selectedGameKey p_selectedInput]
@@ -181,6 +182,7 @@
         (JR/fset this :inputBasicColorArray @l_inputBasicColorArray)
         (JR/invoke-super 'HelpPaintable this :jm_setInputInfoP_1 @l_keyInfo)
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
+(JR/signature 'InputMappingHelpPaintable :jm_update_2 "Lorg/allbinary/game/input/GameKey;Lorg/allbinary/game/input/Input;" 'jm_update_2)
 
     
 (defn jm_get_1 [this p_keyList]
@@ -204,6 +206,7 @@
                         (do
                         (JR/invoke @l_stringBuffer :jm_append_1 (InputMappingHelpPaintable/jstatic_SEP))))))))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'InputMappingHelpPaintable :jm_get_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_get_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -243,6 +246,7 @@
                 (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))
                 (JR/invoke @l_graphics :jm_drawString_4 @l_sep (unchecked-int (unchecked-add (unchecked-int (unchecked-subtract @l_halfWidth @l_beginWidth)) @l_deltaX)) @l_y (JR/fget this :anchor))
                 (vreset! l_deltaX (unchecked-int (unchecked-add @l_deltaX (JR/aget* (JR/aget* (JR/fget (JR/fget this :updateMyFontProperties) :sepWidthArray) @l_index) @l_index2))))))))))
+(JR/signature 'InputMappingHelpPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

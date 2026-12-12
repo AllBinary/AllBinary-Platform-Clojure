@@ -51,6 +51,7 @@
 (defn jm_setMotionGestures_1 [this p_list]
   (let [ l_list (volatile! p_list)]
         (JR/fset this :list @l_list)))
+(JR/signature 'MotionGestureToMotionGestureActionAssociation :jm_setMotionGestures_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setMotionGestures_1)
 
     
 (defn jm_getCommandAction_0 [this]
@@ -61,6 +62,7 @@
 (defn jm_setMotionGestureAction_1 [this p_commandAction]
   (let [ l_commandAction (volatile! p_commandAction)]
         (JR/fset this :motionGestureAction @l_commandAction)))
+(JR/signature 'MotionGestureToMotionGestureActionAssociation :jm_setMotionGestureAction_1 "Lorg/allbinary/game/input/CompleteMotionGestureInputEvent;" 'jm_setMotionGestureAction_1)
 
     
 (defn jm_isMotionGestureArrayEquals_1 [this p_aList]
@@ -75,6 +77,7 @@
                 (do
                 (JR/jreturn false)))))
         true)))
+(JR/signature 'MotionGestureToMotionGestureActionAssociation :jm_isMotionGestureArrayEquals_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_isMotionGestureArrayEquals_1)
 
 
 

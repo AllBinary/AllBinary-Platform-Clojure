@@ -67,6 +67,7 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/aset* (JR/fget this :beginWidthArray) @l_index (JR/ishr (JR/invoke @l_font :jm_stringWidth_1 (JR/aget* (JR/fget this :inputInfo) @l_index)) 1))))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'HelpPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_setInputInfoP_1 [this p_inputInfo]
@@ -74,6 +75,7 @@
         (JR/fset this :inputInfo @l_inputInfo)
         (JR/fset this :beginWidthArray (JR/anew "INT" 1 (JR/alen (JR/fget this :inputInfo))))
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
+(JR/signature 'HelpPaintable :jm_setInputInfoP_1 "[Ljava/lang/String;" 'jm_setInputInfoP_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -86,6 +88,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke @l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :inputInfo) @l_index) (unchecked-int (unchecked-subtract @l_halfWidth (JR/aget* (JR/fget this :beginWidthArray) @l_index))) (unchecked-int (unchecked-multiply (unchecked-int (unchecked-add @l_index 3)) (JR/fget this :charHeight))) (JR/fget this :anchor))))))
+(JR/signature 'HelpPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

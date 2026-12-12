@@ -65,6 +65,7 @@
 (defn jm_createGameState_1 [this p_name]
   (let [ l_name (volatile! p_name)]
         (GameState/jnew_2 @l_name (JR/finc this :index 1 :int true))))
+(JR/signature 'GameStateFactory :jm_createGameState_1 "Ljava/lang/String;" 'jm_createGameState_1)
 
 
 

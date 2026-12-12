@@ -46,6 +46,7 @@
         (JR/invoke @l_weaponLayer :jm_initXYZ_3 @l_x @l_y @l_z)
         (JR/invoke @l_weaponLayer :jm_init_5 @l_sourceLayerInterface @l_angle @l_otherAngle @l_weaponProperties @l_scoreable)
         @l_weaponLayer))
+(JR/signature 'WeaponLayerCircularPool :jm_getInstanceWeaponLayer_8 "Lorg/allbinary/layer/AllBinaryLayer;IIIIILorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;" 'jm_getInstanceWeaponLayer_8)
 
 
 

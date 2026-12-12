@@ -58,11 +58,13 @@
             (JR/invoke this :jm_setCurrentStatePaintable_1 (JR/fget this :helpPaintableInterface)))
             (do
             (JR/invoke this :jm_setCurrentStatePaintable_1 (JR/fget this :ownershipPaintable)))))))
+(JR/signature 'BasicGameDemoPaintable :jm_setState_1 "I" 'jm_setState_1)
 
     
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/invoke this :jm_getCurrentStatePaintable_0) :jm_paint_1 @l_graphics)))
+(JR/signature 'BasicGameDemoPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_getHelpPaintableInterface_0 [this]
@@ -73,6 +75,7 @@
 (defn jm_setCurrentStatePaintable_1 [this p_currentStatePaintable]
   (let [ l_currentStatePaintable (volatile! p_currentStatePaintable)]
         (JR/fset this :currentStatePaintable @l_currentStatePaintable)))
+(JR/signature 'BasicGameDemoPaintable :jm_setCurrentStatePaintable_1 "Lorg/allbinary/graphics/paint/Paintable;" 'jm_setCurrentStatePaintable_1)
 
     
 (defn jm_getCurrentStatePaintable_0 [this]

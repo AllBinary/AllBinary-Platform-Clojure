@@ -70,8 +70,8 @@
                 (vreset! l_recordAsBytes (JR/invoke (JR/fget this :tsUtil) :jm_getRecord_2 @l_recordStore @l_id))
                 (if (some? @l_recordAsBytes)
                     (do
-                    (vreset! l_byteArrayInputStream (new java.io.ByteArrayInputStream @l_recordAsBytes))
-                    (vreset! l_inputStream (new java.io.DataInputStream @l_byteArrayInputStream))
+                    (vreset! l_byteArrayInputStream (JR/jvm-new java.io.ByteArrayInputStream @l_recordAsBytes))
+                    (vreset! l_inputStream (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStream))
                     (vreset! l_hashtable (JR/invoke @l_stdUtil :jm_createHashtable_0))
                     (vreset! l_value 0)
                     (JR/jwhile false false (> (JR/invoke @l_inputStream :jm_available_0) 0)
@@ -116,6 +116,7 @@
                 (do
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :persistanceStrings) :CLOSING_RECORDSTORE) this (JR/fget (JR/fget this :persistanceStrings) :LOAD_ALL))
                 (JR/invoke @l_recordStore :jm_closeRecordStore_0)))))))
+(JR/signature 'InputPersistance :jm_loadAll_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_loadAll_1)
 
     
 (defn jm_save_2 [this p_abeClientInformation p_hashtable]
@@ -125,8 +126,8 @@
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :persistanceStrings) :SAVING)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_hashtable))) this (JR/fget (JR/fget this :commonStrings) :SAVE))
             (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
-            (vreset! l_byteArrayOutputStream (new java.io.ByteArrayOutputStream))
-            (vreset! l_outputStream (new java.io.DataOutputStream @l_byteArrayOutputStream))
+            (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
+            (vreset! l_outputStream (JR/jvm-new java.io.DataOutputStream @l_byteArrayOutputStream))
             (vreset! l_gameActionInput nil)
             (vreset! l_list nil)
             (vreset! l_input nil)
@@ -157,6 +158,7 @@
                 (do
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :persistanceStrings) :CLOSING_RECORDSTORE) this (JR/fget (JR/fget this :commonStrings) :SAVE))
                 (JR/invoke @l_recordStore :jm_closeRecordStore_0)))))))
+(JR/signature 'InputPersistance :jm_save_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/util/ABHashtable;" 'jm_save_2)
 
 
 

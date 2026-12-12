@@ -58,6 +58,7 @@
 (defn jm_getInstance_1 [this p_vectorRotationInfo]
   (let [ l_vectorRotationInfo (volatile! p_vectorRotationInfo)]
         (JR/invoke this :jm_getInstanceFrames_4 (JR/invoke @l_vectorRotationInfo :jm_getWidth_0) (JR/invoke @l_vectorRotationInfo :jm_getHeight_0) (JR/invoke @l_vectorRotationInfo :jm_getPoints_0) (JR/invoke @l_vectorRotationInfo :jm_getTotalFrames_0))))
+(JR/signature 'VectorRotationGenerator :jm_getInstance_1 "Lorg/allbinary/vector/VectorInfo;" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceFrames_4 [this p_width p_height p_points p_frames]
@@ -83,6 +84,7 @@
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :GET_INSTANCE) @l_e)
             (JR/jreturn (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_INT_ARRAY_ARRAY_ARRAY))) :else (throw jt))))))))
+(JR/signature 'VectorRotationGenerator :jm_getInstanceFrames_4 "II[[II" 'jm_getInstanceFrames_4)
 
     
 (defn jm_getListAtAngle_4 [this p_width p_height p_pointBasicArrayList p_angle]
@@ -93,6 +95,7 @@
         (JR/invoke @l_graphicsPipe :jm_rotateToAngle_1 @l_angle)
         (JR/invoke @l_graphicsPipe :jm_translate_2 (JR/ishr @l_width 1) (JR/ishr @l_height 1))
         (JR/invoke @l_graphicsPipe :jm_getMatrix_0)))
+(JR/signature 'VectorRotationGenerator :jm_getListAtAngle_4 "IILorg/allbinary/util/BasicArrayList;Lorg/allbinary/math/Angle;" 'jm_getListAtAngle_4)
 
 
 

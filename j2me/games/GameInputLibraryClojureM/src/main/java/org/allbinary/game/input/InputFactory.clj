@@ -72,6 +72,7 @@
 (defn jm_add_2 [this p_id p_input]
   (let [ l_id (volatile! p_id) l_input (volatile! p_input)]
         (JR/aset* (JR/fget this :inputIntegerArray) @l_id @l_input)))
+(JR/signature 'InputFactory :jm_add_2 "ILorg/allbinary/game/input/Input;" 'jm_add_2)
 
     
 (defn jm_getInstanceById_1 [this p_id]
@@ -84,6 +85,7 @@
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Warning id: ") :jm_appendint_1 @l_id)) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))
             (JR/jreturn (JR/fget this :NO_INPUT))))
         (JR/aget* (JR/fget this :inputIntegerArray) @l_id))))
+(JR/signature 'InputFactory :jm_getInstanceById_1 "I" 'jm_getInstanceById_1)
 
 
 

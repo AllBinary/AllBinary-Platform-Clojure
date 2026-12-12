@@ -49,11 +49,13 @@
   (let [ l_deviceId (volatile! p_deviceId) l_playerInputId (volatile! nil)]
         (vreset! l_playerInputId (JR/invoke (JR/fget this :playerInputIdFactory) :jm_getPlayerForDevice_1 @l_deviceId))
         (JR/aget* (UpGameKeyEventHandler/jstatic_instanceArray) @l_playerInputId)))
+(JR/signature 'UpGameKeyEventHandler :jm_getInstanceForDevice_1 "I" 'jm_getInstanceForDevice_1)
 
     
 (defn jm_getInstanceForPlayer_1 [this p_playerInputId]
   (let [ l_playerInputId (volatile! p_playerInputId)]
         (JR/aget* (UpGameKeyEventHandler/jstatic_instanceArray) @l_playerInputId)))
+(JR/signature 'UpGameKeyEventHandler :jm_getInstanceForPlayer_1 "I" 'jm_getInstanceForPlayer_1)
 
     
 (defn jinit_0 [this]
@@ -80,6 +82,7 @@
         (do (vreset! l_index (unchecked-int (unchecked-subtract (JR/alen (UpGameKeyEventHandler/jstatic_instanceArray)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (JR/invoke (JR/aget* (UpGameKeyEventHandler/jstatic_instanceArray) @l_index) :jm_removeListenerSingleThreaded_1 @l_eventListenerInterface)))))
+(JR/signature 'UpGameKeyEventHandler :jm_removeListenerSingleThreaded_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListenerSingleThreaded_1)
 
     
 (defn jm_removeListener_1 [this p_eventListenerInterface]
@@ -88,6 +91,7 @@
         (do (vreset! l_index (unchecked-int (unchecked-subtract (JR/alen (UpGameKeyEventHandler/jstatic_instanceArray)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (JR/invoke (JR/aget* (UpGameKeyEventHandler/jstatic_instanceArray) @l_index) :jm_removeListener_1 @l_eventListenerInterface)))))
+(JR/signature 'UpGameKeyEventHandler :jm_removeListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListener_1)
 
 
 

@@ -61,6 +61,7 @@
         (vreset! l_functionName (JR/invoke @l_log :jm_getFunctionName_0))
         (vreset! l_exception (JR/invoke @l_log :jm_getThrowable_0))
         (JR/invoke this :jm_put_4 @l_specialMessage @l_anyType @l_functionName @l_exception)))
+(JR/signature 'LogUtil :jm_putL_1 "Lorg/allbinary/logic/communication/log/Log;" 'jm_putL_1)
 
     
 (defn jm_putF_3 [this p_specialMessage p_anyType p_functionName]
@@ -72,6 +73,7 @@
         (vreset! l_message (JR/invoke (JR/fget this :logFormatUtil) :jm_getS_3 @l_className @l_functionName @l_specialMessage))
         (JR/print* (JR/fget this :LOG_SUCCESS))
         (JR/println* @l_message)))
+(JR/signature 'LogUtil :jm_putF_3 "Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;" 'jm_putF_3)
 
     
 (defn jm_putFS_3 [this p_specialMessage p_className p_functionName]
@@ -79,6 +81,7 @@
         (vreset! l_message (JR/invoke (JR/fget this :logFormatUtil) :jm_getS_3 @l_className @l_functionName @l_specialMessage))
         (JR/print* (JR/fget this :LOG_SUCCESS))
         (JR/println* @l_message)))
+(JR/signature 'LogUtil :jm_putFS_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_putFS_3)
 
     
 (defn jm_put_4 [this p_specialMessage p_anyType p_functionName p_exception]
@@ -92,6 +95,7 @@
         (vreset! l_message (JR/invoke (JR/fget this :logFormatUtil) :jm_get_4 @l_className @l_functionName @l_specialMessage @l_exception))
         (JR/print* (JR/fget this :LOG_SUCCESS))
         (JR/println* @l_message)))
+(JR/signature 'LogUtil :jm_put_4 "Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;" 'jm_put_4)
 
 
 

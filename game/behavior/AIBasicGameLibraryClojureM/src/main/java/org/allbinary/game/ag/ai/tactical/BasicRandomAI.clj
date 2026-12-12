@@ -76,6 +76,7 @@
                             (JR/invoke this :jm_setLastKey_1 @l_key)
                             (JR/jbreak)))))))))
             (JR/invoke (JR/fget this :visitor) :jm_visit_1 this)))))
+(JR/signature 'BasicRandomAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 
 

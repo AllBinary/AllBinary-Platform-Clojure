@@ -50,10 +50,10 @@
     
 (defn jm_compare_2 [this p_recordOne p_recordTwo]
   (let [ l_recordOne (volatile! p_recordOne) l_recordTwo (volatile! p_recordTwo) l_byteArrayInputStreamOne (volatile! nil) l_inputStreamOne (volatile! nil) l_byteArrayInputStreamTwo (volatile! nil) l_inputStreamTwo (volatile! nil) l_scoreOne (volatile! nil) l_scoreTwo (volatile! nil) l_commonStrings (volatile! nil) l_e (volatile! nil)]
-        (vreset! l_byteArrayInputStreamOne (new java.io.ByteArrayInputStream @l_recordOne))
-        (vreset! l_inputStreamOne (new java.io.DataInputStream @l_byteArrayInputStreamOne))
-        (vreset! l_byteArrayInputStreamTwo (new java.io.ByteArrayInputStream @l_recordTwo))
-        (vreset! l_inputStreamTwo (new java.io.DataInputStream @l_byteArrayInputStreamTwo))
+        (vreset! l_byteArrayInputStreamOne (JR/jvm-new java.io.ByteArrayInputStream @l_recordOne))
+        (vreset! l_inputStreamOne (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStreamOne))
+        (vreset! l_byteArrayInputStreamTwo (JR/jvm-new java.io.ByteArrayInputStream @l_recordTwo))
+        (vreset! l_inputStreamTwo (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStreamTwo))
         (vreset! l_scoreOne 0)
         (vreset! l_scoreTwo 0)
         (try (do
@@ -76,6 +76,7 @@
             (JR/invoke this :jm_getHighTooLow_2 @l_scoreOne @l_scoreTwo))
             (do
             (JR/invoke this :jm_getLowTooHigh_2 @l_scoreOne @l_scoreTwo)))))
+(JR/signature 'ScoreComparator :jm_compare_2 "[B[B" 'jm_compare_2)
 
     
 (defn jm_getHighTooLow_2 [this p_scoreOne p_scoreTwo]
@@ -88,6 +89,7 @@
             (JR/sget 'RecordComparator "FOLLOWS"))
             (do
             (JR/sget 'RecordComparator "EQUIVALENT"))))))
+(JR/signature 'ScoreComparator :jm_getHighTooLow_2 "JJ" 'jm_getHighTooLow_2)
 
     
 (defn jm_getLowTooHigh_2 [this p_scoreOne p_scoreTwo]
@@ -100,6 +102,7 @@
             (JR/sget 'RecordComparator "FOLLOWS"))
             (do
             (JR/sget 'RecordComparator "EQUIVALENT"))))))
+(JR/signature 'ScoreComparator :jm_getLowTooHigh_2 "JJ" 'jm_getLowTooHigh_2)
 
 
 

@@ -61,6 +61,7 @@
 (defn jm_initKey_1 [this p_portion]
   (let [ l_portion (volatile! p_portion)]
         nil))
+(JR/signature 'BaseGameInitialization :jm_initKey_1 "I" 'jm_initKey_1)
 
     
 (defn jm_initKeyMapping_2 [this p_abeClientInformation p_portion]
@@ -70,6 +71,7 @@
             (JR/invoke (JR/invoke (JR/scall 'PlatformInputMappingFactory :jm_getInstance_0) :jm_getPersistentInputMappingInstance_0) :jm_init_1 @l_abeClientInformation)
             (JR/invoke (JR/scall 'ProgressCanvasFactory :jm_getInstance_0) :jm_addNormalPortion_2 50 "Game Keys")
             (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_remove_1 (JR/fget (JR/scall 'InputFeatureFactory :jm_getInstance_0) :INPUT_MAPPING))))))
+(JR/signature 'BaseGameInitialization :jm_initKeyMapping_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;I" 'jm_initKeyMapping_2)
 
     
 (defn jm_init_3 [this p_abeClientInformation p_commandListener p_level]
@@ -95,6 +97,7 @@
             (JR/scall 'GameFeatureImageCacheFactory :jm_init_0)
             (JR/invoke @l_progressCanvas :jm_addNormalPortion_2 @l_localPortion "Image Cache")
             (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :EARLY_RESOURCES)) :jm_init_0)))))
+(JR/signature 'BaseGameInitialization :jm_init_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Ljavax/microedition/lcdui/CommandListener;I" 'jm_init_3)
 
     
 (defn jm_resourceInitialization_1 [this p_level]
@@ -102,18 +105,19 @@
         (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
         (if (and (JR/invoke this :jm_resourceAnimationChange_0) (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0)))
             (do
-            (JR/invoke this :jm_clearResources_0)
+            (BaseGameInitialization/jm_clearResources_0 this)
             (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :EARLY_CHANGABLE_RESOURCES)) :jm_init_0)))
         (if (and (JR/invoke this :jm_resourceAnimationChange_0) (== @l_level (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL) :jm_getLevel_0)))
             (do
             (if (JR/fget this :allLoaded)
                 (do
-                (JR/invoke this :jm_clearResources_0)))
+                (BaseGameInitialization/jm_clearResources_0 this)))
             (if (== (JR/invoke (JR/invoke (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0) :jm_getList_0) :jm_size_0) 0)
                 (do
                 (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :EARLY_CHANGABLE_RESOURCES)) :jm_init_0)))
             (JR/invoke (JR/aget* (JR/fget this :resourceInitializationArray) (JR/fget this :GAME_CHANGABLE_RESOURCES)) :jm_init_0)
             (JR/fset this :allLoaded true)))))
+(JR/signature 'BaseGameInitialization :jm_resourceInitialization_1 "I" 'jm_resourceInitialization_1)
 
     
 (defn jm_resourceAnimationChange_0 [this]
@@ -141,6 +145,7 @@
 (defn jm_setGameInitialized_1 [this p_gameInitialized]
   (let [ l_gameInitialized (volatile! p_gameInitialized)]
         (JR/fset this :gameInitialized @l_gameInitialized)))
+(JR/signature 'BaseGameInitialization :jm_setGameInitialized_1 "Z" 'jm_setGameInitialized_1)
 
     
 (defn jm_isGameInitialized_0 [this]
@@ -156,6 +161,7 @@
 (defn jm_setInitialized_1 [this p_initialized]
   (let [ l_initialized (volatile! p_initialized)]
         (JR/fset this :initialized @l_initialized)))
+(JR/signature 'BaseGameInitialization :jm_setInitialized_1 "Z" 'jm_setInitialized_1)
 
     
 (defn jm_isInitialized_0 [this]

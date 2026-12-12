@@ -53,11 +53,13 @@
         (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 @l_layerInterface))
             (do
             (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterface)))))
+(JR/signature 'BasicLayerProcessor :jm_add_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_add_1)
 
     
 (defn jm_process_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED)))))
+(JR/signature 'BasicLayerProcessor :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_process_1)
 
     
 (defn jm_getList_0 [this]

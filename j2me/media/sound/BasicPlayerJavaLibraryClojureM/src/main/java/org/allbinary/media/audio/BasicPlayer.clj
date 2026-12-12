@@ -60,6 +60,7 @@
 (defn jm_getControl_1 [this p_controlType]
   (let [ l_controlType (volatile! p_controlType)]
         (NullControl/jnew_0)))
+(JR/signature 'BasicPlayer :jm_getControl_1 "Ljava/lang/String;" 'jm_getControl_1)
 
     
 (defn jm_getControls_0 [this]
@@ -73,15 +74,17 @@
 
     
 (defn jm_addPlayerListener_1 [this p_playerListener]
-  (let [ l_playerListener (volatile! p_playerListener)]
+  (locking this (let [ l_playerListener (volatile! p_playerListener)]
         (if (not (JR/invoke (JR/fget this :listenersList) :jm_contains_1 @l_playerListener))
             (do
-            (JR/invoke (JR/fget this :listenersList) :jm_add_1 @l_playerListener)))))
+            (JR/invoke (JR/fget this :listenersList) :jm_add_1 @l_playerListener))))))
+(JR/signature 'BasicPlayer :jm_addPlayerListener_1 "Ljavax/microedition/media/PlayerListener;" 'jm_addPlayerListener_1)
 
     
 (defn jm_removePlayerListener_1 [this p_playerListener]
   (let [ l_playerListener (volatile! p_playerListener)]
         (JR/invoke (JR/fget this :listenersList) :jm_remove_1 @l_playerListener)))
+(JR/signature 'BasicPlayer :jm_removePlayerListener_1 "Ljavax/microedition/media/PlayerListener;" 'jm_removePlayerListener_1)
 
     
 (defn jm_getState_0 [this]
@@ -90,8 +93,9 @@
 
     
 (defn jm_setState_1 [this p_state]
-  (let [ l_state (volatile! p_state)]
-        (JR/fset this :stateP @l_state)))
+  (locking this (let [ l_state (volatile! p_state)]
+        (JR/fset this :stateP @l_state))))
+(JR/signature 'BasicPlayer :jm_setState_1 "I" 'jm_setState_1)
 
     
 (defn jm_getDuration_0 [this]
@@ -120,8 +124,9 @@
 
     
 (defn jm_setLoopCount_1 [this p_count]
-  (let [ l_count (volatile! p_count)]
-        (JR/fset this :loopCountP @l_count)))
+  (locking this (let [ l_count (volatile! p_count)]
+        (JR/fset this :loopCountP @l_count))))
+(JR/signature 'BasicPlayer :jm_setLoopCount_1 "I" 'jm_setLoopCount_1)
 
     
 (defn jm_getLoopCount_0 [this]
@@ -130,23 +135,25 @@
 
     
 (defn jm_setMediaTime_1 [this p_now]
-  (let [ l_now (volatile! p_now)]
-        0))
+  (locking this (let [ l_now (volatile! p_now)]
+        0)))
+(JR/signature 'BasicPlayer :jm_setMediaTime_1 "J" 'jm_setMediaTime_1)
 
     
 (defn jm_start_0 [this]
-  (let []
-        (JR/invoke this :jm_setState_1 (JR/sget 'Player "STARTED"))))
+  (locking this (let []
+        (JR/invoke this :jm_setState_1 (JR/sget 'Player "STARTED")))))
 
     
 (defn jm_stop_0 [this]
-  (let []
-        (JR/invoke this :jm_setState_1 (JR/sget 'Player "PREFETCHED"))))
+  (locking this (let []
+        (JR/invoke this :jm_setState_1 (JR/sget 'Player "PREFETCHED")))))
 
     
 (defn jm_setVolume_2 [this p_leftVolume p_rightVolume]
   (let [ l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
         nil))
+(JR/signature 'BasicPlayer :jm_setVolume_2 "II" 'jm_setVolume_2)
 
 
 

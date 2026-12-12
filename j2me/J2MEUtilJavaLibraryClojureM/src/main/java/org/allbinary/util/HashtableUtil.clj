@@ -61,6 +61,7 @@
                 nil)
                 (do
                 (JR/invoke @l_hashtable :jm_put_2 @l_keyCanBeNull @l_valueCanBeNull))))))
+(JR/signature 'HashtableUtil :jm_putAll_2 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/util/ABHashtable;" 'jm_putAll_2)
 
     
 (defn jm_getKeysAsArray_1 [this p_hashtable]
@@ -71,6 +72,7 @@
         (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
             (JR/aset* @l_objectArray (JR/vinc l_index 1 :int true) (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration)))
         @l_objectArray))
+(JR/signature 'HashtableUtil :jm_getKeysAsArray_1 "Lorg/allbinary/util/ABHashtable;" 'jm_getKeysAsArray_1)
 
     
 (defn jm_getKeysAsList_1 [this p_hashtable]
@@ -80,6 +82,7 @@
         (JR/jwhile false false (JR/invoke (JR/fget this :enumerationUtil) :jm_hasMoreElements_1 @l_enumeration)
             (JR/invoke @l_list :jm_add_1 (JR/invoke (JR/fget this :enumerationUtil) :jm_nextElement_1 @l_enumeration)))
         @l_list))
+(JR/signature 'HashtableUtil :jm_getKeysAsList_1 "Lorg/allbinary/util/ABHashtable;" 'jm_getKeysAsList_1)
 
 
 

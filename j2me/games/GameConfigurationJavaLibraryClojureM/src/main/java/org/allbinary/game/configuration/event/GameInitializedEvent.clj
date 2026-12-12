@@ -46,6 +46,7 @@
   (let [ l_level (volatile! p_level)]
         (JR/fset this :level @l_level)
         (JR/fset this :resourceLoadingLevel (JR/fget (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0) :LEVEL))))
+(JR/signature 'GameInitializedEvent :jm_setLevel_1 "I" 'jm_setLevel_1)
 
     
 (defn jm_getLevel_0 [this]
@@ -57,6 +58,7 @@
   (let [ l_resourceLoadingLevel (volatile! p_resourceLoadingLevel)]
         (JR/fset this :resourceLoadingLevel @l_resourceLoadingLevel)
         (JR/fset this :level (JR/invoke (JR/fget this :resourceLoadingLevel) :jm_getLevel_0))))
+(JR/signature 'GameInitializedEvent :jm_setResourceLoadingLevel_1 "Lorg/allbinary/game/resource/ResourceLoadingLevel;" 'jm_setResourceLoadingLevel_1)
 
     
 (defn jm_getResourceLoadingLevel_0 [this]

@@ -56,6 +56,7 @@
 (defn jm_processAI_1 [this p_layerManager]
   (let [ l_layerManager (volatile! p_layerManager)]
         nil))
+(JR/signature 'ArtificialIntelligence :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
     
 (defn jm_getId_0 [this]

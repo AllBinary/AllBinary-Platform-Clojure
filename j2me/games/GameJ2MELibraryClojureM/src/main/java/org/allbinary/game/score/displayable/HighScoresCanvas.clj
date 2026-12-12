@@ -60,15 +60,15 @@
         (JR/fset this :highScoresCanvasInputProcessor (JR/invoke @l_highScoresCanvasInputProcessorFactoryInterface :jm_getInstance_1 this))
         (JR/fset this :gameInfo @l_gameInfo)
         (JR/invoke (JR/fget this :waitPaintable) :jm_setBasicColorP_1 (JR/invoke @l_allBinaryGameLayerManager :jm_getForegroundBasicColor_0))
-        (JR/invoke (JR/invoke this :jm_getHighScoresPaintable_0) :jm_setBasicColorP_1 (JR/invoke @l_allBinaryGameLayerManager :jm_getForegroundBasicColor_0))
+        (JR/invoke (HighScoresCanvas/jm_getHighScoresPaintable_0 this) :jm_setBasicColorP_1 (JR/invoke @l_allBinaryGameLayerManager :jm_getForegroundBasicColor_0))
         (JR/fset this :colorFillPaintable (JR/invoke (JR/scall 'ColorFillPaintableFactory :jm_getInstance_0) :jm_getInstance_2 (JR/invoke @l_allBinaryGameLayerManager :jm_getBackgroundBasicColor_0) false))
         (if (== (JR/alen (JR/invoke (JR/fget this :highScoresHelper) :jm_getHighScoresArray_0)) (JR/alen (JR/fget (JR/scall 'NoHighScoresFactory :jm_getInstance_0) :NO_HIGH_SCORES)))
             (do
-            (JR/invoke this :jm_setPaintable_1 (JR/fget this :waitPaintable)))
+            (HighScoresCanvas/jm_setPaintable_1 this (JR/fget this :waitPaintable)))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Show HighScores that are already loaded" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
             (JR/invoke this :jm_updateCommand_1 (JR/fget this :currentCommand))
-            (JR/invoke this :jm_setPaintable_1 (JR/invoke this :jm_getHighScoresPaintable_0))))
+            (HighScoresCanvas/jm_setPaintable_1 this (HighScoresCanvas/jm_getHighScoresPaintable_0 this))))
         (JR/invoke (JR/scall 'SecondaryThreadPool :jm_getInstance_0) :jm_runTask_1 (HighScoreRunnable/jnew_1 this)))
   this)
 
@@ -81,6 +81,7 @@
         (JR/invoke this :jm_removeAllCommands_0)
         (JR/invoke this :jm_addCommand_1 (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :CLOSE_AND_SHOW_GAME_CANVAS))
         (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+(JR/signature 'HighScoresCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_open_0 [this]
@@ -104,6 +105,7 @@
             (JR/invoke (JR/fget this :highScoresCanvasInputProcessor) :jm_paint_1 @l_graphics)))
         (JR/invoke-super 'GameCommandCanvas this :jm_paint_1 @l_graphics)
         (JR/fset this :hasPainted true)))
+(JR/signature 'HighScoresCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_executeUpdate_0 [this]
@@ -130,10 +132,11 @@
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this "setHighScoresArray")))
             (JR/invoke (JR/fget this :highScoresHelper) :jm_setHighScoresArray_1 @l_highScoresArray)
             (JR/invoke this :jm_updateCommand_1 (JR/fget this :currentCommand))
-            (JR/invoke this :jm_setPaintable_1 (JR/invoke this :jm_getHighScoresPaintable_0)))
+            (HighScoresCanvas/jm_setPaintable_1 this (HighScoresCanvas/jm_getHighScoresPaintable_0 this)))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :UPDATE) @l_e)) :else (throw jt)))))))
+(JR/signature 'HighScoresCanvas :jm_setHighScoresArray_1 "[Lorg/allbinary/game/score/HighScores;" 'jm_setHighScoresArray_1)
 
     
 (defn jm_updateCommand_1 [this p_command]
@@ -150,9 +153,9 @@
                 (vreset! l_nextIndex 0)))
             (if (> (JR/alen @l_highScoresArray) 0)
                 (do
-                (JR/invoke (JR/invoke this :jm_getHighScoresPaintable_0) :jm_setHighScores_1 (JR/aget* @l_highScoresArray @l_index)))
+                (JR/invoke (HighScoresCanvas/jm_getHighScoresPaintable_0 this) :jm_setHighScores_1 (JR/aget* @l_highScoresArray @l_index)))
                 (do
-                (JR/invoke (JR/invoke this :jm_getHighScoresPaintable_0) :jm_setHighScores_1 (JR/scall 'NullHighScoresSingletonFactory :jm_getInstance_0))))
+                (JR/invoke (HighScoresCanvas/jm_getHighScoresPaintable_0 this) :jm_setHighScores_1 (JR/scall 'NullHighScoresSingletonFactory :jm_getInstance_0))))
             (if (not (== @l_index @l_nextIndex))
                 (do
                 (JR/invoke this :jm_removeAllCommands_0)
@@ -163,6 +166,7 @@
         (JR/invoke-super 'GameCommandCanvas this :jm_initMenu_0)
         (JR/invoke this :jm_open_0)
         (JR/invoke (JR/fget this :repaintBehavior) :jm_onChangeRepaint_1 this)))
+(JR/signature 'HighScoresCanvas :jm_updateCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_updateCommand_1)
 
     
 (defn jm_getGameInfo_0 [this]
@@ -174,6 +178,7 @@
   (let [ l_paintable (volatile! p_paintable)]
         (JR/fset this :paintable @l_paintable)
         (JR/invoke (JR/fget this :repaintBehavior) :jm_onChangeRepaint_1 this)))
+(JR/signature 'HighScoresCanvas :jm_setPaintable_1 "Lorg/allbinary/graphics/paint/Paintable;" 'jm_setPaintable_1)
 
 
 

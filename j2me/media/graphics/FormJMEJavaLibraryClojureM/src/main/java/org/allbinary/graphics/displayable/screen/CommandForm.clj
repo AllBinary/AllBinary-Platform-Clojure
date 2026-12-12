@@ -67,6 +67,7 @@
 (defn jm_initCommands_1 [this p_cmdListener]
   (let [ l_cmdListener (volatile! p_cmdListener)]
         nil))
+(JR/signature 'CommandForm :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_open_0 [this]
@@ -93,6 +94,7 @@
   (let [ l_command (volatile! p_command)]
         (JR/invoke (JR/fget this :commandStack) :jm_push_1 @l_command)
         (JR/invoke-super 'Form this :jm_addCommand_1 @l_command)))
+(JR/signature 'CommandForm :jm_addCommand_1 "Ljavax/microedition/lcdui/Command;" 'jm_addCommand_1)
 
     
 (defn jm_removeAllCommands_0 [this]

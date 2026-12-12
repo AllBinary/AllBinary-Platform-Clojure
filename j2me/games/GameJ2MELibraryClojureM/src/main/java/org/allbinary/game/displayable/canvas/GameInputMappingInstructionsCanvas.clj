@@ -67,6 +67,7 @@
         (JR/invoke this :jm_removeAllCommands_0)
         (JR/invoke this :jm_addCommand_1 (GameInputMappingInstructionsCanvas/jstatic_CLOSE))
         (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+(JR/signature 'GameInputMappingInstructionsCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -79,6 +80,7 @@
         (JR/invoke @l_graphics :jm_drawString_4 (JR/fget this :TITLE) (unchecked-int (unchecked-subtract @l_halfWidth @l_beginWidth)) (JR/fget this :fontHeight) (JR/fget this :anchor))
         (JR/invoke (JR/fget this :drawStringUtil) :jm_drawCenterStrings_6 @l_graphics (JR/fget this :instructions) (JR/invoke (JR/fget this :displayInfo) :jm_getLastWidth_0) (JR/fget this :fontHeight) @l_halfWidth (* 3 (JR/fget this :fontHeight)))
         (JR/invoke-super 'GameCommandCanvas this :jm_paint_1 @l_graphics)))
+(JR/signature 'GameInputMappingInstructionsCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

@@ -50,6 +50,7 @@
   (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_angle (volatile! p_angle) l_otherAngle (volatile! p_otherAngle) l_weaponProperties (volatile! p_weaponProperties) l_scoreableInterface (volatile! p_scoreableInterface) l_weaponLayer (volatile! nil)]
         (vreset! l_weaponLayer (JR/invoke (JR/fget this :weaponLayerCircularStaticPool) :jm_getInstanceWeaponLayer_8 (JR/invoke this :jm_getOwnerLayerInterface_0) (JR/invoke (JR/fget this :relativeRelationship) :jm_getX_0) (JR/invoke (JR/fget this :relativeRelationship) :jm_getY_0) (JR/invoke (JR/fget this :relativeRelationship) :jm_getZ_0) @l_angle @l_otherAngle @l_weaponProperties @l_scoreableInterface))
         (JR/invoke @l_allbinaryLayerManager :jm_append_1 @l_weaponLayer)))
+(JR/signature 'BasicProjectileWeaponPart :jm_processScore_5 "Lorg/allbinary/layer/AllBinaryLayerManager;SSLorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;" 'jm_processScore_5)
 
 
 

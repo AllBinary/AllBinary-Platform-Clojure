@@ -45,6 +45,7 @@
 (defn jm_contains_1 [this p_layerInterface]
   (let [ l_layerInterface (volatile! p_layerInterface)]
         (JR/invoke (JR/fget this :list) :jm_contains_1 @l_layerInterface)))
+(JR/signature 'LayerManager :jm_contains_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_contains_1)
 
     
 (defn jm_update_1 [this p_layerInterface]
@@ -62,6 +63,7 @@
                     (JR/invoke (JR/fget this :list) :jm_addAt_2 @l_index @l_layerInterface)
                     (JR/jreturn)))))
             (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterface))))))
+(JR/signature 'LayerManager :jm_update_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_update_1)
 
     
 (defn jm_insert_1 [this p_layerInterface]
@@ -76,18 +78,21 @@
                 (JR/invoke this :jm_appendAt_2 @l_layerInterface @l_index)
                 (JR/jreturn)))))
         (JR/invoke this :jm_append_1 @l_layerInterface))))
+(JR/signature 'LayerManager :jm_insert_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_insert_1)
 
     
 (defn jm_append_1 [this p_layerInterface]
   (let [ l_layerInterface (volatile! p_layerInterface)]
         (JR/invoke (JR/fget this :layerManagerLogging) :jm_append_1 @l_layerInterface)
         (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterface)))
+(JR/signature 'LayerManager :jm_append_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_append_1)
 
     
 (defn jm_appendAt_2 [this p_layerInterface p_index]
   (let [ l_layerInterface (volatile! p_layerInterface) l_index (volatile! p_index)]
         (JR/invoke (JR/fget this :layerManagerLogging) :jm_appendAt_2 @l_layerInterface @l_index)
         (JR/invoke (JR/fget this :list) :jm_addAt_2 @l_index @l_layerInterface)))
+(JR/signature 'LayerManager :jm_appendAt_2 "Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_appendAt_2)
 
     
 (defn jm_remove_1 [this p_layerInterface]
@@ -96,11 +101,13 @@
             (JR/invoke (JR/fget this :layerManagerLogging) :jm_remove_1 @l_layerInterface)
             (vreset! l_result (JR/invoke (JR/fget this :list) :jm_remove_1 @l_layerInterface))
             (JR/invoke (JR/fget this :layerManagerLogging) :jm_removeResult_3 this @l_layerInterface @l_result))))
+(JR/signature 'LayerManager :jm_remove_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_remove_1)
 
     
 (defn jm_getLayerAt_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         (JR/aget* (JR/fget (JR/fget this :list) :objectArray) @l_index)))
+(JR/signature 'LayerManager :jm_getLayerAt_1 "I" 'jm_getLayerAt_1)
 
     
 (defn jm_getSize_0 [this]
@@ -127,6 +134,7 @@
                 (if (and (some? @l_comp) (JR/invoke @l_comp :jm_isVisible_0))
                     (do
                     (JR/invoke @l_comp :jm_paint_1 @l_g))))))))
+(JR/signature 'LayerManager :jm_paint_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paint_3)
 
 
 

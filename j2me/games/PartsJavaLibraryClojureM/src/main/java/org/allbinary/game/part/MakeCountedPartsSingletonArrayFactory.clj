@@ -76,6 +76,7 @@
             (JR/jfor false false (< @l_index @l_newSize) (do (JR/vinc l_index 1 :int false))
             (JR/aset* @l_newPartInterfaceArray @l_index (JR/invoke (JR/fget this :list) :jm_get_1 @l_index))))
         @l_newPartInterfaceArray))
+(JR/signature 'MakeCountedPartsSingletonArrayFactory :jm_getUpdated_1 "[Lorg/allbinary/game/part/PartInterface;" 'jm_getUpdated_1)
 
 
 

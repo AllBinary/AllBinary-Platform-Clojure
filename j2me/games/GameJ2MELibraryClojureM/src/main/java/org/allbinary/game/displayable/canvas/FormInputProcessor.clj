@@ -65,6 +65,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ADD_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'FormInputProcessor :jm_keyPressedByDevice_2 "II" 'jm_keyPressedByDevice_2)
 
     
 (defn jm_keyReleasedByDevice_3 [this p_canvas p_keyCode p_deviceId]
@@ -82,6 +83,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :gameInputStrings) :ADD_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'FormInputProcessor :jm_keyReleasedByDevice_3 "Ljavax/microedition/lcdui/Canvas;II" 'jm_keyReleasedByDevice_3)
 
 
 

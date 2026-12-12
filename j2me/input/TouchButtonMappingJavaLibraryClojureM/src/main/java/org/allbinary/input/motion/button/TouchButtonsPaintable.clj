@@ -60,6 +60,7 @@
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_touchButton (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (JR/invoke @l_touchButton :jm_paintHint_1 @l_graphics)))))
+(JR/signature 'TouchButtonsPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

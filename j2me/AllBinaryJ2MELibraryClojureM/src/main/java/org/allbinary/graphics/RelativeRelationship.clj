@@ -74,6 +74,7 @@
 (defn jm_setTypesAllowedList_1 [this p_typesAllowedList]
   (let [ l_typesAllowedList (volatile! p_typesAllowedList)]
         (JR/fset this :typesAllowedList @l_typesAllowedList)))
+(JR/signature 'RelativeRelationship :jm_setTypesAllowedList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setTypesAllowedList_1)
 
 
 

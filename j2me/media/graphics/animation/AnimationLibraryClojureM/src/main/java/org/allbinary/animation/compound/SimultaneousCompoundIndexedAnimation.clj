@@ -48,6 +48,7 @@
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (vreset! l_indexedAnimation (JR/aget* (JR/fget this :animationInterfaceArray) @l_index))
             (JR/invoke @l_indexedAnimation :jm_setFrame_1 @l_frameIndex)))))
+(JR/signature 'SimultaneousCompoundIndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_getFrame_0 [this]
@@ -74,6 +75,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'SimultaneousCompoundIndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]
@@ -94,6 +96,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintXY_3 @l_graphics @l_x @l_y)))))
+(JR/signature 'SimultaneousCompoundIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paintThreedXYZ_4 [this p_graphics p_x p_y p_z]
@@ -102,6 +105,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke (JR/aget* (JR/fget this :animationInterfaceArray) @l_index) :jm_paintThreedXYZ_4 @l_graphics @l_x @l_y @l_z)))))
+(JR/signature 'SimultaneousCompoundIndexedAnimation :jm_paintThreedXYZ_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintThreedXYZ_4)
 
     
 (defn jm_getAnimationInterfaceArray_0 [this]
@@ -112,6 +116,7 @@
 (defn jm_setAnimationInterfaceArray_1 [this p_animationInterfaceArray]
   (let [ l_animationInterfaceArray (volatile! p_animationInterfaceArray)]
         (JR/fset this :animationInterfaceArray @l_animationInterfaceArray)))
+(JR/signature 'SimultaneousCompoundIndexedAnimation :jm_setAnimationInterfaceArray_1 "[Lorg/allbinary/animation/Animation;" 'jm_setAnimationInterfaceArray_1)
 
 
 

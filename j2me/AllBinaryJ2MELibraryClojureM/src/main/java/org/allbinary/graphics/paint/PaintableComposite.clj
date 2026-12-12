@@ -46,6 +46,7 @@
         (do (vreset! l_index (unchecked-int (unchecked-subtract (JR/alen (JR/fget this :paintableArray)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (JR/invoke (JR/aget* (JR/fget this :paintableArray) @l_index) :jm_paint_1 @l_graphics)))))
+(JR/signature 'PaintableComposite :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
@@ -53,6 +54,7 @@
         (do (vreset! l_index (unchecked-int (unchecked-subtract (JR/alen (JR/fget this :paintableArray)) 1)))
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (JR/invoke (JR/aget* (JR/fget this :paintableArray) @l_index) :jm_paintThreed_1 @l_graphics)))))
+(JR/signature 'PaintableComposite :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
 
 

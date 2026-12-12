@@ -90,18 +90,21 @@
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Child Displayable is already set for: ") :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_displayable))) this (JR/fget this :SET_DISPLAYABLE))
                 (JR/jreturn)))))
         (JR/invoke this :jm_setDisplayable_1 @l_displayable))))
+(JR/signature 'CurrentDisplayableFactory :jm_setMyCanvas_1 "Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_setMyCanvas_1)
 
     
 (defn jm_setDisplayable_1 [this p_displayable]
   (let [ l_displayable (volatile! p_displayable)]
         (JR/fset this :displayable @l_displayable)
         (JR/invoke this :jm_setOpenGlReadydisplayable_1 @l_displayable)))
+(JR/signature 'CurrentDisplayableFactory :jm_setDisplayable_1 "Ljavax/microedition/lcdui/Displayable;" 'jm_setDisplayable_1)
 
     
 (defn jm_setOpenGlReadydisplayable_1 [this p_openGlReadydisplayable]
   (let [ l_openGlReadydisplayable (volatile! p_openGlReadydisplayable)]
         (JR/fset this :openGlReadydisplayable @l_openGlReadydisplayable)
-        (JR/invoke this :jm_update_0)))
+        (CurrentDisplayableFactory/jm_update_0 this)))
+(JR/signature 'CurrentDisplayableFactory :jm_setOpenGlReadydisplayable_1 "Ljavax/microedition/lcdui/Displayable;" 'jm_setOpenGlReadydisplayable_1)
 
     
 (defn jm_getOpenGlReadydisplayable_0 [this]
@@ -115,9 +118,10 @@
         (JR/fset this :runnable @l_runnable)
         (if (not (JR/eq (JR/fget this :usedRunnable) (JR/fget this :runnable)))
             (do
-            (JR/invoke this :jm_update_0))
+            (CurrentDisplayableFactory/jm_update_0 this))
             (do
             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :RUNNABLE_WAS_ALREADY_IN_USE)) :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_runnable))) this (JR/fget this :SET_RUNNABLE))))))
+(JR/signature 'CurrentDisplayableFactory :jm_setRunnable_1 "Lorg/allbinary/game/displayable/canvas/GameRunnable;" 'jm_setRunnable_1)
 
     
 (defn jm_clearRunnable_0 [this]
@@ -164,6 +168,7 @@
   (let [ l_usedRunnable (volatile! p_usedRunnable)]
         (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :RUNNABLE)) :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 (JR/fget this :runnable))) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :COLON_SEP)) :jm_append_1 (JR/invoke (JR/fget this :stringUtil) :jm_toString_1 @l_usedRunnable))) this (JR/fget this :SET_USED_RUNNABLE))
         (JR/fset this :usedRunnable @l_usedRunnable)))
+(JR/signature 'CurrentDisplayableFactory :jm_setUsedRunnable_1 "Lorg/allbinary/game/displayable/canvas/GameRunnable;" 'jm_setUsedRunnable_1)
 
 
 

@@ -73,6 +73,7 @@
             (do
             (vreset! l_basicColor (JR/fget (JR/fget this :basicColorFactory) :ORANGE))))))))))
         @l_basicColor))
+(JR/signature 'ColorTemperatureUtil :jm_getBasicColor_1 "I" 'jm_getBasicColor_1)
 
 
 

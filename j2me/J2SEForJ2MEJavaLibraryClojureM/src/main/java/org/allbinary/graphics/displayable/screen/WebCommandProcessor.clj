@@ -57,11 +57,12 @@
         (try (do
             (if (and (java.awt.Desktop/isDesktopSupported) (JR/invoke (java.awt.Desktop/getDesktop) :jm_isSupported_1 java.awt.Desktop$Action/BROWSE))
                 (do
-                (JR/invoke (java.awt.Desktop/getDesktop) :jm_browse_1 (new java.net.URI (JR/invoke (JR/fget this :list) :jm_removeAt_1 0))))))
+                (JR/invoke (java.awt.Desktop/getDesktop) :jm_browse_1 (JR/jvm-new java.net.URI (JR/invoke (JR/fget this :list) :jm_removeAt_1 0))))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :PROCESS) @l_e)) :else (throw jt)))))))
+(JR/signature 'WebCommandProcessor :jm_process_3 "Ljavax/microedition/lcdui/CommandListener;Ljavax/microedition/lcdui/Command;Ljavax/microedition/lcdui/Canvas;" 'jm_process_3)
 
 
 

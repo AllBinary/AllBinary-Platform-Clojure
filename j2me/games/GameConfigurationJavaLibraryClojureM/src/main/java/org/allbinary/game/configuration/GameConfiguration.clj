@@ -68,6 +68,7 @@
             (vreset! l_oldValue (JR/fget this :value))
             (JR/fset this :value @l_value)
             (JR/invoke (JR/scall 'GameFeatureEventHandler :jm_getInstance_0) :jm_fireEvent_1 (GameFeatureEvent/jnew_2 this (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :name)) :jm_append_1 " value: from: ") :jm_appendint_1 (JR/i32 (JR/invoke @l_oldValue :jm_intValue_0))) :jm_append_1 " to ") :jm_appendint_1 (JR/i32 (JR/invoke (JR/fget this :value) :jm_intValue_0))))))))))
+(JR/signature 'GameConfiguration :jm_setValue_1 "Ljava/lang/Integer;" 'jm_setValue_1)
 
     
 (defn jm_getValue_0 [this]
@@ -78,6 +79,7 @@
 (defn jm_setMaxValue_1 [this p_maxValue]
   (let [ l_maxValue (volatile! p_maxValue)]
         (JR/fset this :maxValue @l_maxValue)))
+(JR/signature 'GameConfiguration :jm_setMaxValue_1 "Ljava/lang/Integer;" 'jm_setMaxValue_1)
 
     
 (defn jm_getMaxValue_0 [this]
@@ -88,6 +90,7 @@
 (defn jm_setMinValue_1 [this p_minValue]
   (let [ l_minValue (volatile! p_minValue)]
         (JR/fset this :minValue @l_minValue)))
+(JR/signature 'GameConfiguration :jm_setMinValue_1 "Ljava/lang/Integer;" 'jm_setMinValue_1)
 
     
 (defn jm_getMinValue_0 [this]
@@ -98,6 +101,7 @@
 (defn jm_setName_1 [this p_name]
   (let [ l_name (volatile! p_name)]
         (JR/fset this :name @l_name)))
+(JR/signature 'GameConfiguration :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_getName_0 [this]
@@ -108,6 +112,7 @@
 (defn jm_setDefaultValue_1 [this p_defaultValue]
   (let [ l_defaultValue (volatile! p_defaultValue)]
         (JR/fset this :defaultValue @l_defaultValue)))
+(JR/signature 'GameConfiguration :jm_setDefaultValue_1 "Ljava/lang/Integer;" 'jm_setDefaultValue_1)
 
     
 (defn jm_getDefaultValue_0 [this]
@@ -141,6 +146,7 @@
 (defn jm_setModifiable_1 [this p_modifiable]
   (let [ l_modifiable (volatile! p_modifiable)]
         (JR/fset this :modifiable @l_modifiable)))
+(JR/signature 'GameConfiguration :jm_setModifiable_1 "Ljava/lang/Boolean;" 'jm_setModifiable_1)
 
     
 (defn jm_isModifiable_0 [this]

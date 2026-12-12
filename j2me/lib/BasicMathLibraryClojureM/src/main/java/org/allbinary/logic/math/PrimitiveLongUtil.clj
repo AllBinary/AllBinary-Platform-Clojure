@@ -46,7 +46,7 @@
             (do
             (vreset! l_logUtil (JR/scall 'LogUtil :jm_getInstance_0))
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
-            (JR/invoke @l_logUtil :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) @l_primitiveLongUtil (JR/fget @l_commonStrings :CONSTRUCTOR) (new java.lang.Exception "Max must be power of 10"))))
+            (JR/invoke @l_logUtil :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) @l_primitiveLongUtil (JR/fget @l_commonStrings :CONSTRUCTOR) (JR/jvm-new java.lang.Exception "Max must be power of 10"))))
         @l_primitiveLongUtil))
 
     
@@ -67,11 +67,11 @@
   (let [ l_value (volatile! p_value) l_index (volatile! nil) l_div (volatile! nil) l_lastValue (volatile! nil) l_digit (volatile! nil)](JR/method
         (if (< @l_value 10)
             (do
-            (JR/invoke this :jm_setCurrentTotalDigits_1 1)
+            (PrimitiveLongUtil/jm_setCurrentTotalDigits_1 this 1)
             (JR/jreturn (JR/aget* (JR/fget (JR/fget this :primitiveLongSingleton) :NUMBER_CHAR_ARRAYS) @l_value))))
         (if (> @l_value (JR/fget this :maxValue))
             (do
-            (JR/invoke this :jm_setCurrentTotalDigits_1 3)
+            (PrimitiveLongUtil/jm_setCurrentTotalDigits_1 this 3)
             (JR/jreturn (JR/fget (JR/fget this :primitiveLongSingleton) :UNK))))
         (vreset! l_index 0)
         (vreset! l_div (JR/fget this :powerOfTen))
@@ -87,13 +87,15 @@
                     (JR/aset* (JR/fget this :charArray) (JR/vinc l_index 1 :int true) (JR/aget* (JR/fget (JR/fget this :primitiveLongSingleton) :NUMBER_CHAR_ARRAY) @l_digit))))
                 (vreset! l_lastValue (unchecked-int (unchecked-add @l_lastValue (unchecked-int (unchecked-multiply @l_digit @l_div)))))))
             (vreset! l_div (JR/idiv @l_div 10)))
-        (JR/invoke this :jm_setCurrentTotalDigits_1 @l_index)
+        (PrimitiveLongUtil/jm_setCurrentTotalDigits_1 this @l_index)
         (JR/fget this :charArray))))
+(JR/signature 'PrimitiveLongUtil :jm_getCharArray_1 "I" 'jm_getCharArray_1)
 
     
 (defn jm_setCurrentTotalDigits_1 [this p_currentTotalDigits]
   (let [ l_currentTotalDigits (volatile! p_currentTotalDigits)]
         (JR/fset this :currentTotalDigits @l_currentTotalDigits)))
+(JR/signature 'PrimitiveLongUtil :jm_setCurrentTotalDigits_1 "I" 'jm_setCurrentTotalDigits_1)
 
     
 (defn jm_getCurrentTotalDigits_0 [this]

@@ -74,6 +74,7 @@
                 (do
                 (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))))))
         (JR/invoke @l_list :jm_clear_0)))
+(JR/signature 'DestroyedLayerProcessor :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_process_1)
 
 
 

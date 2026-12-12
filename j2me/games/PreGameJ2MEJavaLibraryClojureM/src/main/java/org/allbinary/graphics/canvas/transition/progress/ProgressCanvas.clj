@@ -86,21 +86,25 @@
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
         (JR/invoke (JR/fget this :gauge) :jm_setHeight_1 (unchecked-int (unchecked-add (JR/invoke @l_font :jm_getHeight_0) 2)))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'ProgressCanvas :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_init_1 [this p_gameMidlet]
   (let [ l_gameMidlet (volatile! p_gameMidlet)]
         (JR/fset this :allbinaryMidlet @l_gameMidlet)))
+(JR/signature 'ProgressCanvas :jm_init_1 "Lorg/allbinary/midlet/AllBinaryMidlet;" 'jm_init_1)
 
     
 (defn jm_update_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'ProgressCanvas :jm_update_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_update_1)
 
     
 (defn jm_initCommands_1 [this p_cmdListener]
   (let [ l_cmdListener (volatile! p_cmdListener)]
         nil))
+(JR/signature 'ProgressCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_getMaxValue_0 [this]
@@ -131,6 +135,7 @@
         (JR/invoke this :jm_setValue_1 0)
         (JR/fset this :inGameProcessor (JR/scall 'Processor :jm_getInstance_0))
         (JR/fset this :paintable (JR/fget this :GAUGE_PAINTABLE))))
+(JR/signature 'ProgressCanvas :jm_startBackground_1 "Z" 'jm_startBackground_1)
 
     
 (defn jm_endActual_0 [this]
@@ -149,7 +154,7 @@
 (defn jm_end_0 [this]
   (let []
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :END_METHOD_NAME))
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/invoke this :jm_getMaxValue_0))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (ProgressCanvas/jm_getMaxValue_0 this))
         (JR/invoke this :jm_endActual_0)
         (JR/fset this :paintable (JR/scall 'NullPaintable :jm_getInstance_0))))
 
@@ -157,7 +162,7 @@
 (defn jm_endFromInitialLazyLoadingComplete_0 [this]
   (let []
         (JR/invoke (JR/fget this :progressEndListener) :jm_onEndEvent_0)
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/invoke this :jm_getMaxValue_0))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (ProgressCanvas/jm_getMaxValue_0 this))
         (JR/fset this :inGameProcessor (JR/fget this :IN_GAME_PROCESSOR))))
 
     
@@ -177,14 +182,16 @@
 (defn jm_addEarlyPortion_3 [this p_value p_text p_index]
   (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index)]
         (JR/invoke this :jm_setText_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_text) :jm_append_1 (JR/to-string-of (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 @l_index)))))
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (ProgressCanvas/jm_getMaxValue_0 this)) (JR/f32 @l_value))))))
+(JR/signature 'ProgressCanvas :jm_addEarlyPortion_3 "ILjava/lang/String;I" 'jm_addEarlyPortion_3)
 
     
 (defn jm_addPortion_3 [this p_value p_text p_index]
   (let [ l_value (volatile! p_value) l_text (volatile! p_text) l_index (volatile! p_index)]
         (JR/invoke this :jm_setText_1 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_text) :jm_append_1 (JR/to-string-of (JR/invoke (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0) :jm_getAt_1 @l_index)))))
         (JR/scall 'PreLogUtil :jm_put_3 (JR/fget this :text) this (JR/fget this :ADD_PORTION))
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (ProgressCanvas/jm_getMaxValue_0 this)) (JR/f32 @l_value))))))
+(JR/signature 'ProgressCanvas :jm_addPortion_3 "ILjava/lang/String;I" 'jm_addPortion_3)
 
     
 (defn jm_addNormalPortion_2 [this p_value p_text]
@@ -193,18 +200,21 @@
             (do
             (JR/scall 'PreLogUtil :jm_put_3 @l_text this (JR/fget this :ADD_PORTION))))
         (JR/invoke this :jm_setText_1 @l_text)
-        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (JR/invoke this :jm_getMaxValue_0)) (JR/f32 @l_value))))))
+        (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/add (JR/invoke (JR/fget this :gauge) :jm_getValue_0) (/ (double (ProgressCanvas/jm_getMaxValue_0 this)) (JR/f32 @l_value))))))
+(JR/signature 'ProgressCanvas :jm_addNormalPortion_2 "ILjava/lang/String;" 'jm_addNormalPortion_2)
 
     
 (defn jm_setValue_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :value (JR/f32 @l_value))
         (JR/invoke (JR/fget this :gauge) :jm_setValue_1 (JR/f32 @l_value))))
+(JR/signature 'ProgressCanvas :jm_setValue_1 "I" 'jm_setValue_1)
 
     
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :paintable) :jm_paint_1 @l_graphics)))
+(JR/signature 'ProgressCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paint2_1 [this p_graphics]
@@ -214,11 +224,13 @@
         (JR/invoke @l_graphics :jm_fillRect_4 0 0 (JR/invoke (JR/fget this :displayInfo) :jm_getLastWidth_0) (JR/invoke (JR/fget this :displayInfo) :jm_getLastHeight_0))
         (JR/invoke (JR/fget this :gauge) :jm_paintXY_3 @l_graphics 0 0)
         (JR/fset this :hasPainted true)))
+(JR/signature 'ProgressCanvas :jm_paint2_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint2_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'ProgressCanvas :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     
 (defn jm_getValue_0 [this]
@@ -229,6 +241,7 @@
 (defn jm_setText_1 [this p_text]
   (let [ l_text (volatile! p_text)]
         (JR/fset this :text @l_text)))
+(JR/signature 'ProgressCanvas :jm_setText_1 "Ljava/lang/String;" 'jm_setText_1)
 
     
 (defn jm_getText_0 [this]
@@ -239,6 +252,7 @@
 (defn jm_setBackground_1 [this p_background]
   (let [ l_background (volatile! p_background)]
         (JR/fset this :background @l_background)))
+(JR/signature 'ProgressCanvas :jm_setBackground_1 "Z" 'jm_setBackground_1)
 
     
 (defn jm_isBackground_0 [this]

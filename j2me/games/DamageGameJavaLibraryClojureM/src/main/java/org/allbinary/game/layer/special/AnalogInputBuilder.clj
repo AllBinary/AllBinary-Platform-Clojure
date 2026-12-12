@@ -54,6 +54,7 @@
         (JR/aset* @l_inputProcessorArray (JR/sget 'Canvas "LEFT") (SpecialLeftGameInputProcessor/jnew_1 @l_collidableDestroyableDamageableLayer))
         (JR/aset* @l_inputProcessorArray (JR/sget 'Canvas "KEY_NUM0") (Special1GameInputProcessor/jnew_1 @l_collidableDestroyableDamageableLayer))
         (JR/aset* @l_inputProcessorArray (JR/sget 'Canvas "KEY_NUM5") (Special3GameInputProcessor/jnew_1 @l_collidableDestroyableDamageableLayer))))
+(JR/signature 'AnalogInputBuilder :jm_disable_2 "[Lorg/allbinary/game/input/GameInputProcessor;Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;" 'jm_disable_2)
 
     
 (defn jm_enable_2 [this p_inputProcessorArray p_collidableDestroyableDamageableLayer]
@@ -64,6 +65,7 @@
         (JR/aset* @l_inputProcessorArray (JR/sget 'Canvas "LEFT") (SpecialAnalogLeftGameInputProcessor/jnew_1 @l_collidableDestroyableDamageableLayer))
         (JR/aset* @l_inputProcessorArray (JR/sget 'Canvas "KEY_NUM0") (SpecialAnalogLeftTriggerGameInputProcessor/jnew_1 @l_collidableDestroyableDamageableLayer))
         (JR/aset* @l_inputProcessorArray (JR/sget 'Canvas "KEY_NUM5") (SpecialAnalogRightTriggerGameInputProcessor/jnew_1 @l_collidableDestroyableDamageableLayer))))
+(JR/signature 'AnalogInputBuilder :jm_enable_2 "[Lorg/allbinary/game/input/GameInputProcessor;Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;" 'jm_enable_2)
 
 
 

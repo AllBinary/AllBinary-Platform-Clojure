@@ -51,6 +51,7 @@
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget @l_commonStrings :START) this "setHighScoresArray")))
         (JR/fset this :highScoresArrayP @l_highScoresArrayP)))
+(JR/signature 'HighScoresHelperBase :jm_setHighScoresArray_1 "[Lorg/allbinary/game/score/HighScores;" 'jm_setHighScoresArray_1)
 
     
 (defn jm_getNextHighScores_0 [this]
@@ -60,12 +61,13 @@
     
 (defn jm_isAnyHighScores_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
     
 (defn jm_setSelectedHighScores_1 [this p_selectedHighScores]
   (let [ l_selectedHighScores (volatile! p_selectedHighScores)]
         nil))
+(JR/signature 'HighScoresHelperBase :jm_setSelectedHighScores_1 "Lorg/allbinary/game/score/HighScores;" 'jm_setSelectedHighScores_1)
 
     
 (defn jm_getSelectedHighScores_0 [this]

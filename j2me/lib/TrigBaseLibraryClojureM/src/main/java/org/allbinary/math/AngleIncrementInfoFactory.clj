@@ -61,6 +61,7 @@
             (do
             (vreset! l_angleIncrementInfo @l_angleIncrementInfoCanBeNull)))
         @l_angleIncrementInfo)))
+(JR/signature 'AngleIncrementInfoFactory :jm_getAt_1 "S" 'jm_getAt_1)
 
 
 

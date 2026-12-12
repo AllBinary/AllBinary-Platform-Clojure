@@ -49,7 +49,7 @@
   (let [ l_units (volatile! p_units)]
     nil (jinitfields this)
         (JR/fset this :units @l_units)
-        (JR/invoke this :jm_updateScaled_0))
+        (BasicDecimal/jm_updateScaled_0 this))
   this)
 
 (defn jnew_1 [p_units ]
@@ -59,91 +59,106 @@
 (defn jm_setint_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units @l_value)
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_setint_1 "I" 'jm_setint_1)
 
     
 (defn jm_setlong_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units @l_value)
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_setlong_1 "J" 'jm_setlong_1)
 
     
 (defn jm_set_1 [this p_bigDecimal]
   (let [ l_bigDecimal (volatile! p_bigDecimal)]
         (JR/fset this :units (JR/invoke @l_bigDecimal :jm_getUnscaled_0))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_set_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_set_1)
 
     
 (defn jm_addint_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (unchecked-add (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_addint_1 "I" 'jm_addint_1)
 
     
 (defn jm_addlong_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (unchecked-add (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_addlong_1 "J" 'jm_addlong_1)
 
     
 (defn jm_add_1 [this p_bigDecimal]
   (let [ l_bigDecimal (volatile! p_bigDecimal)]
         (JR/fset this :units (unchecked-add (JR/fget this :units) (JR/invoke @l_bigDecimal :jm_getUnscaled_0)))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_add_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_add_1)
 
     
 (defn jm_subtractint_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (unchecked-subtract (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_subtractint_1 "I" 'jm_subtractint_1)
 
     
 (defn jm_subtractlong_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (unchecked-subtract (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_subtractlong_1 "J" 'jm_subtractlong_1)
 
     
 (defn jm_subtract_1 [this p_bigDecimal]
   (let [ l_bigDecimal (volatile! p_bigDecimal)]
         (JR/fset this :units (unchecked-subtract (JR/fget this :units) (JR/invoke @l_bigDecimal :jm_getUnscaled_0)))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_subtract_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_subtract_1)
 
     
 (defn jm_multiplyint_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (unchecked-multiply (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_multiplyint_1 "I" 'jm_multiplyint_1)
 
     
 (defn jm_multiplylong_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (unchecked-multiply (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_multiplylong_1 "J" 'jm_multiplylong_1)
 
     
 (defn jm_multiply_1 [this p_bigDecimal]
   (let [ l_bigDecimal (volatile! p_bigDecimal)]
         (JR/fset this :units (unchecked-multiply (JR/fget this :units) (JR/invoke @l_bigDecimal :jm_getUnscaled_0)))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_multiply_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_multiply_1)
 
     
 (defn jm_divideint_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (JR/ldiv (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_divideint_1 "I" 'jm_divideint_1)
 
     
 (defn jm_dividelong_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :units (JR/ldiv (JR/fget this :units) @l_value))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_dividelong_1 "J" 'jm_dividelong_1)
 
     
 (defn jm_divide_1 [this p_bigDecimal]
   (let [ l_bigDecimal (volatile! p_bigDecimal)]
         (JR/fset this :units (JR/ldiv (JR/fget this :units) (JR/invoke @l_bigDecimal :jm_getUnscaled_0)))
-        (JR/invoke this :jm_updateScaled_0)))
+        (BasicDecimal/jm_updateScaled_0 this)))
+(JR/signature 'BasicDecimal :jm_divide_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_divide_1)
 
     
 (defn jm_getUnscaled_0 [this]

@@ -54,6 +54,7 @@
             (OverScanColorFillPaintable/jnew_1 @l_basicColor))
             (do
             (ColorFillPaintable/jnew_1 @l_basicColor)))))
+(JR/signature 'ColorFillPaintableFactory :jm_getInstance_2 "Lorg/allbinary/graphics/color/BasicColor;Z" 'jm_getInstance_2)
 
 
 

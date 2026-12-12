@@ -42,16 +42,18 @@
 (defn jm_setThread_1 [this p_thread]
   (let [ l_thread (volatile! p_thread)]
         nil))
+(JR/signature 'ABRunnable :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_isRunning_0 [this]
-  (let []
-        (JR/fget this :running)))
+  (locking this (let []
+        (JR/fget this :running))))
 
     
 (defn jm_setRunning_1 [this p_running]
-  (let [ l_running (volatile! p_running)]
-        (JR/fset this :running @l_running)))
+  (locking this (let [ l_running (volatile! p_running)]
+        (JR/fset this :running @l_running))))
+(JR/signature 'ABRunnable :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_run_0 [this]

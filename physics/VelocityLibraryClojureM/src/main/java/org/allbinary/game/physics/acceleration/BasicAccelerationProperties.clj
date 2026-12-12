@@ -46,6 +46,7 @@
 (defn jm_setReverse_1 [this p_reverse]
   (let [ l_reverse (volatile! p_reverse)]
         (JR/fset this :reverse @l_reverse)))
+(JR/signature 'BasicAccelerationProperties :jm_setReverse_1 "I" 'jm_setReverse_1)
 
     
 (defn jm_getReverse_0 [this]
@@ -56,6 +57,7 @@
 (defn jm_setForward_1 [this p_forward]
   (let [ l_forward (volatile! p_forward)]
         (JR/fset this :forward @l_forward)))
+(JR/signature 'BasicAccelerationProperties :jm_setForward_1 "I" 'jm_setForward_1)
 
     
 (defn jm_getForward_0 [this]

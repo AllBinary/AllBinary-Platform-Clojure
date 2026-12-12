@@ -85,6 +85,7 @@
   (let [ l_backgroundBasicColor (volatile! p_backgroundBasicColor)]
         (JR/fset this :backgroundBasicColor @l_backgroundBasicColor)
         (JR/fset (JR/scall 'ItemColorFactory :jm_getInstance_0) :INVERT_PAINT (JR/invoke (JR/fget this :backgroundBasicColor) :jm_intValue_0))))
+(JR/signature 'AllBinaryGameLayerManager :jm_setBackgroundBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBackgroundBasicColor_1)
 
     
 (defn jm_getForegroundBasicColor_0 [this]
@@ -96,6 +97,7 @@
   (let [ l_foregroundBasicColor (volatile! p_foregroundBasicColor)]
         (JR/fset this :foregroundBasicColor @l_foregroundBasicColor)
         (JR/fset (JR/scall 'ItemColorFactory :jm_getInstance_0) :PAINT (JR/invoke (JR/fget this :foregroundBasicColor) :jm_intValue_0))))
+(JR/signature 'AllBinaryGameLayerManager :jm_setForegroundBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setForegroundBasicColor_1)
 
     
 (defn jm_getGameInfo_0 [this]
@@ -106,6 +108,7 @@
 (defn jm_setGameInfo_1 [this p_gameInfo]
   (let [ l_gameInfo (volatile! p_gameInfo)]
         (JR/fset this :gameInfo @l_gameInfo)))
+(JR/signature 'AllBinaryGameLayerManager :jm_setGameInfo_1 "Lorg/allbinary/game/GameInfo;" 'jm_setGameInfo_1)
 
     
 (defn jm_setLayerProcessorList_1 [this p_list]
@@ -116,11 +119,13 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/aset* @l_layerProcessorInterfaceArray @l_index (JR/aget* (JR/fget @l_list :objectArray) @l_index))))
         (JR/invoke this :jm_setLayerProcessorArray_1 @l_layerProcessorInterfaceArray)))
+(JR/signature 'AllBinaryGameLayerManager :jm_setLayerProcessorList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setLayerProcessorList_1)
 
     
 (defn jm_setPlayerGameInputCompositeInterface_1 [this p_playerGameInputCompositeInterface]
   (let [ l_playerGameInputCompositeInterface (volatile! p_playerGameInputCompositeInterface)]
         (JR/fset this :playerGameInputCompositeInterface @l_playerGameInputCompositeInterface)))
+(JR/signature 'AllBinaryGameLayerManager :jm_setPlayerGameInputCompositeInterface_1 "Lorg/allbinary/game/input/PlayerGameInputCompositeInterface;" 'jm_setPlayerGameInputCompositeInterface_1)
 
     
 (defn jm_getPlayerGameInputCompositeInterface_0 [this]

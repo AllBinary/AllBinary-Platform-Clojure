@@ -54,7 +54,7 @@
   (let [ l_artificialIntelligenceInterface (volatile! nil) l_artificialIntelligenceTransitionInterface (volatile! nil)]
         (JR/finc this :index 1 :int false)
         (vreset! l_artificialIntelligenceInterface (JR/invoke this :jm_getSelectedArtificialIntelligenceInterface_0))
-        (if (JR/eq (JR/invoke @l_artificialIntelligenceInterface :jm_getId_0) (JR/sget 'ArtificialIntelligence "AI_ID"))
+        (if (== (JR/invoke @l_artificialIntelligenceInterface :jm_getId_0) (JR/sget 'ArtificialIntelligence "AI_ID"))
             (do
             (vreset! l_artificialIntelligenceTransitionInterface @l_artificialIntelligenceInterface)
             (JR/invoke @l_artificialIntelligenceTransitionInterface :jm_transition_0)))))

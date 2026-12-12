@@ -73,13 +73,13 @@
         (if (and (<= (unchecked-int (unchecked-subtract (JR/invoke @l_ownerLayerInterface :jm_getXP_0) (JR/invoke @l_ownerLayerInterface :jm_getWidth_0))) 0) (== @l_frame (JR/invoke (JR/fget @l_angleIncrementInfo :LEFT_FRAME) :jm_intValue_0)))
             (do
             (JR/invoke this :jm_reverse_0)
-            (JR/invoke this :jm_drop_0)))
+            (HorizontaRotationManeuverAI/jm_drop_0 this)))
         (vreset! l_displayInfo (JR/scall 'DisplayInfoSingleton :jm_getInstance_0))
         (if (and (> (unchecked-int (unchecked-add (JR/invoke @l_ownerLayerInterface :jm_getX2_0) (JR/invoke @l_ownerLayerInterface :jm_getWidth_0))) (JR/invoke @l_displayInfo :jm_getLastWidth_0)) (== @l_frame (JR/invoke (JR/fget @l_angleIncrementInfo :RIGHT_FRAME) :jm_intValue_0)))
             (do
             (JR/invoke this :jm_reverse_0)
-            (JR/invoke this :jm_accelerate_0)
-            (JR/invoke this :jm_drop_0)))
+            (HorizontaRotationManeuverAI/jm_accelerate_0 this)
+            (HorizontaRotationManeuverAI/jm_drop_0 this)))
         (vreset! l_index (JR/invoke (JR/fget this :circularIndexUtil) :jm_getIndex_0))
         (if (and (== (rem @l_index (JR/fget this :currentSpeedDivisor)) 0) (== (rem @l_index 2) 0))
             (do
@@ -92,6 +92,7 @@
             (if (== @l_frame (JR/invoke (JR/fget @l_angleIncrementInfo :RIGHT_FRAME) :jm_intValue_0))
             (do
             (JR/invoke-super 'BasicAI this :jm_processKeyAI_1 (JR/sget 'Canvas "KEY_POUND")))))))
+(JR/signature 'HorizontaRotationManeuverAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
     
 (defn jm_reverse_0 [this]

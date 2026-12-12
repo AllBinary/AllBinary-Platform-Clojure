@@ -78,21 +78,23 @@
     
 (defn jm_get_4 [this p_className p_functionName p_specialMessage p_exception]
   (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_specialMessage (volatile! p_specialMessage) l_exception (volatile! p_exception) l_stringBuffer (volatile! nil)]
-        (vreset! l_stringBuffer (JR/invoke this :jm_getF_2 @l_className @l_functionName))
+        (vreset! l_stringBuffer (LogFormatUtil/jm_getF_2 this @l_className @l_functionName))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke this :jm_getO_1 @l_exception))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPECIAL_MESSAGE))
         (JR/invoke @l_stringBuffer :jm_append_1 @l_specialMessage)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :NEW_LINE))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'LogFormatUtil :jm_get_4 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;" 'jm_get_4)
 
     
 (defn jm_getS_3 [this p_className p_functionName p_specialMessage]
   (let [ l_className (volatile! p_className) l_functionName (volatile! p_functionName) l_specialMessage (volatile! p_specialMessage) l_stringBuffer (volatile! nil)]
-        (vreset! l_stringBuffer (JR/invoke this :jm_getF_2 @l_className @l_functionName))
+        (vreset! l_stringBuffer (LogFormatUtil/jm_getF_2 this @l_className @l_functionName))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPECIAL_MESSAGE))
         (JR/invoke @l_stringBuffer :jm_append_1 @l_specialMessage)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/fget this :commonSeps) :NEW_LINE))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'LogFormatUtil :jm_getS_3 "Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;" 'jm_getS_3)
 
     
 (defn jm_getF_2 [this p_className p_functionName]
@@ -105,6 +107,7 @@
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :FUNCTION_CALL))
         (JR/invoke @l_stringBuffer :jm_append_1 @l_functionName)
         @l_stringBuffer))
+(JR/signature 'LogFormatUtil :jm_getF_2 "Ljava/lang/String;Ljava/lang/String;" 'jm_getF_2)
 
     
 (defn jm_getO_1 [this p_exception]
@@ -124,6 +127,7 @@
             (JR/to-string-of @l_stringBuffer))
             (do
             (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+(JR/signature 'LogFormatUtil :jm_getO_1 "Ljava/lang/Object;" 'jm_getO_1)
 
 
 

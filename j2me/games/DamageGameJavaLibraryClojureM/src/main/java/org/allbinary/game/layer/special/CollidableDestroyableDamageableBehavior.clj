@@ -47,6 +47,7 @@
             (do
             (JR/jreturn (JR/invoke-super 'CollidableBaseBehavior this :jm_isCollision_2 @l_ownerLayer @l_collisionLayer))))
         false)))
+(JR/signature 'CollidableDestroyableDamageableBehavior :jm_isCollision_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollision_2)
 
     
 (defn jm_collide_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
@@ -54,17 +55,20 @@
         (vreset! l_ownerCollidableDestroyableDamageableLayer @l_ownerLayer)
         (vreset! l_collidableDestroyableDamageableLayer @l_collidableInterfaceCompositeInterface)
         (JR/invoke @l_ownerCollidableDestroyableDamageableLayer :jm_damage_2 (JR/invoke @l_collidableDestroyableDamageableLayer :jm_getDamage_1 0) 0)))
+(JR/signature 'CollidableDestroyableDamageableBehavior :jm_collide_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_collide_2)
 
     
 (defn jm_isCollisionInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
         (JR/scall 'ForcedLogUtil :jm_log_2 "No Longer Used" this)
         false))
+(JR/signature 'CollidableDestroyableDamageableBehavior :jm_isCollisionInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_isCollisionInterface_2)
 
     
 (defn jm_collideInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
         (JR/scall 'ForcedLogUtil :jm_log_2 "No Longer Used" this)))
+(JR/signature 'CollidableDestroyableDamageableBehavior :jm_collideInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_collideInterface_2)
 
 
 

@@ -44,6 +44,7 @@
 (defn jm_setSelectedHighScores_1 [this p_selectedHighScores]
   (let [ l_selectedHighScores (volatile! p_selectedHighScores)]
         (JR/fset this :selectedHighScores @l_selectedHighScores)))
+(JR/signature 'HighScoresHelper2 :jm_setSelectedHighScores_1 "Lorg/allbinary/game/score/HighScores;" 'jm_setSelectedHighScores_1)
 
     
 (defn jm_getSelectedHighScores_0 [this]
@@ -56,6 +57,7 @@
         (JR/invoke-super 'HighScoresHelperBase this :jm_setHighScoresArray_1 @l_highScoresArrayP)
         (JR/invoke (JR/fget this :circularIndexUtil) :jm_setSize_1 (JR/alen (JR/fget this :highScoresArrayP)))
         (JR/invoke this :jm_selectHighScores_0)))
+(JR/signature 'HighScoresHelper2 :jm_setHighScoresArray_1 "[Lorg/allbinary/game/score/HighScores;" 'jm_setHighScoresArray_1)
 
     
 (defn jm_selectHighScores_0 [this]

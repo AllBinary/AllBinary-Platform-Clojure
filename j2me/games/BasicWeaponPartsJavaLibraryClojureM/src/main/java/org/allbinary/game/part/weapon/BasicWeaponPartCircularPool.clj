@@ -46,12 +46,14 @@
 (defn jm_init_1 [this p_basicWeaponPartFactoryInterface]
   (let [ l_basicWeaponPartFactoryInterface (volatile! p_basicWeaponPartFactoryInterface)]
         (JR/fset this :basicWeaponPart (JR/invoke @l_basicWeaponPartFactoryInterface :jm_getInstance_0))))
+(JR/signature 'BasicWeaponPartCircularPool :jm_init_1 "Lorg/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface;" 'jm_init_1)
 
     
 (defn jm_getInstance_4 [this p_sourceLayerInterface p_weaponProperties p_scoreableInterface p_relativeRelationship]
-  (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface) l_weaponProperties (volatile! p_weaponProperties) l_scoreableInterface (volatile! p_scoreableInterface) l_relativeRelationship (volatile! p_relativeRelationship)]
+  (locking this (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface) l_weaponProperties (volatile! p_weaponProperties) l_scoreableInterface (volatile! p_scoreableInterface) l_relativeRelationship (volatile! p_relativeRelationship)]
         (JR/invoke (JR/fget this :basicWeaponPart) :jm_init_4 @l_sourceLayerInterface @l_weaponProperties @l_scoreableInterface @l_relativeRelationship)
-        (JR/fget this :basicWeaponPart)))
+        (JR/fget this :basicWeaponPart))))
+(JR/signature 'BasicWeaponPartCircularPool :jm_getInstance_4 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;Lorg/allbinary/graphics/RelativeRelationship;" 'jm_getInstance_4)
 
 
 

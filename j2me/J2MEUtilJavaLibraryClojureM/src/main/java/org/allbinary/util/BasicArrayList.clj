@@ -47,11 +47,12 @@
             (JR/invoke @l_stringBuffer :jm_appendint_1 @l_index)
             (JR/invoke @l_stringBuffer :jm_append_1 (BasicArrayList/jstatic_SIZE))
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget this :currentIndex))
-            (JR/jthrow (new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
+            (JR/jthrow (JR/jvm-new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
         (JR/invoke this :jm_ensureCapacity_1 (unchecked-int (unchecked-add (JR/fget this :currentIndex) 1)))
         (JR/arraycopy (JR/fget this :objectArray) @l_index (JR/fget this :objectArray) (unchecked-int (unchecked-add @l_index 1)) (unchecked-int (unchecked-subtract (JR/fget this :currentIndex) @l_index)))
         (JR/aset* (JR/fget this :objectArray) @l_index @l_element)
         (JR/finc this :currentIndex 1 :int false)))
+(JR/signature 'BasicArrayList :jm_addAt_2 "ILjava/lang/Object;" 'jm_addAt_2)
 
     
 (defn jm_add_1 [this p_anyType]
@@ -59,6 +60,7 @@
         (JR/invoke this :jm_ensureCapacity_1 (unchecked-int (unchecked-add (JR/fget this :currentIndex) 1)))
         (JR/aset* (JR/fget this :objectArray) (JR/finc this :currentIndex 1 :int true) @l_anyType)
         true))
+(JR/signature 'BasicArrayList :jm_add_1 "Ljava/lang/Object;" 'jm_add_1)
 
     
 (defn jm_removeAt_1 [this p_index]
@@ -70,7 +72,7 @@
             (JR/invoke @l_stringBuffer :jm_appendint_1 @l_index)
             (JR/invoke @l_stringBuffer :jm_append_1 (BasicArrayList/jstatic_SIZE))
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget this :currentIndex))
-            (JR/jthrow (new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
+            (JR/jthrow (JR/jvm-new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
         (vreset! l_oldValue (JR/aget* (JR/fget this :objectArray) @l_index))
         (vreset! l_numMoved (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract (JR/fget this :currentIndex) @l_index)) 1)))
         (if (> @l_numMoved 0)
@@ -78,6 +80,7 @@
             (JR/arraycopy (JR/fget this :objectArray) (unchecked-int (unchecked-add @l_index 1)) (JR/fget this :objectArray) @l_index @l_numMoved)))
         (JR/aset* (JR/fget this :objectArray) (JR/finc this :currentIndex -1 :int false) nil)
         @l_oldValue))
+(JR/signature 'BasicArrayList :jm_removeAt_1 "I" 'jm_removeAt_1)
 
     
 (defn jm_remove_1 [this p_anyType]
@@ -106,6 +109,7 @@
                     (JR/aset* (JR/fget this :objectArray) (JR/finc this :currentIndex -1 :int false) nil)
                     (JR/jreturn true)))))))
         false)))
+(JR/signature 'BasicArrayList :jm_remove_1 "Ljava/lang/Object;" 'jm_remove_1)
 
     
 (defn jm_removeAll2_1 [this p_list]
@@ -120,6 +124,7 @@
                 (do
                 (vreset! l_result false)))))
         @l_result))
+(JR/signature 'BasicArrayList :jm_removeAll2_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_removeAll2_1)
 
     
 (defn jm_addAll2_1 [this p_list]
@@ -130,12 +135,14 @@
             (JR/jfor false false (< @l_index @l_listSize) (do (JR/vinc l_index 1 :int false))
             (JR/aset* (JR/fget this :objectArray) (JR/finc this :currentIndex 1 :int true) (JR/aget* (JR/fget @l_list :objectArray) @l_index))))
         true))
+(JR/signature 'BasicArrayList :jm_addAll2_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addAll2_1)
 
     
 (defn jm_addAllList_1 [this p_list]
   (let [ l_list (volatile! p_list) l_newObjectArray (volatile! nil)]
         (vreset! l_newObjectArray (JR/invoke @l_list :jm_toArray_0))
         (JR/invoke this :jm_addAll_1 @l_newObjectArray)))
+(JR/signature 'BasicArrayList :jm_addAllList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_addAllList_1)
 
     
 (defn jm_addAll_1 [this p_newObjectArray]
@@ -145,6 +152,7 @@
         (JR/arraycopy @l_newObjectArray 0 (JR/fget this :objectArray) (JR/fget this :currentIndex) @l_numSize)
         (JR/fset this :currentIndex (unchecked-int (unchecked-add (JR/fget this :currentIndex) @l_numSize)))
         (not (== @l_numSize 0))))
+(JR/signature 'BasicArrayList :jm_addAll_1 "[Ljava/lang/Object;" 'jm_addAll_1)
 
     
 (defn jm_ensureCapacity_1 [this p_minSize]
@@ -157,6 +165,7 @@
                 (do
                 (vreset! l_newCapacity @l_minSize)))
             (JR/fset this :objectArray (JR/invoke (JR/fget this :arrayUtil) :jm_copyOf_2 (JR/fget this :objectArray) @l_newCapacity))))))
+(JR/signature 'BasicArrayList :jm_ensureCapacity_1 "I" 'jm_ensureCapacity_1)
 
     
 (defn jm_trimToSize_0 [this]
@@ -183,6 +192,7 @@
                     (do
                     (JR/jreturn @l_i)))))))
         (unchecked-int (unchecked-negate (JR/c2i 1))))))
+(JR/signature 'BasicArrayList :jm_indexOf_1 "Ljava/lang/Object;" 'jm_indexOf_1)
 
     
 (defn jm_lastIndexOf_1 [this p_anyType]
@@ -201,6 +211,7 @@
                     (do
                     (JR/jreturn @l_i)))))))
         (unchecked-int (unchecked-negate (JR/c2i 1))))))
+(JR/signature 'BasicArrayList :jm_lastIndexOf_1 "Ljava/lang/Object;" 'jm_lastIndexOf_1)
 
     
 (defn jm_get_1 [this p_index]
@@ -212,8 +223,9 @@
             (JR/invoke @l_stringBuffer :jm_appendint_1 @l_index)
             (JR/invoke @l_stringBuffer :jm_append_1 (BasicArrayList/jstatic_SIZE))
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget this :currentIndex))
-            (JR/jthrow (new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
+            (JR/jthrow (JR/jvm-new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
         (JR/aget* (JR/fget this :objectArray) @l_index)))
+(JR/signature 'BasicArrayList :jm_get_1 "I" 'jm_get_1)
 
     
 (defn jm_set_2 [this p_index p_element]
@@ -225,10 +237,11 @@
             (JR/invoke @l_stringBuffer :jm_appendint_1 @l_index)
             (JR/invoke @l_stringBuffer :jm_append_1 (BasicArrayList/jstatic_SIZE))
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget this :currentIndex))
-            (JR/jthrow (new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
+            (JR/jthrow (JR/jvm-new java.lang.IndexOutOfBoundsException (JR/to-string-of @l_stringBuffer)))))
         (vreset! l_oldValue (JR/aget* (JR/fget this :objectArray) @l_index))
         (JR/aset* (JR/fget this :objectArray) @l_index @l_element)
         @l_oldValue))
+(JR/signature 'BasicArrayList :jm_set_2 "ILjava/lang/Object;" 'jm_set_2)
 
     
 (defn jm_clear_0 [this]
@@ -252,6 +265,7 @@
 (defn jm_contains_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         (>= (JR/invoke this :jm_indexOf_1 @l_anyType) 0)))
+(JR/signature 'BasicArrayList :jm_contains_1 "Ljava/lang/Object;" 'jm_contains_1)
 
     
 (defn jm_toArray_0 [this]
@@ -269,6 +283,7 @@
             (do
             (JR/aset* @l_objectArray (JR/fget this :currentIndex) nil)))
         @l_objectArray)))
+(JR/signature 'BasicArrayList :jm_toArrayType_1 "[Ljava/lang/Object;" 'jm_toArrayType_1)
 
     
 (defn jm_clone_0 [this]

@@ -59,6 +59,7 @@
 (defn jm_process_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'MyFontProcessor :jm_process_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_process_1)
 
 
 

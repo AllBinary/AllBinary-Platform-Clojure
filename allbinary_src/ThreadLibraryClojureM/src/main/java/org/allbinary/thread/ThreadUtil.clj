@@ -57,6 +57,7 @@
             true)
             (do
             false))))
+(JR/signature 'ThreadUtil :jm_isRunning_1 "Ljava/lang/Thread;" 'jm_isRunning_1)
 
     
 (defn jm_join_1 [this p_thread]
@@ -65,6 +66,7 @@
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Waiting for Thread To Join/End" this (JR/fget this :JOIN))
             (JR/invoke @l_thread :jm_join_0)))))
+(JR/signature 'ThreadUtil :jm_join_1 "Ljava/lang/Thread;" 'jm_join_1)
 
 
 

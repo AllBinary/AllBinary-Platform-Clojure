@@ -58,6 +58,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :ADD))) :else (throw jt)))))))
+(JR/signature 'PlayerQueue :jm_add_1 "Lorg/allbinary/media/audio/Sound;" 'jm_add_1)
 
     
 (defn jm_process_0 [this]

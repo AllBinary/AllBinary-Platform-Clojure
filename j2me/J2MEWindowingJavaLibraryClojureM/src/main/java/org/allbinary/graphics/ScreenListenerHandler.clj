@@ -51,11 +51,13 @@
 (defn jm_setListener_1 [this p_screenListenerInterface]
   (let [ l_screenListenerInterface (volatile! p_screenListenerInterface)]
         (JR/fset this :screenListenerInterface @l_screenListenerInterface)))
+(JR/signature 'ScreenListenerHandler :jm_setListener_1 "Lorg/allbinary/graphics/ScreenListenerInterface;" 'jm_setListener_1)
 
     
 (defn jm_fireWithState_1 [this p_isFullScreen]
   (let [ l_isFullScreen (volatile! p_isFullScreen)]
         (JR/invoke (JR/fget this :screenListenerInterface) :jm_onFullScreen_1 @l_isFullScreen)))
+(JR/signature 'ScreenListenerHandler :jm_fireWithState_1 "Z" 'jm_fireWithState_1)
 
     
 (defn jm_fire_0 [this]

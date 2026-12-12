@@ -64,6 +64,7 @@
             (JR/fset this :startTime @l_currentTime)
             (JR/jreturn true)))
         false)))
+(JR/signature 'TimeDelayHelper :jm_isTimeSinceTNT_1 "I" 'jm_isTimeSinceTNT_1)
 
     
 (defn jm_isTime_1 [this p_currentTime]
@@ -73,6 +74,7 @@
             (JR/fset this :startTime @l_currentTime)
             (JR/jreturn true)))
         false)))
+(JR/signature 'TimeDelayHelper :jm_isTime_1 "J" 'jm_isTime_1)
 
     
 (defn jm_isTimeWithoutReset_1 [this p_currentTime]
@@ -81,6 +83,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'TimeDelayHelper :jm_isTimeWithoutReset_1 "J" 'jm_isTimeWithoutReset_1)
 
     
 (defn jm_isTimeSince_2 [this p_delay p_currentTime]
@@ -90,6 +93,7 @@
             (JR/fset this :startTime @l_currentTime)
             (JR/jreturn true)))
         false)))
+(JR/signature 'TimeDelayHelper :jm_isTimeSince_2 "IJ" 'jm_isTimeSince_2)
 
     
 (defn jm_getElapsedTNT_0 [this]
@@ -100,6 +104,7 @@
 (defn jm_getElapsed_1 [this p_currentTime]
   (let [ l_currentTime (volatile! p_currentTime)]
         (unchecked-subtract @l_currentTime (JR/fget this :startTime))))
+(JR/signature 'TimeDelayHelper :jm_getElapsed_1 "J" 'jm_getElapsed_1)
 
     
 (defn jm_isElapsed_2 [this p_currentTime p_time]
@@ -109,6 +114,7 @@
             true)
             (do
             false))))
+(JR/signature 'TimeDelayHelper :jm_isElapsed_2 "JJ" 'jm_isElapsed_2)
 
     
 (defn jm_isElapsedTNT_1 [this p_time]
@@ -118,11 +124,13 @@
             true)
             (do
             false))))
+(JR/signature 'TimeDelayHelper :jm_isElapsedTNT_1 "J" 'jm_isElapsedTNT_1)
 
     
 (defn jm_setStartTime_1 [this p_startTime]
   (let [ l_startTime (volatile! p_startTime)]
         (JR/fset this :startTime @l_startTime)))
+(JR/signature 'TimeDelayHelper :jm_setStartTime_1 "J" 'jm_setStartTime_1)
 
     
 (defn jm_getStartTime_0 [this]
@@ -162,6 +170,7 @@
             (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget @l_commonLabels :START)) :jm_appendlong_1 (JR/fget this :startTime)) :jm_append_1 (JR/fget @l_commonLabels :CURRENT)) :jm_appendlong_1 @l_currentTime) :jm_append_1 (JR/fget @l_commonLabels :ELAPSED)) :jm_append_1 @l_elapsedAsString)))
             (do
             (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING)))))
+(JR/signature 'TimeDelayHelper :jm_toStringAt_1 "J" 'jm_toStringAt_1)
 
     
 (defn jm_toString_0 [this]

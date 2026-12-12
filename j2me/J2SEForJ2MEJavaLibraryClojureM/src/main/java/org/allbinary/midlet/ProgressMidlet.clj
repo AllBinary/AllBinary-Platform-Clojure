@@ -63,6 +63,7 @@
                 (catch Throwable jt (let [je (JR/caught jt)] (cond
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e2 je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "exit" @l_e)) :else (throw jt)))))) :else (throw jt)))))))
+(JR/signature 'ProgressMidlet :jm_exitProgress_1 "Z" 'jm_exitProgress_1)
 
 
 

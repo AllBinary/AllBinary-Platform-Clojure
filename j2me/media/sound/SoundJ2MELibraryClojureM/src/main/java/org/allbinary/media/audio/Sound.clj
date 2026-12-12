@@ -56,6 +56,7 @@
 (defn jm_setPlayerP_1 [this p_player]
   (let [ l_player (volatile! p_player)]
         (JR/fset this :player @l_player)))
+(JR/signature 'Sound :jm_setPlayerP_1 "Ljavax/microedition/media/Player;" 'jm_setPlayerP_1)
 
     
 (defn jm_init_0 [this]

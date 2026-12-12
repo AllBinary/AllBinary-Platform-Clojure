@@ -48,6 +48,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/aset* (JR/fget this :OBJECT_ARRAY) @l_index (JR/invoke @l_allBinaryEventObjectFactoryInterface :jm_getInstance_0))))))
+(JR/signature 'AllBinaryEventCircularPool :jm_initAllBinaryEventCircularPool_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface;" 'jm_initAllBinaryEventCircularPool_1)
 
 
 

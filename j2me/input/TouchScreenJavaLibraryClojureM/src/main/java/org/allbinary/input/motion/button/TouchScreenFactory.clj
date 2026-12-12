@@ -65,6 +65,7 @@
 (defn jm_setMultiTouch_1 [this p_multiTouch]
   (let [ l_multiTouch (volatile! p_multiTouch)]
         (JR/fset this :multiTouch @l_multiTouch)))
+(JR/signature 'TouchScreenFactory :jm_setMultiTouch_1 "Z" 'jm_setMultiTouch_1)
 
     
 (defn jm_isMultiTouch_0 [this]
@@ -75,6 +76,7 @@
 (defn jm_setTouch_1 [this p_touch]
   (let [ l_touch (volatile! p_touch)]
         (JR/fset this :touch @l_touch)))
+(JR/signature 'TouchScreenFactory :jm_setTouch_1 "Z" 'jm_setTouch_1)
 
     
 (defn jm_isTouch_0 [this]
@@ -85,6 +87,7 @@
 (defn jm_setMultiTouchDistinct_1 [this p_multiTouchDistinct]
   (let [ l_multiTouchDistinct (volatile! p_multiTouchDistinct)]
         (JR/fset this :multiTouchDistinct @l_multiTouchDistinct)))
+(JR/signature 'TouchScreenFactory :jm_setMultiTouchDistinct_1 "Z" 'jm_setMultiTouchDistinct_1)
 
     
 (defn jm_isMultiTouchDistinct_0 [this]
@@ -95,6 +98,7 @@
 (defn jm_setTouchScreenType_1 [this p_touchScreenType]
   (let [ l_touchScreenType (volatile! p_touchScreenType)]
         (JR/fset this :touchScreenType @l_touchScreenType)))
+(JR/signature 'TouchScreenFactory :jm_setTouchScreenType_1 "Lorg/allbinary/input/motion/button/TouchScreenType;" 'jm_setTouchScreenType_1)
 
     
 (defn jm_getTouchScreenType_0 [this]

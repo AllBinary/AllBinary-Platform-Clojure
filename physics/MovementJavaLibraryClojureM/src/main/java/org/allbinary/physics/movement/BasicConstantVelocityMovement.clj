@@ -51,6 +51,7 @@
         (JR/fset this :speedBasicDecimal @l_speedBasicDecimal)
         (vreset! l_angleFactory (JR/scall 'AngleFactory :jm_getInstance_0))
         (JR/invoke (JR/fget this :velocityProperties) :jm_setVelocityWithBigDecimal_3 @l_speedBasicDecimal (JR/invoke @l_angleFactory :jm_getAt_1 @l_angle) (JR/invoke @l_angleFactory :jm_getAt_1 @l_otherAngle))))
+(JR/signature 'BasicConstantVelocityMovement :jm_init_3 "Lorg/allbinary/logic/math/BasicDecimal;II" 'jm_init_3)
 
     
 (defn jm_moveOutsideRadius_4 [this p_layer p_radius p_angle p_otherAngle]
@@ -60,11 +61,13 @@
         (vreset! l_yVector (JR/i32 (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateY_2 @l_radius @l_angle) @l_scaleFactorValue)))
         (vreset! l_zVector (JR/i32 (JR/ldiv (JR/invoke (JR/fget this :axisMathVectorUtil) :jm_calculateZ_2 @l_radius @l_otherAngle) @l_scaleFactorValue)))
         (JR/invoke @l_layer :jm_moveDXYZ_3 @l_xVector @l_yVector @l_zVector)))
+(JR/signature 'BasicConstantVelocityMovement :jm_moveOutsideRadius_4 "Lorg/allbinary/layer/AllBinaryLayer;JII" 'jm_moveOutsideRadius_4)
 
     
 (defn jm_process_1 [this p_layer]
   (let [ l_layer (volatile! p_layer)]
         (JR/invoke @l_layer :jm_moveDXYZ_3 (JR/invoke (JR/invoke (JR/fget this :velocityProperties) :jm_getVelocityXBasicDecimalP_0) :jm_getScaled_0) (JR/invoke (JR/invoke (JR/fget this :velocityProperties) :jm_getVelocityYBasicDecimalP_0) :jm_getScaled_0) (JR/invoke (JR/invoke (JR/fget this :velocityProperties) :jm_getVelocityZBasicDecimalP_0) :jm_getScaled_0))))
+(JR/signature 'BasicConstantVelocityMovement :jm_process_1 "Lorg/allbinary/game/layer/AllBinaryGameLayer;" 'jm_process_1)
 
     
 (defn jm_toString_0 [this]
@@ -85,11 +88,13 @@
 (defn jm_setVelocityProperties_1 [this p_velocityProperties]
   (let [ l_velocityProperties (volatile! p_velocityProperties)]
         (JR/fset this :velocityProperties @l_velocityProperties)))
+(JR/signature 'BasicConstantVelocityMovement :jm_setVelocityProperties_1 "Lorg/allbinary/game/physics/velocity/BasicVelocityProperties;" 'jm_setVelocityProperties_1)
 
     
 (defn jm_setSpeedBasicDecimal_1 [this p_speedBasicDecimal]
   (let [ l_speedBasicDecimal (volatile! p_speedBasicDecimal)]
         (JR/fset this :speedBasicDecimal @l_speedBasicDecimal)))
+(JR/signature 'BasicConstantVelocityMovement :jm_setSpeedBasicDecimal_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_setSpeedBasicDecimal_1)
 
     
 (defn jm_getSpeedBasicDecimal_0 [this]

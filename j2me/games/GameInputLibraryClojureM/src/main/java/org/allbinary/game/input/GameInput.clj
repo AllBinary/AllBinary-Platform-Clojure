@@ -50,7 +50,7 @@
 
     
 (defn jm_add_1 [this p_gameKeyEvent]
-  (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)](JR/method
+  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)](JR/method
         (if (and (JR/fget this :isRemoveDuplicateKeyPresses) (JR/invoke (JR/fget this :gameKeyEventList) :jm_contains_1 @l_gameKeyEvent))
             (do
             (JR/jreturn)))
@@ -58,26 +58,29 @@
             (do
             (JR/invoke (JR/fget this :gameKeyEventList) :jm_add_1 @l_gameKeyEvent))
             (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Danger Passed Null GameKeyEvent" this (JR/fget (JR/fget this :commonStrings) :ADD)))))))
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Danger Passed Null GameKeyEvent" this (JR/fget (JR/fget this :commonStrings) :ADD))))))))
+(JR/signature 'GameInput :jm_add_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_add_1)
 
     
 (defn jm_addForRemoval_1 [this p_gameKeyEvent]
-  (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_add_1 @l_gameKeyEvent)))
+  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
+        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_add_1 @l_gameKeyEvent))))
+(JR/signature 'GameInput :jm_addForRemoval_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_addForRemoval_1)
 
     
 (defn jm_isForRemoval_1 [this p_gameKeyEvent]
-  (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
-        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_contains_1 @l_gameKeyEvent)))
+  (locking this (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
+        (JR/invoke (JR/fget this :removalGameKeyEventList) :jm_contains_1 @l_gameKeyEvent))))
+(JR/signature 'GameInput :jm_isForRemoval_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_isForRemoval_1)
 
     
 (defn jm_clear_0 [this]
-  (let []
-        (JR/invoke (JR/fget this :gameKeyEventList) :jm_clear_0)))
+  (locking this (let []
+        (JR/invoke (JR/fget this :gameKeyEventList) :jm_clear_0))))
 
     
 (defn jm_removeNonAIInputGameKeyEvents_0 [this]
-  (let [ l_list (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil)]
+  (locking this (let [ l_list (volatile! nil) l_gameKeyEvent (volatile! nil) l_index (volatile! nil)]
         (vreset! l_list (JR/fget this :gameKeyEventList))
         (vreset! l_gameKeyEvent nil)
         (do (vreset! l_index (JR/invoke @l_list :jm_size_0))
@@ -85,11 +88,11 @@
             (vreset! l_gameKeyEvent (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (if (not (== (JR/invoke @l_gameKeyEvent :jm_getSourceId_0) 1))
                 (do
-                (JR/invoke @l_list :jm_removeAt_1 @l_index)))))))
+                (JR/invoke @l_list :jm_removeAt_1 @l_index))))))))
 
     
 (defn jm_update_0 [this]
-  (let [ l_removeList (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_anyType (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
+  (locking this (let [ l_removeList (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_anyType (volatile! nil) l_index2 (volatile! nil) l_index (volatile! nil)]
         (vreset! l_removeList (JR/fget this :removalGameKeyEventList))
         (vreset! l_list (JR/fget this :gameKeyEventList))
         (vreset! l_size (JR/invoke @l_removeList :jm_size_0))
@@ -101,7 +104,7 @@
                 (if (JR/eq (JR/aget* (JR/fget @l_list :objectArray) @l_index2) @l_anyType)
                     (do
                     (JR/invoke @l_list :jm_removeAt_1 @l_index2)))))))
-        (JR/invoke @l_removeList :jm_clear_0)))
+        (JR/invoke @l_removeList :jm_clear_0))))
 
     
 (defn jm_getRemovalGameKeyEventList_0 [this]

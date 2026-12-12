@@ -54,6 +54,7 @@
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :VISIT) @l_e)) :else (throw jt)))))
         (JR/fget this :TRUE)))
+(JR/signature 'ThrustAIVisitor :jm_visit_1 "Ljava/lang/Object;" 'jm_visit_1)
 
 
 

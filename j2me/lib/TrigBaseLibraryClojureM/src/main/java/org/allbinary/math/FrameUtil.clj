@@ -52,12 +52,14 @@
 (defn jm_getFrameForAngle_2 [this p_angle p_angleIncrement]
   (let [ l_angle (volatile! p_angle) l_angleIncrement (volatile! p_angleIncrement)]
         (JR/idiv (JR/invoke this :jm_adjustAngleToFrameAngle_1 @l_angle) @l_angleIncrement)))
+(JR/signature 'FrameUtil :jm_getFrameForAngle_2 "SI" 'jm_getFrameForAngle_2)
 
     
 (defn jm_getFrameAngle_2 [this p_frame p_angleIncrement]
   (let [ l_frame (volatile! p_frame) l_angleIncrement (volatile! p_angleIncrement) l_frameAngle (volatile! nil)]
         (vreset! l_frameAngle (unchecked-int (unchecked-subtract (unchecked-int (unchecked-multiply @l_angleIncrement @l_frame)) 90)))
         (JR/invoke this :jm_adjustAngleToFrameAngle_1 @l_frameAngle)))
+(JR/signature 'FrameUtil :jm_getFrameAngle_2 "II" 'jm_getFrameAngle_2)
 
     
 (defn jm_adjustAngleToFrameAngle_1 [this p_currentAngle]
@@ -74,6 +76,7 @@
             (JR/jwhile false false (< @l_currentAngle 0)
                 (vreset! l_currentAngle (unchecked-int (unchecked-add @l_currentAngle (JR/fget @l_angleFactory :TOTAL_ANGLE)))))))
         @l_currentAngle))
+(JR/signature 'FrameUtil :jm_adjustAngleToFrameAngle_1 "I" 'jm_adjustAngleToFrameAngle_1)
 
 
 

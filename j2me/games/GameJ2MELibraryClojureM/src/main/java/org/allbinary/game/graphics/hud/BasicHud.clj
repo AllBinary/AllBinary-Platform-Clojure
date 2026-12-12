@@ -84,6 +84,7 @@
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget (JR/fget this :canvasStrings) :ON_DISPLAY_CHANGE_EVENT) @l_e)) :else (throw jt)))))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'BasicHud :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_getLocation_0 [this]
@@ -138,21 +139,25 @@
             (vreset! l_y @l_maxWidth)
             (vreset! l_anchor 0)))))))))
         (HudGraphicsPosition/jnew_2 (JR/invoke this :jm_getPoint_2 @l_x @l_y) @l_anchor)))
+(JR/signature 'BasicHud :jm_getHudGraphicsPositionWH_4 "IIII" 'jm_getHudGraphicsPositionWH_4)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
+(JR/signature 'BasicHud :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onDisplayChangeEvent_1 [this p_displayChangeEvent]
   (let [ l_displayChangeEvent (volatile! p_displayChangeEvent)]
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
+(JR/signature 'BasicHud :jm_onDisplayChangeEvent_1 "Lorg/allbinary/graphics/displayable/event/DisplayChangeEvent;" 'jm_onDisplayChangeEvent_1)
 
     
 (defn jm_getPoint_2 [this p_x p_y]
   (let [ l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/scall 'PointFactory :jm_getInstance_0) :jm_createXY_2 @l_x @l_y)))
+(JR/signature 'BasicHud :jm_getPoint_2 "II" 'jm_getPoint_2)
 
     
 (defn jm_getBufferZone_0 [this]
@@ -168,16 +173,19 @@
             (JR/fset this :bufferZoneY (JR/fget this :bufferZone)))
             (do
             (JR/fset this :bufferZoneY (unchecked-int (unchecked-add (JR/fget this :bufferZone) 5)))))))
+(JR/signature 'BasicHud :jm_setBufferZone_1 "I" 'jm_setBufferZone_1)
 
     
 (defn jm_setLocation_1 [this p_location]
   (let [ l_location (volatile! p_location)]
         (JR/fset this :location @l_location)))
+(JR/signature 'BasicHud :jm_setLocation_1 "I" 'jm_setLocation_1)
 
     
 (defn jm_setDirection_1 [this p_direction]
   (let [ l_direction (volatile! p_direction)]
         (JR/fset this :direction @l_direction)))
+(JR/signature 'BasicHud :jm_setDirection_1 "I" 'jm_setDirection_1)
 
     
 (defn jm_getHudGraphicsPosition_0 [this]
@@ -198,11 +206,13 @@
 (defn jm_setX_1 [this p_x]
   (let [ l_x (volatile! p_x)]
         (JR/fset this :x @l_x)))
+(JR/signature 'BasicHud :jm_setX_1 "I" 'jm_setX_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/fset this :basicColor @l_basicColor)))
+(JR/signature 'BasicHud :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -213,6 +223,7 @@
 (defn jm_setY_1 [this p_y]
   (let [ l_y (volatile! p_y)]
         (JR/fset this :y @l_y)))
+(JR/signature 'BasicHud :jm_setY_1 "I" 'jm_setY_1)
 
     
 (defn jm_getY_0 [this]
@@ -226,6 +237,7 @@
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/invoke this :jm_getBasicColorP_0))
         (JR/invoke @l_graphics :jm_drawString_4 @l_string (JR/fget this :x) (JR/invoke this :jm_getY_0) (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))
         (JR/invoke @l_graphics :jm_drawString_4 @l_string2 (unchecked-int (unchecked-add (JR/fget this :x) @l_offset)) (JR/invoke this :jm_getY_0) (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))))
+(JR/signature 'BasicHud :jm_paintSSO_4 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;Ljava/lang/String;I" 'jm_paintSSO_4)
 
     
 (defn jm_paintSSOO_5 [this p_graphics p_string p_string2 p_offset p_offset2]
@@ -234,6 +246,7 @@
         (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke this :jm_getColor_0))
         (JR/invoke @l_graphics :jm_drawString_4 @l_string (unchecked-int (unchecked-add (JR/fget this :x) @l_offset)) (JR/invoke this :jm_getY_0) (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))
         (JR/invoke @l_graphics :jm_drawString_4 @l_string2 (unchecked-int (unchecked-add (JR/fget this :x) @l_offset2)) (JR/invoke this :jm_getY_0) (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))))
+(JR/signature 'BasicHud :jm_paintSSOO_5 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;Ljava/lang/String;II" 'jm_paintSSOO_5)
 
     
 (defn jm_paintDXY_9 [this p_graphics p_charArray p_offset p_len p_charArray2 p_offset2 p_len2 p_xOffset p_xOffset2]
@@ -243,6 +256,7 @@
         (vreset! l_y (JR/invoke this :jm_getY_0))
         (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray @l_offset @l_len (unchecked-int (unchecked-add (JR/fget this :x) @l_xOffset)) @l_y (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))
         (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray2 @l_offset2 @l_len2 (unchecked-int (unchecked-add (JR/fget this :x) @l_xOffset2)) @l_y (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))))
+(JR/signature 'BasicHud :jm_paintDXY_9 "Ljavax/microedition/lcdui/Graphics;[CII[CIIII" 'jm_paintDXY_9)
 
     
 (defn jm_paintDX_8 [this p_graphics p_charArray p_offset p_len p_charArray2 p_offset2 p_len2 p_xOffset]
@@ -252,6 +266,7 @@
         (vreset! l_y (JR/invoke this :jm_getY_0))
         (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray @l_offset @l_len (JR/fget this :x) @l_y (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))
         (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray2 @l_offset2 @l_len2 (unchecked-int (unchecked-add (JR/fget this :x) @l_xOffset)) @l_y (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))))
+(JR/signature 'BasicHud :jm_paintDX_8 "Ljavax/microedition/lcdui/Graphics;[CII[CIII" 'jm_paintDX_8)
 
     
 (defn jm_paintOffsetAndLength_4 [this p_graphics p_charArray p_offset p_len]
@@ -260,6 +275,7 @@
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/invoke this :jm_getBasicColorP_0))
         (vreset! l_y (JR/invoke this :jm_getY_0))
         (JR/invoke @l_graphics :jm_drawChars_6 @l_charArray @l_offset @l_len (JR/fget this :x) @l_y (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))))
+(JR/signature 'BasicHud :jm_paintOffsetAndLength_4 "Ljavax/microedition/lcdui/Graphics;[CII" 'jm_paintOffsetAndLength_4)
 
     
 (defn jm_paintString_2 [this p_graphics p_string]
@@ -268,6 +284,7 @@
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/invoke this :jm_getBasicColorP_0))
         (vreset! l_y (unchecked-int (unchecked-add (JR/invoke this :jm_getY_0) (JR/fget this :offsetY))))
         (JR/invoke @l_graphics :jm_drawString_4 @l_string (JR/fget this :x) @l_y (JR/invoke (JR/fget this :hudGraphicsPosition) :jm_getAnchor_0))))
+(JR/signature 'BasicHud :jm_paintString_2 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;" 'jm_paintString_2)
 
 
 

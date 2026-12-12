@@ -57,10 +57,10 @@
 
     
 (defn jm_removeAllListeners_0 [this]
-  (let []
+  (locking this (let []
         (JR/invoke (JR/fget this :pressGameKeyEventHandler) :jm_removeAllListeners_0)
         (JR/invoke (JR/fget this :upGameKeyEventHandler) :jm_removeAllListeners_0)
-        (JR/invoke (JR/fget this :downGameKeyEventHandler) :jm_removeAllListeners_0)))
+        (JR/invoke (JR/fget this :downGameKeyEventHandler) :jm_removeAllListeners_0))))
 
     
 (defn jm_addListenerForPlayer_2 [this p_eventListenerInterface p_playerInputId]
@@ -69,6 +69,7 @@
         (JR/invoke (JR/fget this :pressGameKeyEventHandler) :jm_addListenerSingleThreaded_1 @l_eventListenerInterface)
         (JR/invoke (JR/invoke (JR/fget this :upGameKeyEventHandler) :jm_getInstanceForPlayer_1 @l_playerInputId) :jm_addListenerSingleThreaded_1 @l_eventListenerInterface)
         (JR/invoke (JR/invoke (JR/fget this :downGameKeyEventHandler) :jm_getInstanceForPlayer_1 @l_playerInputId) :jm_addListenerSingleThreaded_1 @l_eventListenerInterface)))
+(JR/signature 'GameKeyEventHandler :jm_addListenerForPlayer_2 "Lorg/allbinary/logic/util/event/EventListenerInterface;I" 'jm_addListenerForPlayer_2)
 
     
 (defn jm_addListener_1 [this p_eventListenerInterface]
@@ -77,6 +78,7 @@
         (JR/invoke (JR/fget this :pressGameKeyEventHandler) :jm_addListenerSingleThreaded_1 @l_eventListenerInterface)
         (JR/invoke (JR/fget this :upGameKeyEventHandler) :jm_addListenerSingleThreaded_1 @l_eventListenerInterface)
         (JR/invoke (JR/fget this :downGameKeyEventHandler) :jm_addListenerSingleThreaded_1 @l_eventListenerInterface)))
+(JR/signature 'GameKeyEventHandler :jm_addListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_addListener_1)
 
     
 (defn jm_removeListener_1 [this p_eventListenerInterface]
@@ -85,6 +87,7 @@
         (JR/invoke (JR/fget this :pressGameKeyEventHandler) :jm_removeListenerSingleThreaded_1 @l_eventListenerInterface)
         (JR/invoke (JR/fget this :upGameKeyEventHandler) :jm_removeListenerSingleThreaded_1 @l_eventListenerInterface)
         (JR/invoke (JR/fget this :downGameKeyEventHandler) :jm_removeListenerSingleThreaded_1 @l_eventListenerInterface)))
+(JR/signature 'GameKeyEventHandler :jm_removeListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListener_1)
 
 
 

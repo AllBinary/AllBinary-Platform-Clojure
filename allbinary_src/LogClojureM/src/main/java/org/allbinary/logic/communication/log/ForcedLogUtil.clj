@@ -40,7 +40,7 @@
 (defn jm_log_2 [p_message p_anyType]
   (let [this nil l_message (volatile! p_message) l_anyType (volatile! p_anyType) l_e (volatile! nil)]
         (try (do
-            (JR/jthrow (new java.lang.Exception @l_message)))
+            (JR/jthrow (JR/jvm-new java.lang.Exception @l_message)))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EXCEPTION) @l_anyType "log" @l_e)) :else (throw jt)))))))

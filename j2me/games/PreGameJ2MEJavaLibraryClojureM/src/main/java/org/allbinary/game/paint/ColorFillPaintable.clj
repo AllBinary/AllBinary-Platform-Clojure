@@ -45,6 +45,7 @@
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke @l_graphics :jm_setColor_1 (JR/fget this :colorP))
         (JR/invoke @l_graphics :jm_fillRect_4 0 0 (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastWidth_0) (JR/invoke (JR/fget this :displayInfoSingleton) :jm_getLastHeight_0))))
+(JR/signature 'ColorFillPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

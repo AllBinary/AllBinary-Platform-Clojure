@@ -43,17 +43,17 @@
     
 (defn jm_getIconLayer_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
     
 (defn jm_getAnimationInterface_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
     
 (defn jm_getPickedUpLayerType_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
 
 

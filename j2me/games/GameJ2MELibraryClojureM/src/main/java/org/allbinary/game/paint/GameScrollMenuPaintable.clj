@@ -44,11 +44,13 @@
 (defn jm_setState_1 [this p_state]
   (let [ l_state (volatile! p_state)]
         (JR/invoke this :jm_setCurrentStatePaintable_1 (JR/invoke this :jm_getMainDemoStatePaintable_0))))
+(JR/signature 'GameScrollMenuPaintable :jm_setState_1 "I" 'jm_setState_1)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         nil))
+(JR/signature 'GameScrollMenuPaintable :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_setColor_1 [this p_basicColor]
@@ -67,6 +69,7 @@
             (if (some? @l_stringComponent)
                 (do
                 (JR/invoke @l_stringComponent :jm_setForegroundBasicColor_1 @l_basicColor)))))))
+(JR/signature 'GameScrollMenuPaintable :jm_setColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setColor_1)
 
 
 

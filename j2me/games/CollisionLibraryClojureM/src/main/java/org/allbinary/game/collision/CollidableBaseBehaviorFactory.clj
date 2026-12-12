@@ -39,7 +39,7 @@
     
 (defn jm_createBehavior_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
 
 

@@ -52,15 +52,16 @@
             (vreset! l_features (JR/scall 'Features :jm_getInstance_0))
             (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_mainFeatureFactory :LOAD_ALL))
                 (do
-                (JR/invoke this :jm_initGame_3 @l_abeClientInformation @l_canvas @l_gameInitializationInterfaceFactoryInterface))
+                (GameInitializationUtil/jm_initGame_3 this @l_abeClientInformation @l_canvas @l_gameInitializationInterfaceFactoryInterface))
                 (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_mainFeatureFactory :LOAD_ONDEMAND))
                 (do
                 (vreset! l_resourceLoadingLevelFactory (JR/scall 'ResourceLoadingLevelFactory :jm_getInstance_0))
                 (JR/invoke @l_gameInitializationInterface :jm_init_3 @l_abeClientInformation (JR/invoke @l_canvas :jm_getCustomCommandListener_0) (JR/invoke (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY) :jm_getLevel_0))
                 (JR/invoke (JR/fget this :EVENT) :jm_setResourceLoadingLevel_1 (JR/fget @l_resourceLoadingLevelFactory :LOAD_EARLY)))
                 (do
-                (JR/jthrow (new java.lang.Exception "No Loading Feature Available")))))
+                (JR/jthrow (JR/jvm-new java.lang.Exception "No Loading Feature Available")))))
             (JR/invoke (JR/scall 'GameInitializedEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :EVENT))))))
+(JR/signature 'GameInitializationUtil :jm_initDemo_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/graphics/displayable/MyCanvas;Lorg/allbinary/game/init/BasicBuildGameInitializerFactory;" 'jm_initDemo_3)
 
     
 (defn jm_initGame_3 [this p_abeClientInformation p_canvas p_gameInitializationInterfaceFactoryInterface]
@@ -73,6 +74,7 @@
             (JR/invoke (JR/fget this :EVENT) :jm_setResourceLoadingLevel_1 (JR/fget @l_resourceLoadingLevelFactory :LOAD_ALL))
             (JR/invoke (JR/scall 'GameInitializedEventHandler :jm_getInstance_0) :jm_fireEvent_1 (JR/fget this :EVENT))
             (JR/invoke (JR/scall 'ChangedGameFeatureListener :jm_getInstance_0) :jm_remove_1 (JR/fget (JR/scall 'MainFeatureFactory :jm_getInstance_0) :STATIC))))))
+(JR/signature 'GameInitializationUtil :jm_initGame_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/graphics/displayable/MyCanvas;Lorg/allbinary/game/init/BasicBuildGameInitializerFactory;" 'jm_initGame_3)
 
     
 (defn jm_getInstance_0 []

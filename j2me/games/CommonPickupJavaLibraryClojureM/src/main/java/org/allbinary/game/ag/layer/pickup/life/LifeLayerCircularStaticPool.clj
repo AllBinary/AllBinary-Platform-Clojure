@@ -46,6 +46,7 @@
         (vreset! l_lifeInterfaceCompositeInterface @l_sourceLayerInterface)
         (vreset! l_lifeInterface (JR/invoke @l_lifeInterfaceCompositeInterface :jm_getLifeInterface_0))
         (JR/invoke @l_lifeLayer :jm_visit_1 @l_lifeInterface)))
+(JR/signature 'LifeLayerCircularStaticPool :jm_visit_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_visit_1)
 
 
 

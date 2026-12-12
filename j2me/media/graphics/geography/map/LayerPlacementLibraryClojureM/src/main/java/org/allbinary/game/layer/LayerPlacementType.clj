@@ -49,6 +49,7 @@
 (defn jm_setType_1 [this p_type]
   (let [ l_type (volatile! p_type)]
         (JR/fset this :type @l_type)))
+(JR/signature 'LayerPlacementType :jm_setType_1 "I" 'jm_setType_1)
 
 
 

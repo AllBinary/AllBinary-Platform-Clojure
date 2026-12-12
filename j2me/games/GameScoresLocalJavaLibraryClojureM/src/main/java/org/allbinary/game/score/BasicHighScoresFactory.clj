@@ -45,6 +45,7 @@
   (let [ l_gameInfo (volatile! p_gameInfo) l_highScoresResultsListener (volatile! p_highScoresResultsListener)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Getting Local HighScores" this (JR/fget this :FETCH))
         (JR/invoke this :jm_fetchHighScoresPreload_3 @l_gameInfo @l_highScoresResultsListener true)))
+(JR/signature 'BasicHighScoresFactory :jm_fetchHighScores_2 "Lorg/allbinary/game/GameInfo;Lorg/allbinary/game/score/HighScoresResultsListener;" 'jm_fetchHighScores_2)
 
     
 (defn jm_fetchHighScoresPreload_3 [this p_gameInfo p_highScoresResultsListener p_preload]
@@ -55,6 +56,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget this :FETCH) @l_e)) :else (throw jt)))))))
+(JR/signature 'BasicHighScoresFactory :jm_fetchHighScoresPreload_3 "Lorg/allbinary/game/GameInfo;Lorg/allbinary/game/score/HighScoresResultsListener;Z" 'jm_fetchHighScoresPreload_3)
 
     
 (defn jm_createHighScoresHelper_0 [this]

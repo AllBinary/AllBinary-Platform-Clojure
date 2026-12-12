@@ -58,7 +58,7 @@
 
     
 (defn jm_getOperatingSystemInstance_0 [this]
-  (let [ l_operatingSystems (volatile! nil) l_systemProperties (volatile! nil) l_osName (volatile! nil) l_osArch (volatile! nil) l_osVersion (volatile! nil) l_log (volatile! nil) l_e (volatile! nil)](JR/method
+  (locking this (let [ l_operatingSystems (volatile! nil) l_systemProperties (volatile! nil) l_osName (volatile! nil) l_osArch (volatile! nil) l_osVersion (volatile! nil) l_log (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_operatingSystems (JR/scall 'OperatingSystems :jm_getInstance_0))
             (vreset! l_systemProperties (JR/scall 'SystemProperties :jm_getInstance_0))
@@ -88,7 +88,7 @@
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Found a Solaris OS" this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE))))
                     (JR/fset this :genericOperatingSystem (JR/invoke (JR/scall 'SolarisOperatingSystemFactory :jm_getInstance_0) :jm_getOperatingSystemInstance_0)))
                     (do
-                    (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "OS Not Supported: ") :jm_append_1 @l_osName))))))))
+                    (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "OS Not Supported: ") :jm_append_1 @l_osName))))))))
                 (vreset! l_log (JR/scall 'LogFactory :jm_getInstanceF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "OperatingSystem Info: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 (JR/fget this :genericOperatingSystem)))) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE)))
                 (JR/println* (JR/to-string-of @l_log))
                 (JR/invoke (JR/fget this :logUtil) :jm_putL_1 @l_log)))
@@ -98,7 +98,7 @@
             (if (JR/invoke (JR/sget 'LogConfigTypes "LOGGING") :jm_contains_1 (JR/fget (JR/scall 'LogConfigTypeFactory :jm_getInstance_0) :FACTORYERROR))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :GET_INSTANCE) @l_e)))
-            (JR/jreturn (JR/sget 'NoOperatingSystem "NO_OPERATING_SYSTEM"))) :else (throw jt))))))))
+            (JR/jreturn (JR/sget 'NoOperatingSystem "NO_OPERATING_SYSTEM"))) :else (throw jt)))))))))
 
 
 

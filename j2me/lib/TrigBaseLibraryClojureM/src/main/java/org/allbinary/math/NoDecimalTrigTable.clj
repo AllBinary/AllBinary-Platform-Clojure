@@ -1144,16 +1144,19 @@
 (defn jm_sin_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
         (JR/aget* (JR/fget this :noDecimalSin) @l_angle)))
+(JR/signature 'NoDecimalTrigTable :jm_sin_1 "I" 'jm_sin_1)
 
     
 (defn jm_cos_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
         (JR/aget* (JR/fget this :noDecimalCos) @l_angle)))
+(JR/signature 'NoDecimalTrigTable :jm_cos_1 "I" 'jm_cos_1)
 
     
 (defn jm_tan_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
         (JR/aget* (JR/fget this :noDecimalTan) @l_angle)))
+(JR/signature 'NoDecimalTrigTable :jm_tan_1 "I" 'jm_tan_1)
 
     
 (defn jm_antiTan_2 [this p_dx p_dy]
@@ -1215,7 +1218,8 @@
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'PositionStrings :jm_getInstance_0) :DX_LABEL))
         (JR/invoke @l_stringBuffer :jm_appendint_1 @l_dy)
-        (JR/jthrow (new java.lang.Exception (JR/to-string-of @l_stringBuffer))))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer))))))
+(JR/signature 'NoDecimalTrigTable :jm_antiTan_2 "II" 'jm_antiTan_2)
 
     
 (defn jm_antiTanDebug_4 [this p_screenX p_screenY p_targetX p_targetY]
@@ -1251,6 +1255,7 @@
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringMaker :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :INDEX_LABEL)) :jm_appendint_1 @l_index) :jm_append_1 " index2: ") :jm_appendint_1 @l_index2) :jm_append_1 (JR/fget (JR/scall 'PositionStrings :jm_getInstance_0) :DX_LABEL)) :jm_appendint_1 (JR/aget* @l_dx @l_index)) :jm_append_1 (JR/fget (JR/scall 'PositionStrings :jm_getInstance_0) :DY_LABEL)) :jm_appendint_1 (JR/aget* @l_dy @l_index2)) :jm_append_1 @l_TARGET_ANGLE) :jm_appendshort_1 @l_angleOfTarget) :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :EQUALS)) :jm_appendshort_1 (JR/invoke @l_angle :jm_getValue_0))) this @l_METHOD_NAME)))))
         (vreset! l_angleOfTarget (JR/invoke this :jm_antiTan_2 (JR/aget* @l_dx 0) (JR/aget* @l_dy 0)))
         @l_angleOfTarget))
+(JR/signature 'NoDecimalTrigTable :jm_antiTanDebug_4 "IIII" 'jm_antiTanDebug_4)
 
 
 

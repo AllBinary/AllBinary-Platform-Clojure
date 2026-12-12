@@ -55,6 +55,7 @@
         (vreset! l_featuredResourceFactory (JR/scall 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getInstance_0))
         (JR/invoke @l_featuredResourceFactory :jm_init_1 @l_level)
         (JR/invoke (JR/scall 'FeaturedResourceRelativeRelationshipFactory :jm_getInstance_0) :jm_init_1 @l_level)))
+(JR/signature 'FeatureResourceInitializationUtil :jm_init_1 "I" 'jm_init_1)
 
 
 

@@ -80,7 +80,7 @@
                     (do
                     (vreset! l_operatingSystemInterface (WindowsOS/jnew_0)))
                     (do
-                    (JR/jthrow (new java.lang.Exception (str (JR/s "Specific Windows OS Not Supported: ") (JR/s @l_osName)))))))))))))
+                    (JR/jthrow (JR/jvm-new java.lang.Exception (str (JR/s "Specific Windows OS Not Supported: ") (JR/s @l_osName)))))))))))))
             (JR/jreturn @l_operatingSystemInterface))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)

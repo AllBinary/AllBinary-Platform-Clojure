@@ -96,11 +96,13 @@
             (JR/invoke @l_stringBuffer :jm_append_1 " == ")
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke @l_stringUtil :jm_toString_1 @l_mappedToInput))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "InputMapping::remove")))))
+(JR/signature 'InputMapping :jm_remove_2 "Lorg/allbinary/game/input/Input;Lorg/allbinary/game/input/Input;" 'jm_remove_2)
 
     
 (defn jm_addMapping_1 [this p_inputToGameKeyMapping]
   (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'InputMapping :jm_addMapping_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_addMapping_1)
 
     
 (defn jm_add_2 [this p_input p_mappedToInput]
@@ -110,11 +112,13 @@
             (do
             (JR/invoke @l_list :jm_add_1 @l_mappedToInput)
             (JR/invoke (JR/fget this :mappedList) :jm_add_1 @l_mappedToInput)))))
+(JR/signature 'InputMapping :jm_add_2 "Lorg/allbinary/game/input/Input;Lorg/allbinary/game/input/Input;" 'jm_add_2)
 
     
 (defn jm_isMapped_1 [this p_input]
   (let [ l_input (volatile! p_input)]
         (JR/invoke (JR/fget this :mappedList) :jm_contains_1 @l_input)))
+(JR/signature 'InputMapping :jm_isMapped_1 "Lorg/allbinary/game/input/Input;" 'jm_isMapped_1)
 
     
 (defn jm_getMappedInput_1 [this p_id]
@@ -126,6 +130,7 @@
             (JR/invoke (JR/fget this :hashtable) :jm_put_2 @l_id @l_list)
             (JR/jreturn @l_list)))
         @l_mappingInputCanBeNullList)))
+(JR/signature 'InputMapping :jm_getMappedInput_1 "Lorg/allbinary/game/input/Input;" 'jm_getMappedInput_1)
 
     
 (defn jm_getHashtable_0 [this]

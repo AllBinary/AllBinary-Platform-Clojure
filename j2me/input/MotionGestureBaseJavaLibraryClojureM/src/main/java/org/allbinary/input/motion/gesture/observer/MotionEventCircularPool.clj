@@ -50,8 +50,9 @@
 
     
 (defn jm_getInstance_1 [this p_motionGestureInput]
-  (let [ l_motionGestureInput (volatile! p_motionGestureInput)]
-        (JR/invoke (JR/fget this :eventPool) :jm_getInstance_1 (unchecked-int (unchecked-subtract (JR/invoke @l_motionGestureInput :jm_getId_0) (JR/fget this :MIN))))))
+  (locking this (let [ l_motionGestureInput (volatile! p_motionGestureInput)]
+        (JR/invoke (JR/fget this :eventPool) :jm_getInstance_1 (unchecked-int (unchecked-subtract (JR/invoke @l_motionGestureInput :jm_getId_0) (JR/fget this :MIN)))))))
+(JR/signature 'MotionEventCircularPool :jm_getInstance_1 "Lorg/allbinary/input/motion/gesture/MotionGestureInput;" 'jm_getInstance_1)
 
 
 

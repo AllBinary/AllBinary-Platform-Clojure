@@ -56,6 +56,7 @@
             false)
             (do
             true))))
+(JR/signature 'RectangleCollisionUtil :jm_isCollision_8 "IIIIIIII" 'jm_isCollision_8)
 
     
 (defn jm_isInside_6 [this p_rectX1 p_rectY1 p_rectX2 p_rectY2 p_x p_y]
@@ -65,6 +66,7 @@
             false)
             (do
             true))))
+(JR/signature 'RectangleCollisionUtil :jm_isInside_6 "IIIIII" 'jm_isInside_6)
 
 
 

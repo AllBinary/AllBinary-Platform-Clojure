@@ -49,6 +49,7 @@
 (defn jm_isChangedGameConfiguration_1 [this p_gameConfiguration]
   (let [ l_gameConfiguration (volatile! p_gameConfiguration)]
         (JR/invoke (JR/fget this :list) :jm_contains_1 @l_gameConfiguration)))
+(JR/signature 'ChangedGameFeatureListener :jm_isChangedGameConfiguration_1 "Lorg/allbinary/game/configuration/GameConfiguration;" 'jm_isChangedGameConfiguration_1)
 
 
 

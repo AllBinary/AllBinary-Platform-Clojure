@@ -56,6 +56,7 @@
         (if (not (JR/invoke (JR/fget this :list) :jm_contains_1 @l_layerInterface))
             (do
             (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterface)))))
+(JR/signature 'ViewPositionEventHandler :jm_addListener_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_addListener_1)
 
     
 (defn jm_removeAllListeners_0 [this]
@@ -68,6 +69,7 @@
   (let [ l_eventListenerInterface (volatile! p_eventListenerInterface)]
         (JR/invoke (JR/fget this :list) :jm_remove_1 @l_eventListenerInterface)
         (JR/invoke-super 'BasicEventHandler this :jm_removeListener_1 @l_eventListenerInterface)))
+(JR/signature 'ViewPositionEventHandler :jm_removeListener_1 "Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_removeListener_1)
 
     
 (defn jm_fireEvent_1 [this p_eventObject]
@@ -81,12 +83,14 @@
                     (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :FIRE_EVENT) @l_e)) :else (throw jt)))))))
         (JR/invoke-super 'BasicEventHandler this :jm_fireEvent_1 @l_eventObject)))
+(JR/signature 'ViewPositionEventHandler :jm_fireEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_fireEvent_1)
 
     
 (defn jm_process_2 [this p_eventObject p_eventListenerInterface]
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_viewPositionEventListenerInterface (volatile! nil)]
         (vreset! l_viewPositionEventListenerInterface @l_eventListenerInterface)
         (JR/invoke @l_viewPositionEventListenerInterface :jm_onChangeEvent_1 @l_eventObject)))
+(JR/signature 'ViewPositionEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 
 

@@ -40,7 +40,7 @@
 (defn jinit_2 [this p_point p_anchor]
   (let [ l_point (volatile! p_point) l_anchor (volatile! p_anchor)]
     nil (jinitfields this)
-        (JR/invoke this :jm_setAnchor_1 @l_anchor)
+        (HudGraphicsPosition/jm_setAnchor_1 this @l_anchor)
         (JR/invoke this :jm_setPoint_1 @l_point))
   this)
 
@@ -56,6 +56,7 @@
 (defn jm_setAnchor_1 [this p_anchor]
   (let [ l_anchor (volatile! p_anchor)]
         (JR/fset this :anchor @l_anchor)))
+(JR/signature 'HudGraphicsPosition :jm_setAnchor_1 "I" 'jm_setAnchor_1)
 
     
 (defn jm_getPoint_0 [this]
@@ -66,6 +67,7 @@
 (defn jm_setPoint_1 [this p_point]
   (let [ l_point (volatile! p_point)]
         (JR/fset this :point @l_point)))
+(JR/signature 'HudGraphicsPosition :jm_setPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setPoint_1)
 
 
 

@@ -214,6 +214,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isSubmission_1 "Lorg/allbinary/game/input/Input;" 'jm_isSubmission_1)
 
     
 (defn jm_isDelete_1 [this p_input]
@@ -222,6 +223,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isDelete_1 "Lorg/allbinary/game/input/Input;" 'jm_isDelete_1)
 
     
 (defn jm_isBackSpace_1 [this p_input]
@@ -230,6 +232,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isBackSpace_1 "Lorg/allbinary/game/input/Input;" 'jm_isBackSpace_1)
 
     
 (defn jm_isUp_1 [this p_input]
@@ -238,6 +241,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isUp_1 "Lorg/allbinary/game/input/Input;" 'jm_isUp_1)
 
     
 (defn jm_isDown_1 [this p_input]
@@ -246,6 +250,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isDown_1 "Lorg/allbinary/game/input/Input;" 'jm_isDown_1)
 
     
 (defn jm_isLeft_1 [this p_input]
@@ -254,6 +259,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isLeft_1 "Lorg/allbinary/game/input/Input;" 'jm_isLeft_1)
 
     
 (defn jm_isRight_1 [this p_input]
@@ -262,6 +268,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isRight_1 "Lorg/allbinary/game/input/Input;" 'jm_isRight_1)
 
     
 (defn jm_isEnter_1 [this p_input]
@@ -270,6 +277,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'PCKeyFactory :jm_isEnter_1 "Lorg/allbinary/game/input/Input;" 'jm_isEnter_1)
 
 
 

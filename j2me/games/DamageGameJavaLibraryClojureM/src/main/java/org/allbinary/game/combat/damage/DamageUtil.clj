@@ -56,6 +56,7 @@
 (defn jm_process_2 [this p_damageableInterface p_damageableInterface2]
   (let [ l_damageableInterface (volatile! p_damageableInterface) l_damageableInterface2 (volatile! p_damageableInterface2)]
         (JR/invoke @l_damageableInterface :jm_damage_2 (JR/invoke @l_damageableInterface2 :jm_getDamage_1 0) 0)))
+(JR/signature 'DamageUtil :jm_process_2 "Lorg/allbinary/game/combat/damage/DamageableInterface;Lorg/allbinary/game/combat/damage/DamageableInterface;" 'jm_process_2)
 
     
 (defn jm_debugDamage_2 [this p_collidableInterfaceCompositeInterface1 p_collidableInterfaceCompositeInterface]
@@ -72,6 +73,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 " damage: ")
             (JR/invoke @l_stringBuffer :jm_appendint_1 @l_damage)
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) @l_collidableInterfaceCompositeInterface1 (JR/fget this :COLLIDE))))))
+(JR/signature 'DamageUtil :jm_debugDamage_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_debugDamage_2)
 
 
 

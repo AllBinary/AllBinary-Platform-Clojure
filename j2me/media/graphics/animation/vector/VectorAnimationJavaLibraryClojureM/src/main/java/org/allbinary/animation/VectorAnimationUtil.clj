@@ -64,6 +64,7 @@
                 (JR/aset* (JR/aget* (JR/aget* @l_points @l_index) @l_pointIndex) 0 (JR/aget* (JR/aget* @l_framePoints @l_pointIndex) 0))
                 (JR/aset* (JR/aget* (JR/aget* @l_points @l_index) @l_pointIndex) 1 (JR/aget* (JR/aget* @l_framePoints @l_pointIndex) 1))))))
         @l_points))
+(JR/signature 'VectorAnimationUtil :jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 "Lorg/allbinary/util/BasicArrayList;I" 'jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2)
 
     
 (defn jm_toAnimationArrayFromListOfPointList_1 [this p_vector]
@@ -82,6 +83,7 @@
                 (JR/aset* (JR/aget* (JR/aget* @l_points @l_index) @l_pointIndex) 0 (JR/aget* (JR/aget* @l_framePoints @l_pointIndex) 0))
                 (JR/aset* (JR/aget* (JR/aget* @l_points @l_index) @l_pointIndex) 1 (JR/aget* (JR/aget* @l_framePoints @l_pointIndex) 1))))))
         @l_points))
+(JR/signature 'VectorAnimationUtil :jm_toAnimationArrayFromListOfPointList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_toAnimationArrayFromListOfPointList_1)
 
     
 (defn jm_toFrameArrayFromPointBasicArrayList_1 [this p_list]
@@ -94,6 +96,7 @@
             (JR/aset* (JR/aget* @l_points @l_index) 0 (JR/invoke @l_nextPoint :jm_getX_0))
             (JR/aset* (JR/aget* @l_points @l_index) 1 (JR/invoke @l_nextPoint :jm_getY_0))))
         @l_points))
+(JR/signature 'VectorAnimationUtil :jm_toFrameArrayFromPointBasicArrayList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_toFrameArrayFromPointBasicArrayList_1)
 
 
 

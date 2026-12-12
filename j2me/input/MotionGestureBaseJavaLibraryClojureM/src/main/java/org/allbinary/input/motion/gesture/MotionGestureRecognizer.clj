@@ -79,6 +79,7 @@
         (JR/invoke @l_event :jm_setCurrentPoint_1 @l_current)
         (JR/invoke (JR/fget this :motionGesturesHandler) :jm_fireEvent_1 @l_event)
         true))
+(JR/signature 'MotionGestureRecognizer :jm_processPressedMotionEvent_3 "Lorg/allbinary/graphics/GPoint;II" 'jm_processPressedMotionEvent_3)
 
     
 (defn jm_processReleasedMotionEvent_3 [this p_current p_deviceId p_button]
@@ -88,6 +89,7 @@
         (JR/invoke @l_event :jm_setCurrentPoint_1 @l_current)
         (JR/invoke (JR/fget this :motionGesturesHandler) :jm_fireEvent_1 @l_event)
         true))
+(JR/signature 'MotionGestureRecognizer :jm_processReleasedMotionEvent_3 "Lorg/allbinary/graphics/GPoint;II" 'jm_processReleasedMotionEvent_3)
 
     
 (defn jm_processDraggedMotionEvent_3 [this p_current p_deviceId p_buttonMask]
@@ -151,6 +153,7 @@
         (JR/invoke @l_event :jm_setCurrentPoint_1 @l_current)
         (JR/invoke (JR/fget this :motionGesturesHandler) :jm_fireEvent_1 @l_event)
         nil)))
+(JR/signature 'MotionGestureRecognizer :jm_processDraggedMotionEvent_3 "Lorg/allbinary/graphics/GPoint;II" 'jm_processDraggedMotionEvent_3)
 
     
 (defn jm_processMovedMotionEvent_3 [this p_current p_deviceId p_button]
@@ -160,6 +163,7 @@
         (JR/invoke @l_event :jm_setCurrentPoint_1 @l_current)
         (JR/invoke (JR/fget this :movedMotionGesturesHandler) :jm_fireEvent_1 @l_event)
         true))
+(JR/signature 'MotionGestureRecognizer :jm_processMovedMotionEvent_3 "Lorg/allbinary/graphics/GPoint;II" 'jm_processMovedMotionEvent_3)
 
     
 (defn jm_processScrolledMotionEvent_3 [this p_current p_deviceId p_button]
@@ -177,6 +181,7 @@
         (JR/invoke @l_event :jm_setCurrentPoint_1 @l_current)
         (JR/invoke (JR/fget this :scrolledMotionGesturesHandler) :jm_fireEvent_1 @l_event)
         true))
+(JR/signature 'MotionGestureRecognizer :jm_processScrolledMotionEvent_3 "Lorg/allbinary/graphics/GPoint;II" 'jm_processScrolledMotionEvent_3)
 
     
 (defn jm_getMotionGesturesHandler_0 [this]

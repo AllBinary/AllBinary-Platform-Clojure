@@ -52,16 +52,19 @@
   (let [ l_task (volatile! p_task)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_task)) :jm_appendlong_1 (java.lang.System/currentTimeMillis))) this (JR/fget (JR/fget this :threadPoolStrings) :ADD_TASK))
         (JR/invoke-super 'ThreadPool this :jm_runTask_1 @l_task)))
+(JR/signature 'PrimaryThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
     
 (defn jm_startTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :threadPoolStrings) :START_TASK)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_task))) this (JR/fget (JR/fget this :commonStrings) :RUN))))
+(JR/signature 'PrimaryThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :threadPoolStrings) :COMPLETE_TASK)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_task))) this (JR/fget (JR/fget this :commonStrings) :RUN))))
+(JR/signature 'PrimaryThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 
 
 

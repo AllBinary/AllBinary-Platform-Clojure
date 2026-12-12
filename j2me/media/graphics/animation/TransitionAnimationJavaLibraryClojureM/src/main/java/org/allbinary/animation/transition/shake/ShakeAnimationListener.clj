@@ -55,6 +55,7 @@
 (defn jm_onShakeEvent_1 [this p_shakeEvent]
   (let [ l_shakeEvent (volatile! p_shakeEvent)]
         nil))
+(JR/signature 'ShakeAnimationListener :jm_onShakeEvent_1 "Lorg/allbinary/animation/transition/shake/ShakeEvent;" 'jm_onShakeEvent_1)
 
     
 (defn jm_getType_0 [this]

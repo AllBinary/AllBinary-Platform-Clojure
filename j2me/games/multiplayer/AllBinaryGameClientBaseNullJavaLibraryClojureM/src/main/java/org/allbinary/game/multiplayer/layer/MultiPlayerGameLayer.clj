@@ -47,11 +47,13 @@
 (defn jm_setPingInfo_1 [this p_show]
   (let [ l_show (volatile! p_show)]
         nil))
+(JR/signature 'MultiPlayerGameLayer :jm_setPingInfo_1 "Z" 'jm_setPingInfo_1)
 
     
 (defn jm_setFiring_1 [this p_firing]
   (let [ l_firing (volatile! p_firing)]
         nil))
+(JR/signature 'MultiPlayerGameLayer :jm_setFiring_1 "S" 'jm_setFiring_1)
 
     
 (defn jm_getFiring_0 [this]

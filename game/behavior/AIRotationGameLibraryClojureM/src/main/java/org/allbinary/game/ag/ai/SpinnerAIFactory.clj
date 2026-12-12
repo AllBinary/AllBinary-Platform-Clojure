@@ -41,6 +41,7 @@
   (let [ l_hashtable (volatile! p_hashtable) l_ownerLayerInterface (volatile! p_ownerLayerInterface) l_gameInput (volatile! p_gameInput) l_direction (volatile! nil)]
         (vreset! l_direction (JR/afrom "INT" 1 [(JR/sget 'Canvas "LEFT")]))
         (SpinnerAI/jnew_3 @l_direction @l_ownerLayerInterface @l_gameInput)))
+(JR/signature 'SpinnerAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 
 

@@ -57,6 +57,7 @@
 (defn jm_getControl_1 [this p_controlType]
   (let [ l_controlType (volatile! p_controlType)]
         (NullControl/jnew_0)))
+(JR/signature 'NoPlayer :jm_getControl_1 "Ljava/lang/String;" 'jm_getControl_1)
 
     
 (defn jm_getControls_0 [this]

@@ -55,6 +55,7 @@
         (JR/fset this :x (JR/invoke @l_point :jm_getX_0))
         (JR/fset this :y (JR/invoke @l_point :jm_getY_0))
         (JR/fset this :formType @l_formType)))
+(JR/signature 'PaintableForm :jm_init_2 "Lorg/allbinary/graphics/Rectangle;Lorg/allbinary/graphics/form/FormType;" 'jm_init_2)
 
     
 (defn jm_getWidth_0 [this]

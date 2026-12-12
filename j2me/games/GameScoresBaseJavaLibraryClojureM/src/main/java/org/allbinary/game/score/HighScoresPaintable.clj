@@ -56,12 +56,14 @@
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
         (JR/fset this :charHeight (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'HighScoresPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject) l_colorChangeEvent (volatile! nil)]
         (vreset! l_colorChangeEvent @l_eventObject)
         (JR/fset this :basicColor (JR/invoke @l_colorChangeEvent :jm_getBasicColorP_0))))
+(JR/signature 'HighScoresPaintable :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -98,11 +100,13 @@
             (JR/invoke @l_graphics :jm_drawString_4 (JR/invoke @l_highScore :jm_getScoreString_0) (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract @l_width 10)) @l_largestSecondColumnWidth)) (unchecked-int (unchecked-multiply @l_charHeight @l_index)) (JR/fget this :anchor))
             (JR/vinc l_index 1 :int false)
             (JR/vinc l_vectorIndex 1 :int false))))
+(JR/signature 'HighScoresPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/fset this :basicColor @l_basicColor)))
+(JR/signature 'HighScoresPaintable :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -113,6 +117,7 @@
 (defn jm_setHighScores_1 [this p_highScores]
   (let [ l_highScores (volatile! p_highScores)]
         (JR/fset this :highScores @l_highScores)))
+(JR/signature 'HighScoresPaintable :jm_setHighScores_1 "Lorg/allbinary/game/score/HighScores;" 'jm_setHighScores_1)
 
 
 

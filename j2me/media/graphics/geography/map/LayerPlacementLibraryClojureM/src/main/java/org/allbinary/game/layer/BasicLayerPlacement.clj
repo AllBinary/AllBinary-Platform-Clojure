@@ -63,6 +63,7 @@
 (defn jm_setLayerType_1 [this p_layerType]
   (let [ l_layerType (volatile! p_layerType)]
         (JR/fset this :layerType @l_layerType)))
+(JR/signature 'BasicLayerPlacement :jm_setLayerType_1 "Lorg/allbinary/game/layer/LayerPlacementType;" 'jm_setLayerType_1)
 
 
 

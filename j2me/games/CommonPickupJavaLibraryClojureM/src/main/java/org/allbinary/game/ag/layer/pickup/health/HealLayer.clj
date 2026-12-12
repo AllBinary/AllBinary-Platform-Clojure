@@ -42,6 +42,7 @@
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'HealLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_visit_1 [this p_healthInterface]
@@ -51,6 +52,7 @@
             (JR/invoke @l_healthInterface :jm_healMax_0))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Heal attempt on dead: Does not currently occur" this "visit")))))
+(JR/signature 'HealLayer :jm_visit_1 "Lorg/allbinary/game/health/HealthInterface;" 'jm_visit_1)
 
 
 

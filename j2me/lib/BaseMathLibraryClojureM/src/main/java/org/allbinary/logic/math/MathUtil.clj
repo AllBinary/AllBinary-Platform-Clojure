@@ -43,6 +43,7 @@
             (vreset! l_digits (JR/idiv @l_digits 10))
             (JR/vinc l_total 1 :int false))
         @l_total))
+(JR/signature 'MathUtil :jm_getTotalDigits_1 "I" 'jm_getTotalDigits_1)
 
     
 (defn jm_sqrt_1 [this p_value]
@@ -56,6 +57,7 @@
             (vreset! l_accumulated @l_result)
             (vreset! l_result (JR/ishr (unchecked-int (unchecked-add @l_accumulated (JR/idiv @l_value @l_accumulated))) 1)))
         @l_accumulated)))
+(JR/signature 'MathUtil :jm_sqrt_1 "I" 'jm_sqrt_1)
 
     
 (defn jm_sqrtd_1 [this p_x]
@@ -71,26 +73,31 @@
             (JR/jfor false false (< @l_index (JR/fget this :ACCURACY)) (do (JR/vinc l_index 1 :int false))
             (vreset! l_result (/ (double (JR/add @l_result (/ (double (double (JR/c2i @l_x))) @l_result))) 2.0))))
         @l_result)))
+(JR/signature 'MathUtil :jm_sqrtd_1 "I" 'jm_sqrtd_1)
 
     
 (defn jm_abs_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (if (< @l_value 0) (unchecked-int (unchecked-negate (JR/c2i @l_value))) @l_value)))
+(JR/signature 'MathUtil :jm_abs_1 "I" 'jm_abs_1)
 
     
 (defn jm_abslong_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (if (< @l_value 0) (unchecked-negate @l_value) @l_value)))
+(JR/signature 'MathUtil :jm_abslong_1 "J" 'jm_abslong_1)
 
     
 (defn jm_min_2 [this p_value p_value2]
   (let [ l_value (volatile! p_value) l_value2 (volatile! p_value2)]
         (if (<= @l_value @l_value2) @l_value @l_value2)))
+(JR/signature 'MathUtil :jm_min_2 "II" 'jm_min_2)
 
     
 (defn jm_max_2 [this p_value p_value2]
   (let [ l_value (volatile! p_value) l_value2 (volatile! p_value2)]
         (if (>= @l_value @l_value2) @l_value @l_value2)))
+(JR/signature 'MathUtil :jm_max_2 "II" 'jm_max_2)
 
 
 

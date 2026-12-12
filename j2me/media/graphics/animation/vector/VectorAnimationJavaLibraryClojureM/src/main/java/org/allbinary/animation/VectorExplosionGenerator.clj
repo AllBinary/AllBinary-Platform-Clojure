@@ -67,7 +67,8 @@
             (vreset! l_point (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (JR/aset* (JR/aget* @l_points @l_index) 0 (JR/invoke @l_point :jm_getX_0))
             (JR/aset* (JR/aget* @l_points @l_index) 1 (JR/invoke @l_point :jm_getY_0))))
-        (JR/invoke this :jm_createListFromPoints_4 @l_list @l_points @l_howMuch @l_type)))
+        (VectorExplosionGenerator/jm_createListFromPoints_4 this @l_list @l_points @l_howMuch @l_type)))
+(JR/signature 'VectorExplosionGenerator :jm_createList_3 "Lorg/allbinary/util/BasicArrayList;ILorg/allbinary/animation/VectorExplosionType;" 'jm_createList_3)
 
     
 (defn jm_getInstance_3 [this p_points p_howMuch p_type]
@@ -76,19 +77,20 @@
         (vreset! l_tempBasicArrayList (JR/aget* (JR/fget @l_pointsBasicArrayList :objectArray) 0))
         (vreset! l_newPoints (JR/invoke (JR/fget this :vectorAnimationUtil) :jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 @l_pointsBasicArrayList (JR/invoke @l_tempBasicArrayList :jm_size_0)))
         @l_newPoints))
+(JR/signature 'VectorExplosionGenerator :jm_getInstance_3 "[[IILorg/allbinary/animation/VectorExplosionType;" 'jm_getInstance_3)
 
     
 (defn jm_getInstanceStartFrame_4 [this p_points p_howMuch p_type p_startFrame]
   (let [ l_points (volatile! p_points) l_howMuch (volatile! p_howMuch) l_type (volatile! p_type) l_startFrame (volatile! p_startFrame) l_pointsBasicArrayList (volatile! nil) l_frameIndex (volatile! nil) l_tempBasicArrayList (volatile! nil) l_pointBasicArrayList (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
             (vreset! l_pointsBasicArrayList (BasicArrayListS/jnew_1 @l_howMuch))
-            (JR/invoke @l_pointsBasicArrayList :jm_add_1 (JR/invoke this :jm_createPointsBasicArrayList_1 @l_points))
+            (JR/invoke @l_pointsBasicArrayList :jm_add_1 (VectorExplosionGenerator/jm_createPointsBasicArrayList_1 this @l_points))
             (vreset! l_frameIndex 0)
             (vreset! l_tempBasicArrayList nil)
             (vreset! l_pointBasicArrayList nil)
             (JR/jwhile false false (< @l_frameIndex @l_howMuch)
                 (vreset! l_tempBasicArrayList (JR/aget* (JR/fget @l_pointsBasicArrayList :objectArray) @l_frameIndex))
-                (vreset! l_pointBasicArrayList (JR/invoke this :jm_createListFromPoints_4 @l_tempBasicArrayList @l_points @l_howMuch @l_type))
+                (vreset! l_pointBasicArrayList (VectorExplosionGenerator/jm_createListFromPoints_4 this @l_tempBasicArrayList @l_points @l_howMuch @l_type))
                 (JR/invoke @l_pointsBasicArrayList :jm_add_1 @l_pointBasicArrayList)
                 (JR/vinc l_frameIndex 1 :int false))
             (if (not @l_startFrame)
@@ -98,6 +100,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/jthrow @l_e)) :else (throw jt))))))))
+(JR/signature 'VectorExplosionGenerator :jm_getInstanceStartFrame_4 "[[IILorg/allbinary/animation/VectorExplosionType;Z" 'jm_getInstanceStartFrame_4)
 
     
 (defn jm_createListFromPoints_4 [this p_tempBasicArrayList p_points p_howMuch p_type]
@@ -129,19 +132,21 @@
                 (JR/invoke @l_pointBasicArrayList :jm_add_1 (JR/aget* (JR/fget @l_tempBasicArrayList :objectArray) @l_index))
                 (JR/vinc l_index 1 :int false)))))
         @l_pointBasicArrayList))
+(JR/signature 'VectorExplosionGenerator :jm_createListFromPoints_4 "Lorg/allbinary/util/BasicArrayList;[[IILorg/allbinary/animation/VectorExplosionType;" 'jm_createListFromPoints_4)
 
     
 (defn jm_createPointsBasicArrayList_1 [this p_points]
   (let [ l_points (volatile! p_points) l_firstPointBasicArrayList (volatile! nil) l_pointFactory (volatile! nil) l_index (volatile! nil)]
         (if (== (JR/alen @l_points) 0)
             (do
-            (JR/jthrow (new java.lang.Exception "Not Points Provided"))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "Not Points Provided"))))
         (vreset! l_firstPointBasicArrayList (BasicArrayListS/jnew_1 (JR/alen @l_points)))
         (vreset! l_pointFactory (JR/scall 'PointFactory :jm_getInstance_0))
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index (JR/alen @l_points)) (do (JR/vinc l_index 1 :int false))
             (JR/invoke @l_firstPointBasicArrayList :jm_add_1 (JR/invoke @l_pointFactory :jm_createXY_2 (JR/aget* (JR/aget* @l_points @l_index) 0) (JR/aget* (JR/aget* @l_points @l_index) 1)))))
         @l_firstPointBasicArrayList))
+(JR/signature 'VectorExplosionGenerator :jm_createPointsBasicArrayList_1 "[[I" 'jm_createPointsBasicArrayList_1)
 
 
 

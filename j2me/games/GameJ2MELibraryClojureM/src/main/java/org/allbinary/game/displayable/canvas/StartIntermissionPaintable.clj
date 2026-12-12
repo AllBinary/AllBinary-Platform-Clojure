@@ -78,6 +78,7 @@
         (vreset! l_font (JR/invoke @l_graphics :jm_getFont_0))
         (JR/fset this :fontHeightP (JR/invoke @l_font :jm_getHeight_0))
         (JR/fset this :myFontProcessor (JR/scall 'MyFontProcessor :jm_getInstance_0))))
+(JR/signature 'StartIntermissionPaintable :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -97,6 +98,7 @@
             (JR/invoke @l_graphics :jm_drawString_4 (JR/aget* (JR/fget this :stringArray) @l_index) (unchecked-int (unchecked-subtract (JR/invoke @l_displayInfo :jm_getLastHalfWidth_0) @l_beginWidth)) (unchecked-int (unchecked-subtract (JR/invoke @l_displayInfo :jm_getLastHalfHeight_0) (JR/aget* (JR/fget this :lineYOffsetArray) @l_index))) (JR/fget this :anchor))))
         (JR/fset this :hasChanged false)
         (JR/invoke (JR/fget this :fontDebugFactory) :jm_setFont_2 @l_existingFont @l_graphics)))
+(JR/signature 'StartIntermissionPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_update_0 [this]
@@ -111,6 +113,7 @@
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/fset this :basicColor @l_basicColor)))
+(JR/signature 'StartIntermissionPaintable :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_getBasicColorP_0 [this]

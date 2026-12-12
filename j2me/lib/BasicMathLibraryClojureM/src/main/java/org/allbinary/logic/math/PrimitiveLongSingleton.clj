@@ -64,7 +64,8 @@
             (if (== (JR/c2i (JR/aget* (JR/fget this :NUMBER_CHAR_ARRAY) @l_index)) (JR/c2i @l_numberAsChar))
                 (do
                 (JR/jreturn (JR/aget* (JR/fget this :NUMBER_ARRAY) @l_index))))))
-        (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "numberAsChar was not in array: ") :jm_appendchar_1 @l_numberAsChar)))))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "numberAsChar was not in array: ") :jm_appendchar_1 @l_numberAsChar)))))))
+(JR/signature 'PrimitiveLongSingleton :jm_getNumberFromChar_1 "C" 'jm_getNumberFromChar_1)
 
 
 

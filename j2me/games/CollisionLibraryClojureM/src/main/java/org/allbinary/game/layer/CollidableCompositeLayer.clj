@@ -70,6 +70,7 @@
 (defn jm_setCollidableInferface_1 [this p_collidableInferface]
   (let [ l_collidableInferface (volatile! p_collidableInferface)]
         (JR/fset this :collidableInferface @l_collidableInferface)))
+(JR/signature 'CollidableCompositeLayer :jm_setCollidableInferface_1 "Lorg/allbinary/game/collision/CollidableBaseBehavior;" 'jm_setCollidableInferface_1)
 
     
 (defn jm_implmentsCollidableInterface_0 [this]
@@ -83,6 +84,7 @@
         (JR/invoke-super 'AllBinaryGameLayer this :jm_toStringAppend_1 @l_stringBuffer)
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :NEW_LINE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of (JR/invoke this :jm_getCollidableInferface_0)))))
+(JR/signature 'CollidableCompositeLayer :jm_toStringAppend_1 "Lorg/allbinary/logic/string/StringMaker;" 'jm_toStringAppend_1)
 
     
 (defn jm_toString_0 [this]

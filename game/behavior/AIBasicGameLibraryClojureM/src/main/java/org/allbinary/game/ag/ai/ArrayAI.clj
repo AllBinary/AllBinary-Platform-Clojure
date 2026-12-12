@@ -47,6 +47,7 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke (JR/aget* (JR/fget this :artificialIntelligenceInterfaceArray) @l_index) :jm_processAI_1 @l_allBinaryLayerManager)))))
+(JR/signature 'ArrayAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
     
 (defn jm_getArtificialIntelligenceInterface_0 [this]

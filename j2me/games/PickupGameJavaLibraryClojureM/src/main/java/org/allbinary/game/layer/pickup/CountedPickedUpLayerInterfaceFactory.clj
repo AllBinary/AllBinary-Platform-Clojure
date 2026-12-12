@@ -49,7 +49,8 @@
     
 (defn jm_getNextInstance_4 [this p_hashtable p_x p_y p_z]
   (let [ l_hashtable (volatile! p_hashtable) l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED)))))
+(JR/signature 'CountedPickedUpLayerInterfaceFactory :jm_getNextInstance_4 "Lorg/allbinary/util/ABHashtable;III" 'jm_getNextInstance_4)
 
     
 (defn jm_getTotal_0 [this]

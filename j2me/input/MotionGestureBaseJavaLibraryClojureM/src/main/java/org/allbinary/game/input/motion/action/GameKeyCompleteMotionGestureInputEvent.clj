@@ -70,6 +70,7 @@
 (defn jm_setGameKeyEvent_1 [this p_gameKeyEvent]
   (let [ l_gameKeyEvent (volatile! p_gameKeyEvent)]
         (JR/fset this :gameKeyEvent @l_gameKeyEvent)))
+(JR/signature 'GameKeyCompleteMotionGestureInputEvent :jm_setGameKeyEvent_1 "Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_setGameKeyEvent_1)
 
     
 (defn jm_getGameKeyEvent_0 [this]
@@ -80,6 +81,7 @@
 (defn jm_setGameKey_1 [this p_gameKey]
   (let [ l_gameKey (volatile! p_gameKey)]
         (JR/fset this :gameKey @l_gameKey)))
+(JR/signature 'GameKeyCompleteMotionGestureInputEvent :jm_setGameKey_1 "Lorg/allbinary/game/input/GameKey;" 'jm_setGameKey_1)
 
     
 (defn jm_getGameKey_0 [this]

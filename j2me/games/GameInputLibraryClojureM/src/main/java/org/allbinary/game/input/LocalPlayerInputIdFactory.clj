@@ -67,7 +67,8 @@
     
 (defn jm_getDeviceId_1 [this p_playerInputId]
   (let [ l_playerInputId (volatile! p_playerInputId)]
-        (JR/aget* (JR/fget this :playerIdToDeviceId) @l_playerInputId)))
+        (JR/i32 (JR/aget* (JR/fget this :playerIdToDeviceId) @l_playerInputId))))
+(JR/signature 'LocalPlayerInputIdFactory :jm_getDeviceId_1 "I" 'jm_getDeviceId_1)
 
     
 (defn jm_getPlayerForDevice_1 [this p_deviceId]
@@ -96,6 +97,7 @@
         (JR/finc this :totalDevicesMapped 1 :int false)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Added DeviceId: ") :jm_appendint_1 @l_deviceId) :jm_append_1 " at: ") :jm_appendint_1 @l_index) :jm_append_1 " Total: ") :jm_appendint_1 (JR/fget this :totalDevicesMapped))) this "getPlayerForDevice")
         @l_index)))
+(JR/signature 'LocalPlayerInputIdFactory :jm_getPlayerForDevice_1 "I" 'jm_getPlayerForDevice_1)
 
     
 (defn jm_getTotalDevicesInPlay_0 [this]
@@ -112,18 +114,21 @@
 (defn jm_isPlayerInPlay_1 [this p_playerInputId]
   (let [ l_playerInputId (volatile! p_playerInputId)]
         (JR/aget* (JR/fget this :playersInPlay) @l_playerInputId)))
+(JR/signature 'LocalPlayerInputIdFactory :jm_isPlayerInPlay_1 "I" 'jm_isPlayerInPlay_1)
 
     
 (defn jm_setPlayerInPlay_1 [this p_playerInputId]
   (let [ l_playerInputId (volatile! p_playerInputId)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Setting PlayerInPlay with playerInputId: ") :jm_appendint_1 @l_playerInputId)) this "setPlayerInPlay")
         (JR/aset* (JR/fget this :playersInPlay) @l_playerInputId true)))
+(JR/signature 'LocalPlayerInputIdFactory :jm_setPlayerInPlay_1 "I" 'jm_setPlayerInPlay_1)
 
     
 (defn jm_setPlayerOutOfPlay_1 [this p_playerInputId]
   (let [ l_playerInputId (volatile! p_playerInputId)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Setting PlayerOutOfPlay with playerInputId: ") :jm_appendint_1 @l_playerInputId)) this "setPlayerOutOfPlay")
         (JR/aset* (JR/fget this :playersInPlay) @l_playerInputId false)))
+(JR/signature 'LocalPlayerInputIdFactory :jm_setPlayerOutOfPlay_1 "I" 'jm_setPlayerOutOfPlay_1)
 
     
 (defn jm_getPlayersInPlay_0 [this]

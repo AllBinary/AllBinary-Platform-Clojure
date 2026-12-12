@@ -66,6 +66,7 @@
 (defn jm_setMotionGesture_1 [this p_motionGesture]
   (let [ l_motionGesture (volatile! p_motionGesture)]
         (JR/fset this :motionGesture @l_motionGesture)))
+(JR/signature 'MotionGestureEvent :jm_setMotionGesture_1 "Lorg/allbinary/input/motion/gesture/MotionGestureInput;" 'jm_setMotionGesture_1)
 
     
 (defn jm_getPreviousPoint_0 [this]
@@ -76,6 +77,7 @@
 (defn jm_setPreviousPoint_1 [this p_previousPoint]
   (let [ l_previousPoint (volatile! p_previousPoint)]
         (JR/fset this :previousPoint @l_previousPoint)))
+(JR/signature 'MotionGestureEvent :jm_setPreviousPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setPreviousPoint_1)
 
     
 (defn jm_getCurrentPoint_0 [this]
@@ -86,6 +88,7 @@
 (defn jm_setCurrentPoint_1 [this p_currentPoint]
   (let [ l_currentPoint (volatile! p_currentPoint)]
         (JR/fset this :currentPoint @l_currentPoint)))
+(JR/signature 'MotionGestureEvent :jm_setCurrentPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setCurrentPoint_1)
 
     
 (defn jm_toString_0 [this]

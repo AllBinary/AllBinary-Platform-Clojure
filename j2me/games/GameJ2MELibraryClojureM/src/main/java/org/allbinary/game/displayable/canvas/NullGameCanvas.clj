@@ -51,7 +51,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/scall 'LogUtil :jm_getInstance_0) :jm_put_4 (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :EXCEPTION) "NullGameCanvas" (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :GET_INSTANCE) @l_e)
-            (JR/jthrow (new java.lang.RuntimeException))) :else (throw jt))))))))
+            (JR/jthrow (JR/jvm-new java.lang.RuntimeException))) :else (throw jt))))))))
 
     
 (defn jm_getInstance_0 []
@@ -81,44 +81,48 @@
 
     
 (defn jm_isGameOver_0 [this]
-  (let []
-        false))
+  (locking this (let []
+        false)))
 
     
 (defn jm_setRunning_1 [this p_running]
   (let [ l_running (volatile! p_running)]
         (JR/fset this :runningNull @l_running)))
+(JR/signature 'NullGameCanvas :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_isRunning_0 [this]
-  (let []
-        (JR/fget this :runningNull)))
+  (locking this (let []
+        (JR/fget this :runningNull))))
 
     
 (defn jm_pause_0 [this]
-  (let []
-        (JR/invoke this :jm_setPaused_1 true)))
+  (locking this (let []
+        (JR/invoke this :jm_setPaused_1 true))))
 
     
 (defn jm_unPause_0 [this]
-  (let []
-        (JR/invoke this :jm_setPaused_1 false)))
+  (locking this (let []
+        (JR/invoke this :jm_setPaused_1 false))))
 
     
 (defn jm_initCommands_1 [this p_cmdListener]
   (let [ l_cmdListener (volatile! p_cmdListener)]
         (JR/invoke this :jm_removeAllCommands_0)
         (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+(JR/signature 'NullGameCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_buildGameInit_1 [this p_isProgress]
   (let [ l_isProgress (volatile! p_isProgress)]
         nil))
+(JR/signature 'NullGameCanvas :jm_buildGameInit_1 "Z" 'jm_buildGameInit_1)
 
     
 (defn jm_draw_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'NullGameCanvas :jm_draw_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_draw_1)
 
     
 (defn jm_run_0 [this]

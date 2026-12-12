@@ -44,7 +44,7 @@
         (vreset! l_basicHudFactory (JR/scall 'BasicHudFactory :jm_getInstance_0))
         (if (and (not (== (JR/fget this :location) (JR/fget @l_basicHudFactory :TOPLEFT))) (not (== (JR/fget this :location) (JR/fget @l_basicHudFactory :BOTTOMLEFT))))
             (do
-            (JR/jthrow (new java.lang.Exception "Location Not Valid"))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "Location Not Valid"))))
         (if (> (JR/invoke @l_layerInterface :jm_getWidth_0) 40)
             (do
             (JR/fset this :thickness 3))
@@ -78,6 +78,7 @@
             (do
             (JR/fset this :basicColor (JR/fget (JR/fget this :basicColorFactory) :RED))
             (JR/fset this :colorP (JR/invoke (JR/fget this :basicColor) :jm_intValue_0))))))))
+(JR/signature 'HealthBarAnimation :jm_onHealthChange_1 "I" 'jm_onHealthChange_1)
 
     
 (defn jm_getY_0 [this]

@@ -68,6 +68,7 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this "doPickup" @l_e)) :else (throw jt)))))))
+(JR/signature 'PickupBehavior :jm_doPickup_1 "Lorg/allbinary/game/layer/pickup/PickupProcessorInterface;" 'jm_doPickup_1)
 
     
 (defn jm_doPickupLayer_1 [this p_pickupLayerInterface]
@@ -94,12 +95,14 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/scall 'PreLogUtil :jm_putOE_4 (JR/fget @l_commonStrings :EXCEPTION) this "doPickup" @l_e)) :else (throw jt)))))))
+(JR/signature 'PickupBehavior :jm_doPickupLayer_1 "Lorg/allbinary/game/layer/pickup/PickedUpLayerInterface;" 'jm_doPickupLayer_1)
 
     
 (defn jm_add_1 [this p_countedPickedUpLayerInterfaceFactoryInterface]
   (let [ l_countedPickedUpLayerInterfaceFactoryInterface (volatile! p_countedPickedUpLayerInterfaceFactoryInterface) l_partIndex (volatile! nil)]
         (vreset! l_partIndex (unchecked-int (unchecked-add (JR/invoke @l_countedPickedUpLayerInterfaceFactoryInterface :jm_getId_0) (JR/fget this :countedIndex))))
         (JR/invoke this :jm_addAt_2 @l_countedPickedUpLayerInterfaceFactoryInterface @l_partIndex)))
+(JR/signature 'PickupBehavior :jm_add_1 "Lorg/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface;" 'jm_add_1)
 
     
 (defn jm_addAt_2 [this p_countedPickedUpLayerInterfaceFactoryInterface p_partIndex]
@@ -107,6 +110,7 @@
         (vreset! l_collidableDestroyableDamageableLayer (JR/fget this :ownerLayerInterface))
         (vreset! l_countedLayerInterfaceFactory (JR/aget* (JR/invoke @l_collidableDestroyableDamageableLayer :jm_getPartInterfaceArray_0) @l_partIndex))
         (JR/invoke @l_countedLayerInterfaceFactory :jm_setTotal_1 (unchecked-int (unchecked-add (JR/invoke @l_countedLayerInterfaceFactory :jm_getTotal_0) (JR/invoke @l_countedPickedUpLayerInterfaceFactoryInterface :jm_getTotal_0))))))
+(JR/signature 'PickupBehavior :jm_addAt_2 "Lorg/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface;I" 'jm_addAt_2)
 
     
 (defn jm_getFirstAvailableCountedLayerInterfaceFactory_1 [this p_pickedUpLayerTypeArray]
@@ -128,6 +132,7 @@
                         (do
                         (JR/jreturn @l_nextCountedLayerInterfaceFactory)))))))))
         (JR/sget 'CountedLayerInterfaceFactoryPart "NULL_COUNTED_LAYER_INTERFACE_FACTORY"))))
+(JR/signature 'PickupBehavior :jm_getFirstAvailableCountedLayerInterfaceFactory_1 "[Lorg/allbinary/game/layer/pickup/PickedUpLayerType;" 'jm_getFirstAvailableCountedLayerInterfaceFactory_1)
 
     
 (defn jm_getCountedLayerInterfaceFactoryForSlot_1 [this p_slotIndex]
@@ -148,6 +153,7 @@
                     (do
                     (JR/vinc l_currentSlot 1 :int false)))))))
         (JR/sget 'CountedLayerInterfaceFactoryPart "NULL_COUNTED_LAYER_INTERFACE_FACTORY"))))
+(JR/signature 'PickupBehavior :jm_getCountedLayerInterfaceFactoryForSlot_1 "I" 'jm_getCountedLayerInterfaceFactoryForSlot_1)
 
     
 (defn jm_getCountedIndex_0 [this]

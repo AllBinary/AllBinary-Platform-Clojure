@@ -61,6 +61,7 @@
 (defn jm_setAllbinaryLayer_1 [this p_allbinaryLayer]
   (let [ l_allbinaryLayer (volatile! p_allbinaryLayer)]
         nil))
+(JR/signature 'ViewPositionBase :jm_setAllbinaryLayer_1 "Ljava/lang/Object;" 'jm_setAllbinaryLayer_1)
 
 
 

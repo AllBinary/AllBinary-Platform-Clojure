@@ -86,6 +86,7 @@
                 (do
                 (JR/invoke @l_features :jm_remove_1 @l_gameFeature)
                 (JR/invoke @l_choiceGroup :jm_setSelectedIndex_2 @l_index false)))))))
+(JR/signature 'GameFeatureUtil :jm_setDefault_1 "Ljavax/microedition/lcdui/ChoiceGroup;" 'jm_setDefault_1)
 
     
 (defn jm_updateMultiple_1 [this p_choiceGroup]
@@ -117,6 +118,7 @@
                 (if (and @l_isSelected (not (JR/invoke @l_features :jm_isFeature_1 @l_gameFeature)))
                 (do
                 (JR/invoke @l_features :jm_add_1 @l_gameFeature))))))))
+(JR/signature 'GameFeatureUtil :jm_updateMultiple_1 "Ljavax/microedition/lcdui/ChoiceGroup;" 'jm_updateMultiple_1)
 
     
 (defn jm_updateExclusiveForChoiceGroup_1 [this p_choiceGroup]
@@ -142,7 +144,8 @@
             (if @l_isSelected
                 (do
                 (vreset! l_selectedChoiceLabel (JR/invoke @l_choiceGroup :jm_getString_1 @l_index))
-                (JR/invoke this :jm_updateExclusive_1 @l_selectedChoiceLabel)))))))
+                (GameFeatureUtil/jm_updateExclusive_1 this @l_selectedChoiceLabel)))))))
+(JR/signature 'GameFeatureUtil :jm_updateExclusiveForChoiceGroup_1 "Ljavax/microedition/lcdui/ChoiceGroup;" 'jm_updateExclusiveForChoiceGroup_1)
 
     
 (defn jm_isExclusive_1 [this p_itemLabel]
@@ -155,6 +158,7 @@
                 (do
                 (JR/jreturn true))))
         false)))
+(JR/signature 'GameFeatureUtil :jm_isExclusive_1 "Ljava/lang/String;" 'jm_isExclusive_1)
 
     
 (defn jm_updateExclusive_1 [this p_selectedChoiceLabel]
@@ -171,6 +175,7 @@
             (vreset! l_anyType (JR/aget* @l_objectArray @l_index))
             (vreset! l_basicArrayList (JR/invoke @l_hashtable :jm_get_1 @l_anyType))
             (JR/invoke this :jm_updateExclusiveList_2 @l_gameFeature @l_basicArrayList)))))
+(JR/signature 'GameFeatureUtil :jm_updateExclusive_1 "Ljava/lang/String;" 'jm_updateExclusive_1)
 
     
 (defn jm_updateExclusiveList_2 [this p_gameFeature p_list]
@@ -187,6 +192,7 @@
                     (JR/invoke @l_features :jm_remove_1 (JR/aget* (JR/fget @l_list :objectArray) @l_index)))
                     (do
                     (JR/invoke @l_features :jm_add_1 (JR/aget* (JR/fget @l_list :objectArray) @l_index))))))))))
+(JR/signature 'GameFeatureUtil :jm_updateExclusiveList_2 "Lorg/allbinary/game/configuration/feature/Feature;Lorg/allbinary/util/BasicArrayList;" 'jm_updateExclusiveList_2)
 
 
 

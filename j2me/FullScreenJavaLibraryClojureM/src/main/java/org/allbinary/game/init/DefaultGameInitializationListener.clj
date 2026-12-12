@@ -51,6 +51,7 @@
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
+(JR/signature 'DefaultGameInitializationListener :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onGameInitialized_1 [this p_gameInitializedEvent]
@@ -71,6 +72,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this @l_ON_GAME_INITIALIZED @l_e)) :else (throw jt)))))))
+(JR/signature 'DefaultGameInitializationListener :jm_onGameInitialized_1 "Lorg/allbinary/game/configuration/event/GameInitializedEvent;" 'jm_onGameInitialized_1)
 
 
 

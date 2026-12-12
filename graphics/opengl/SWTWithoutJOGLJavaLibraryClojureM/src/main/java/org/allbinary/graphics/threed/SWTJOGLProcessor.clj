@@ -54,6 +54,7 @@
 (defn jm_init_2 [this p_display p_comp]
   (let [ l_display (volatile! p_display) l_comp (volatile! p_comp)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_init_2 "Ljava/lang/Object;Ljava/lang/Object;" 'jm_init_2)
 
     
 (defn jm_isHolderCreated_0 [this]
@@ -64,6 +65,7 @@
 (defn jm_setRenderer_1 [this p_renderer]
   (let [ l_renderer (volatile! p_renderer)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_setRenderer_1 "Ljava/lang/Object;" 'jm_setRenderer_1)
 
     
 (defn jm_isJOGL_0 [this]
@@ -84,6 +86,7 @@
 (defn jm_onSurfaceChangedForEvent_1 [this p_event]
   (let [ l_event (volatile! p_event)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_onSurfaceChangedForEvent_1 "Ljava/lang/Object;" 'jm_onSurfaceChangedForEvent_1)
 
     
 (defn jm_onSurfaceChanged_0 [this]
@@ -94,6 +97,7 @@
 (defn jm_onSurfaceChangedWH_2 [this p_width p_height]
   (let [ l_width (volatile! p_width) l_height (volatile! p_height)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_onSurfaceChangedWH_2 "II" 'jm_onSurfaceChangedWH_2)
 
     
 (defn jm_addListener_0 [this]
@@ -104,6 +108,7 @@
 (defn jm_addListeners_1 [this p_midlet]
   (let [ l_midlet (volatile! p_midlet)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_addListeners_1 "Ljavax/microedition/midlet/MIDlet;" 'jm_addListeners_1)
 
     
 (defn jm_run_0 [this]
@@ -119,31 +124,37 @@
 (defn jm_setCustom_3 [this p_width p_height p_ratio]
   (let [ l_width (volatile! p_width) l_height (volatile! p_height) l_ratio (volatile! p_ratio)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_setCustom_3 "IIF" 'jm_setCustom_3)
 
     
 (defn jm_setRatioProcessor_1 [this p_ratioProcessor]
   (let [ l_ratioProcessor (volatile! p_ratioProcessor)]
         nil))
+(JR/signature 'SWTJOGLProcessor :jm_setRatioProcessor_1 "Lorg/allbinary/graphics/threed/RatioProcessor;" 'jm_setRatioProcessor_1)
 
     
 (defn jm_charWidth_2 [this p_font p_ch]
   (let [ l_font (volatile! p_font) l_ch (volatile! p_ch)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'SWTJOGLProcessor :jm_charWidth_2 "Ljavax/microedition/lcdui/Font;C" 'jm_charWidth_2)
 
     
 (defn jm_charsWidth_4 [this p_font p_ch p_offset p_length]
   (let [ l_font (volatile! p_font) l_ch (volatile! p_ch) l_offset (volatile! p_offset) l_length (volatile! p_length)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'SWTJOGLProcessor :jm_charsWidth_4 "Ljavax/microedition/lcdui/Font;[CII" 'jm_charsWidth_4)
 
     
 (defn jm_stringWidth_2 [this p_font p_str]
   (let [ l_font (volatile! p_font) l_str (volatile! p_str)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'SWTJOGLProcessor :jm_stringWidth_2 "Ljavax/microedition/lcdui/Font;Ljava/lang/String;" 'jm_stringWidth_2)
 
     
 (defn jm_substringWidth_4 [this p_font p_str p_offset p_len]
   (let [ l_font (volatile! p_font) l_str (volatile! p_str) l_offset (volatile! p_offset) l_len (volatile! p_len)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'SWTJOGLProcessor :jm_substringWidth_4 "Ljavax/microedition/lcdui/Font;Ljava/lang/String;II" 'jm_substringWidth_4)
 
 
 

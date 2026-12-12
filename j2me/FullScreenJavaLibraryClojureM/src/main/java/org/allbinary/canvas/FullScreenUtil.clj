@@ -51,7 +51,8 @@
         (JR/invoke @l_fullScreenInterface :jm_waitOnNotify_1 0)
         (if (some? @l_commandListener)
             (do
-            (JR/invoke this :jm_init_1 @l_fullScreenInterface)))))
+            (FullScreenUtil/jm_init_1 this @l_fullScreenInterface)))))
+(JR/signature 'FullScreenUtil :jm_initOnRun_2 "Ljavax/microedition/lcdui/Canvas;Ljavax/microedition/lcdui/CommandListener;" 'jm_initOnRun_2)
 
     
 (defn jm_init_1 [this p_fullScreenInterface]
@@ -63,6 +64,7 @@
             (JR/invoke @l_fullScreenInterface :jm_setFullScreenMode_1 true))
             (do
             (JR/invoke @l_fullScreenInterface :jm_setFullScreenMode_1 false)))))
+(JR/signature 'FullScreenUtil :jm_init_1 "Ljavax/microedition/lcdui/Canvas;" 'jm_init_1)
 
     
 (defn jm_isScreenChange_1 [this p_isFullScreen]
@@ -73,11 +75,13 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'FullScreenUtil :jm_isScreenChange_1 "Z" 'jm_isScreenChange_1)
 
     
 (defn jm_isScreenChangeCanvas_1 [this p_fullScreenInterface]
   (let [ l_fullScreenInterface (volatile! p_fullScreenInterface)]
-        (JR/invoke this :jm_isScreenChange_1 (JR/invoke @l_fullScreenInterface :jm_isFullScreenMode_0))))
+        (FullScreenUtil/jm_isScreenChange_1 this (JR/invoke @l_fullScreenInterface :jm_isFullScreenMode_0))))
+(JR/signature 'FullScreenUtil :jm_isScreenChangeCanvas_1 "Ljavax/microedition/lcdui/Canvas;" 'jm_isScreenChangeCanvas_1)
 
 
 

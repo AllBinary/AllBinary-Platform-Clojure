@@ -50,12 +50,14 @@
     
 (defn jm_getInstanceGameCanvasRunnable_1 [this p_runnable]
   (let [ l_runnable (volatile! p_runnable)]
-        (JR/invoke this :jm_getInstanceType_2 @l_runnable (JR/invoke @l_runnable :jm_getType_0))))
+        (ThreadFactoryUtil/jm_getInstanceType_2 this @l_runnable (JR/invoke @l_runnable :jm_getType_0))))
+(JR/signature 'ThreadFactoryUtil :jm_getInstanceGameCanvasRunnable_1 "Lorg/allbinary/game/displayable/canvas/GameCanvasRunnableInterface;" 'jm_getInstanceGameCanvasRunnable_1)
 
     
 (defn jm_getInstanceForRunnable_1 [this p_runnable]
   (let [ l_runnable (volatile! p_runnable)]
-        (JR/invoke this :jm_getInstanceType_2 @l_runnable (JR/invoke @l_runnable :jm_getType_0))))
+        (ThreadFactoryUtil/jm_getInstanceType_2 this @l_runnable (JR/invoke @l_runnable :jm_getType_0))))
+(JR/signature 'ThreadFactoryUtil :jm_getInstanceForRunnable_1 "Lorg/allbinary/thread/ABRunnable;" 'jm_getInstanceForRunnable_1)
 
     
 (defn jm_getInstanceType_2 [this p_runnable p_type]
@@ -73,14 +75,16 @@
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Using Pseudo Thread for Runnable under PlayN/HTML5: ") :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_runnable))) this (JR/fget @l_commonStrings :CONSTRUCTOR))
                 (vreset! l_primaryThreadPool (JR/scall 'PrimaryThreadPool :jm_getInstance_0))
                 (JR/invoke @l_primaryThreadPool :jm_runTask_1 @l_runnable)))))
-        (vreset! l_thread (new java.lang.Thread @l_runnable (JR/to-string-of @l_runnable)))
+        (vreset! l_thread (JR/jvm-new java.lang.Thread @l_runnable (JR/to-string-of @l_runnable)))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_thread) this (JR/fget @l_commonStrings :CONSTRUCTOR))
         @l_thread))
+(JR/signature 'ThreadFactoryUtil :jm_getInstanceType_2 "Ljava/lang/Runnable;I" 'jm_getInstanceType_2)
 
     
 (defn jm_start_1 [this p_thread]
   (let [ l_thread (volatile! p_thread)]
         (JR/invoke @l_thread :jm_start_0)))
+(JR/signature 'ThreadFactoryUtil :jm_start_1 "Ljava/lang/Thread;" 'jm_start_1)
 
 
 

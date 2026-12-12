@@ -49,6 +49,7 @@
 (defn jm_waitForImage_2 [this p_image p_name]
   (let [ l_image (volatile! p_image) l_name (volatile! p_name)]
         nil))
+(JR/signature 'ImageCompleteUtil :jm_waitForImage_2 "Ljavax/microedition/lcdui/Image;Ljava/lang/String;" 'jm_waitForImage_2)
 
 
 

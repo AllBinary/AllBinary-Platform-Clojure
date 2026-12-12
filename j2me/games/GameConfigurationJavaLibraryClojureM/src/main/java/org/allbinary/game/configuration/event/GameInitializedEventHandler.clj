@@ -53,6 +53,7 @@
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_gameInitializedListenerInterface (volatile! nil)]
         (vreset! l_gameInitializedListenerInterface @l_eventListenerInterface)
         (JR/invoke @l_gameInitializedListenerInterface :jm_onGameInitialized_1 @l_eventObject)))
+(JR/signature 'GameInitializedEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 
 

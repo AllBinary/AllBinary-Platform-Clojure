@@ -56,6 +56,7 @@
             (ScreenRepaintProcessor/jnew_1 @l_displayable))
             (do
             (JR/scall 'Processor :jm_getInstance_0)))))
+(JR/signature 'ScreenRepaintProcessorFactory :jm_create_1 "Ljavax/microedition/lcdui/Displayable;" 'jm_create_1)
 
 
 

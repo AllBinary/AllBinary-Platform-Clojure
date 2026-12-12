@@ -50,16 +50,18 @@
 (defn jm_init_1 [this p_rectangle]
   (let [ l_rectangle (volatile! p_rectangle)]
         (JR/fset this :rectangle @l_rectangle)))
+(JR/signature 'PopupMenuInputProcessor :jm_init_1 "Lorg/allbinary/graphics/Rectangle;" 'jm_init_1)
 
     
 (defn jm_processInput_1 [this p_key]
   (let [ l_key (volatile! p_key) l_gameCanvas (volatile! nil)](JR/method
-        (if (JR/eq @l_key (JR/sget 'Canvas "KEY_STAR"))
+        (if (== @l_key (JR/sget 'Canvas "KEY_STAR"))
             (do
             (vreset! l_gameCanvas (JR/invoke this :jm_getCanvas_0))
             (JR/invoke @l_gameCanvas :jm_toggleMenu_0)
             (JR/jreturn 1)))
         0)))
+(JR/signature 'PopupMenuInputProcessor :jm_processInput_1 "I" 'jm_processInput_1)
 
     
 (defn jm_processInputList_0 [this]
@@ -120,6 +122,7 @@
                     (do
                     (vreset! l_gameCanvas (JR/invoke this :jm_getCanvas_0))
                     (JR/invoke @l_gameCanvas :jm_toggleMenu_0))))))))))
+(JR/signature 'PopupMenuInputProcessor :jm_processMotionInput_1 "Lorg/allbinary/input/motion/gesture/observer/MotionGestureEvent;" 'jm_processMotionInput_1)
 
 
 

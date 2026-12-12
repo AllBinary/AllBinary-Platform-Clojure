@@ -52,6 +52,7 @@
             (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :upGameKeyEventHandler) :jm_fireEvent_1 @l_gameKeyEvent)
             (JR/invoke (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :upGameKeyEventHandler) :jm_getInstanceForDevice_1 @l_deviceId) :jm_fireEvent_1 @l_gameKeyEvent)
             (JR/invoke (JR/fget (JR/fget this :touchButtonRecognizer) :currentlyPressedTouchButtonSingleton) :jm_removeAt_1 @l_index)))))
+(JR/signature 'ReleaseHelper :jm_release_2 "Lorg/allbinary/input/motion/button/TouchButtonInput;I" 'jm_release_2)
 
 
 

@@ -51,6 +51,7 @@
             (do
             (JR/invoke (JR/invoke this :jm_getInputMapping_0) :jm_addMapping_1 (JR/invoke this :jm_getDefault_0))
             (JR/invoke this :jm_save_1 @l_abeClientInformation)))))
+(JR/signature 'PCGameInputMapping :jm_init_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_init_1)
 
     
 (defn jm_isDelete_1 [this p_input]
@@ -60,11 +61,13 @@
             true)
             (do
             false))))
+(JR/signature 'PCGameInputMapping :jm_isDelete_1 "Lorg/allbinary/game/input/Input;" 'jm_isDelete_1)
 
     
 (defn jm_isSystemInput_1 [this p_input]
   (let [ l_input (volatile! p_input)]
         false))
+(JR/signature 'PCGameInputMapping :jm_isSystemInput_1 "Lorg/allbinary/game/input/Input;" 'jm_isSystemInput_1)
 
 
 

@@ -76,6 +76,7 @@
 (defn jm_setUnknownSpecificOSAllowed_1 [this p_aUnknownSpecificOSAllowed]
   (let [ l_aUnknownSpecificOSAllowed (volatile! p_aUnknownSpecificOSAllowed)]
         (JR/fset this :unknownSpecificOSAllowed @l_aUnknownSpecificOSAllowed)))
+(JR/signature 'OperatingSystems :jm_setUnknownSpecificOSAllowed_1 "Z" 'jm_setUnknownSpecificOSAllowed_1)
 
     
 (defn jm_getInstance_0 []

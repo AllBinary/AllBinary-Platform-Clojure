@@ -55,7 +55,7 @@
         (JR/fset this :abeClientInformation @l_abeClientInformation)
         (JR/fset this :gameInfo @l_gameInfo)
         (JR/fset this :recordComparatorInterface @l_recordComparatorInterface)
-        (JR/invoke this :jm_load_0))
+        (RecordStoreHighScores/jm_load_0 this))
   this)
 
 (defn jnew_6 [p_abeClientInformation p_gameInfo p_name p_heading p_columnTwoHeading p_recordComparatorInterface ]
@@ -83,15 +83,15 @@
   (locking this (let [ l_newHighScore (volatile! p_newHighScore) l_recordStore (volatile! nil) l_e (volatile! nil) l_highScoreBytes (volatile! nil) l_recordId (volatile! nil)]
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
-            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Adding HighScore: ") :jm_appendlong_1 (long (JR/c2i (JR/invoke @l_newHighScore :jm_getScore_0))))) this (JR/fget (JR/fget this :commonStrings) :ADD))
-            (if (JR/invoke this :jm_isTooManyHighScores_0)
+            (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Adding HighScore: ") :jm_appendlong_1 (JR/invoke @l_newHighScore :jm_getScore_0))) this (JR/fget (JR/fget this :commonStrings) :ADD))
+            (if (RecordStoreHighScores/jm_isTooManyHighScores_0 this)
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Removing Lowest Score" this (JR/fget (JR/fget this :commonStrings) :ADD))
-                (JR/invoke this :jm_removeLowestHighScore_0)))
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 (JR/fget this :abeClientInformation)) true))
+                (RecordStoreHighScores/jm_removeLowestHighScore_0 this)))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (RecordStoreHighScores/jm_getRecordId_1 this (JR/fget this :abeClientInformation)) true))
             (vreset! l_highScoreBytes (JR/invoke @l_newHighScore :jm_getAsBytes_0))
             (vreset! l_recordId (JR/invoke @l_recordStore :jm_addRecord_3 @l_highScoreBytes 0 (JR/alen @l_highScoreBytes)))
-            (JR/invoke this :jm_load_0))
+            (RecordStoreHighScores/jm_load_0 this))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'RecordStoreException) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :ADD) @l_e))
@@ -115,7 +115,7 @@
   (let [ l_recordStore (volatile! nil) l_e (volatile! nil) l_recordEnum (volatile! nil) l_scoreComparator (volatile! nil) l_bestHighScore (volatile! nil) l_recordAsBytes (volatile! nil) l_byteArrayInputStream (volatile! nil) l_inputStream (volatile! nil) l_id (volatile! nil) l_name (volatile! nil) l_nextScore (volatile! nil) l_nextCurrentHighScore (volatile! nil)]
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 (JR/fget this :abeClientInformation)) true))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (RecordStoreHighScores/jm_getRecordId_1 this (JR/fget this :abeClientInformation)) true))
             (vreset! l_recordEnum (JR/invoke @l_recordStore :jm_enumerateRecords_3 (JR/sget 'NullRecordFilter "NULL_RECORD_FILTER") (JR/sget 'NullRecordComparator "NULL_RECORD_COMPARATOR") true))
             (vreset! l_scoreComparator (JR/fget this :recordComparatorInterface))
             (vreset! l_bestHighScore (HighScore/jnew_4 (unchecked-int (unchecked-negate (JR/c2i 1))) "none" (JR/sget 'GameInfo "NONE") (JR/invoke @l_scoreComparator :jm_getBestScore_0)))
@@ -132,12 +132,12 @@
                     (vreset! l_name (JR/invoke @l_inputStream :jm_readUTF_0))
                     (vreset! l_nextScore (JR/invoke @l_inputStream :jm_readLong_0))
                     (vreset! l_nextCurrentHighScore (HighScore/jnew_4 @l_id @l_name (JR/sget 'GameInfo "NONE") @l_nextScore))
-                    (if (JR/eq (JR/invoke (JR/fget this :recordComparatorInterface) :jm_compare_2 (JR/invoke @l_nextCurrentHighScore :jm_getAsBytes_0) (JR/invoke @l_bestHighScore :jm_getAsBytes_0)) (JR/sget 'RecordComparator "FOLLOWS"))
+                    (if (== (JR/invoke (JR/fget this :recordComparatorInterface) :jm_compare_2 (JR/invoke @l_nextCurrentHighScore :jm_getAsBytes_0) (JR/invoke @l_bestHighScore :jm_getAsBytes_0)) (JR/sget 'RecordComparator "FOLLOWS"))
                         (do
                         (vreset! l_bestHighScore @l_nextCurrentHighScore))))))
-            (if (not (JR/eq (JR/invoke @l_bestHighScore :jm_getId_0) (unchecked-int (unchecked-negate (JR/c2i 1)))))
+            (if (not (== (JR/invoke @l_bestHighScore :jm_getId_0) (unchecked-int (unchecked-negate (JR/c2i 1)))))
                 (do
-                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Removing Lowest HighScore: ") :jm_appendlong_1 (long (JR/c2i (JR/invoke @l_bestHighScore :jm_getScore_0))))) this (JR/fget (JR/fget this :commonStrings) :LOAD))
+                (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Removing Lowest HighScore: ") :jm_appendlong_1 (JR/invoke @l_bestHighScore :jm_getScore_0))) this (JR/fget (JR/fget this :commonStrings) :LOAD))
                 (JR/invoke @l_recordStore :jm_deleteRecord_1 (JR/invoke @l_bestHighScore :jm_getId_0)))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je 'RecordStoreException) (do (vreset! l_e je)
@@ -159,7 +159,7 @@
   (let [ l_recordStore (volatile! nil) l_e (volatile! nil) l_recordEnum (volatile! nil) l_recordAsBytes (volatile! nil) l_byteArrayInputStream (volatile! nil) l_inputStream (volatile! nil) l_id (volatile! nil) l_name (volatile! nil) l_score (volatile! nil) l_newHighScore (volatile! nil) l_list (volatile! nil) l_size (volatile! nil) l_lastIndex (volatile! nil) l_highScore (volatile! nil) l_index (volatile! nil)]
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 (JR/fget this :abeClientInformation)) true))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (RecordStoreHighScores/jm_getRecordId_1 this (JR/fget this :abeClientInformation)) true))
             (JR/invoke this :jm_setList_1 (BasicArrayListD/jnew_0))
             (vreset! l_recordEnum (JR/invoke @l_recordStore :jm_enumerateRecords_3 (JR/sget 'NullRecordFilter "NULL_RECORD_FILTER") (JR/sget 'NullRecordComparator "NULL_RECORD_COMPARATOR") true))
             (vreset! l_recordAsBytes nil)
@@ -182,7 +182,7 @@
                         (do (vreset! l_index 0)
                             (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                             (vreset! l_highScore (JR/aget* (JR/fget @l_list :objectArray) @l_index))
-                            (if (JR/eq (JR/invoke (JR/fget this :recordComparatorInterface) :jm_compare_2 (JR/invoke @l_newHighScore :jm_getAsBytes_0) (JR/invoke @l_highScore :jm_getAsBytes_0)) (JR/sget 'RecordComparator "PRECEDES"))
+                            (if (== (JR/invoke (JR/fget this :recordComparatorInterface) :jm_compare_2 (JR/invoke @l_newHighScore :jm_getAsBytes_0) (JR/invoke @l_highScore :jm_getAsBytes_0)) (JR/sget 'RecordComparator "PRECEDES"))
                                 (do
                                 (vreset! l_lastIndex @l_index)
                                 (JR/jbreak)))))
@@ -224,7 +224,7 @@
 (defn jm_isBestScore_1 [this p_newHighScore]
   (locking this (let [ l_newHighScore (volatile! p_newHighScore) l_list (volatile! nil) l_size (volatile! nil) l_highScore (volatile! nil) l_index (volatile! nil) l_e (volatile! nil)](JR/method
         (try (do
-            (if (not (JR/invoke this :jm_isTooManyHighScores_0))
+            (if (not (RecordStoreHighScores/jm_isTooManyHighScores_0 this))
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Slot Available for a High Score" this "isBestScore")
                 (JR/jreturn true))
@@ -234,7 +234,7 @@
                 (do (vreset! l_index 0)
                     (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                     (vreset! l_highScore (JR/aget* (JR/fget @l_list :objectArray) @l_index))
-                    (if (JR/eq (JR/invoke (JR/fget this :recordComparatorInterface) :jm_compare_2 (JR/invoke @l_newHighScore :jm_getAsBytes_0) (JR/invoke @l_highScore :jm_getAsBytes_0)) (JR/sget 'RecordComparator "FOLLOWS"))
+                    (if (== (JR/invoke (JR/fget this :recordComparatorInterface) :jm_compare_2 (JR/invoke @l_newHighScore :jm_getAsBytes_0) (JR/invoke @l_highScore :jm_getAsBytes_0)) (JR/sget 'RecordComparator "FOLLOWS"))
                         (do
                         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Obtained a High Score" this "isBestScore")
                         (JR/jreturn true)))))))

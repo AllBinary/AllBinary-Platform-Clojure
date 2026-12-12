@@ -57,6 +57,7 @@
         (if (JR/invoke (JR/fget this :rightTimeElapsedHelper) :jm_isTimeTNT_0)
             (do
             (JR/invoke @l_collidableDestroyableDamageableLayer :jm_right_0)))))
+(JR/signature 'AnalogControllerHelper :jm_right_2 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;I" 'jm_right_2)
 
     
 (defn jm_left_2 [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
@@ -65,6 +66,7 @@
         (if (JR/invoke (JR/fget this :leftTimeElapsedHelper) :jm_isTimeTNT_0)
             (do
             (JR/invoke @l_collidableDestroyableDamageableLayer :jm_left_0)))))
+(JR/signature 'AnalogControllerHelper :jm_left_2 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;I" 'jm_left_2)
 
     
 (defn jm_up_2 [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
@@ -73,6 +75,7 @@
         (if (JR/invoke (JR/fget this :upTimeElapsedHelper) :jm_isTimeTNT_0)
             (do
             (JR/invoke @l_collidableDestroyableDamageableLayer :jm_up_0)))))
+(JR/signature 'AnalogControllerHelper :jm_up_2 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;I" 'jm_up_2)
 
     
 (defn jm_down_2 [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
@@ -81,6 +84,7 @@
         (if (JR/invoke (JR/fget this :downTimeElapsedHelper) :jm_isTimeTNT_0)
             (do
             (JR/invoke @l_collidableDestroyableDamageableLayer :jm_down_0)))))
+(JR/signature 'AnalogControllerHelper :jm_down_2 "Lorg/allbinary/game/layer/special/CollidableDestroyableDamageableLayer;I" 'jm_down_2)
 
 
 

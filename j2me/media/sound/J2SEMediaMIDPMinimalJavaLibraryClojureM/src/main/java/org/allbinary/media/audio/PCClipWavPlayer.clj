@@ -41,7 +41,7 @@
         (vreset! l_clip (NullClip/jnew_0))
         (try (do
             (vreset! l_audioInputStream (javax.sound.sampled.AudioSystem/getAudioInputStream @l_inputStream))
-            (vreset! l_clip (JR/invoke this :jm_create_1 @l_audioInputStream))
+            (vreset! l_clip (PCClipWavPlayer/jm_create_1 this @l_audioInputStream))
             (if (nil? @l_clip)
                 (do
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Clip was null" this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR) (JR/jvm-new java.lang.Exception))
@@ -138,7 +138,7 @@
     
 (defn jm_setVolume_2 [this p_leftVolume p_rightVolume]
   (let [ l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
-        (JR/invoke this :jm_setVolumeF_1 (/ (double (JR/f32 @l_leftVolume)) 100.0))))
+        (PCClipWavPlayer/jm_setVolumeF_1 this (/ (double (JR/f32 @l_leftVolume)) 100.0))))
 (JR/signature 'PCClipWavPlayer :jm_setVolume_2 "II" 'jm_setVolume_2)
 
     
@@ -160,7 +160,7 @@
     
 (defn jm_getDuration_0 [this]
   (let []
-        (JR/div (JR/invoke (JR/fget this :clip) :jm_getMicrosecondLength_0) 1000)))
+        (JR/ldiv (JR/invoke (JR/fget this :clip) :jm_getMicrosecondLength_0) 1000)))
 
     
 (defn jm_update_1 [this p_event]

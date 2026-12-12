@@ -106,17 +106,17 @@
     
 (defn jm_setDemo_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_createGame_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_mediaShutdown_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_stopAll_0 [this]
@@ -140,6 +140,7 @@
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "<<<<<< Null" this (JR/fget this :PAUSE_APP_BACKGROUND))))
         (JR/invoke (JR/scall 'AllBinarySensorManager :jm_getInstance_0) :jm_shutdown_0)))
+(JR/signature 'GameMidlet :jm_pauseAppBackground_1 "Z" 'jm_pauseAppBackground_1)
 
     
 (defn jm_unPauseApp_0 [this]
@@ -159,6 +160,7 @@
             (JR/invoke @l_gameCanvasRunnableInterface :jm_unPause_0))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "<<<<<< Null" this (JR/fget this :UN_PAUSE_APP_BACKGROUND))))))
+(JR/signature 'GameMidlet :jm_unPauseAppBackground_1 "Z" 'jm_unPauseAppBackground_1)
 
     
 (defn jm_destroyAppInRunnable_2 [this p_unconditional p_isProgress]
@@ -172,6 +174,7 @@
         (if @l_isProgress
             (do
             (JR/invoke @l_progressCanvas :jm_end_0)))))
+(JR/signature 'GameMidlet :jm_destroyAppInRunnable_2 "ZZ" 'jm_destroyAppInRunnable_2)
 
     
 (defn jm_destroyApp_1 [this p_unconditional]
@@ -194,6 +197,7 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this @l_METHOD_NAME @l_e)) :else (throw jt)))))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :END) this @l_METHOD_NAME)))
+(JR/signature 'GameMidlet :jm_destroyApp_1 "Z" 'jm_destroyApp_1)
 
     
 (defn jm_startApp_0 [this]
@@ -223,7 +227,7 @@
 
     
 (defn jm_commandAction_2 [this p_command p_displayable]
-  (let [ l_command (volatile! p_command) l_displayable (volatile! p_displayable) l_displayableAsString (volatile! nil) l_label (volatile! nil) l_gameCommandsFactory (volatile! nil) l_allbinaryGameCanvasRunnableInterface (volatile! nil) l_gameCanvasRunnableInterface (volatile! nil) l_mainFeatureFactory (volatile! nil) l_isFullScreen (volatile! nil) l_virtualKeyboardEventHandler (volatile! nil) l_highScoreTextBox (volatile! nil) l_keyValuePersistance (volatile! nil) l_loadGameForm (volatile! nil) l_index (volatile! nil) l_menuListener (volatile! nil) l_layerManager (volatile! nil) l_stringBuffer (volatile! nil) l_inGameOptionsForm (volatile! nil) l_progressCanvas (volatile! nil) l_inGameOptionsFormFactory (volatile! nil) l_tempDisplayable (volatile! nil) l_gameInputMappingCanvas (volatile! nil) l_highScoresCanvas (volatile! nil) l_gameCanvas (volatile! nil) l_inApplicationPurchaseFactory (volatile! nil) l_list (volatile! nil) l_lockableFeature (volatile! nil) l_e (volatile! nil)]
+  (locking this (let [ l_command (volatile! p_command) l_displayable (volatile! p_displayable) l_displayableAsString (volatile! nil) l_label (volatile! nil) l_gameCommandsFactory (volatile! nil) l_allbinaryGameCanvasRunnableInterface (volatile! nil) l_gameCanvasRunnableInterface (volatile! nil) l_mainFeatureFactory (volatile! nil) l_isFullScreen (volatile! nil) l_virtualKeyboardEventHandler (volatile! nil) l_highScoreTextBox (volatile! nil) l_keyValuePersistance (volatile! nil) l_loadGameForm (volatile! nil) l_index (volatile! nil) l_menuListener (volatile! nil) l_layerManager (volatile! nil) l_stringBuffer (volatile! nil) l_inGameOptionsForm (volatile! nil) l_progressCanvas (volatile! nil) l_inGameOptionsFormFactory (volatile! nil) l_tempDisplayable (volatile! nil) l_gameInputMappingCanvas (volatile! nil) l_highScoresCanvas (volatile! nil) l_gameCanvas (volatile! nil) l_inApplicationPurchaseFactory (volatile! nil) l_list (volatile! nil) l_lockableFeature (volatile! nil) l_e (volatile! nil)]
         (try (do
             (vreset! l_displayableAsString (JR/fget this :NO_DISPLAYABLE))
             (if (some? @l_displayable)
@@ -239,7 +243,7 @@
             (vreset! l_gameCanvasRunnableInterface @l_allbinaryGameCanvasRunnableInterface)
             (if (JR/eq @l_command (JR/fget @l_gameCommandsFactory :SHOW_GAME_CANVAS))
                 (do
-                (if (and (not (JR/eq (JR/invoke (JR/invoke this :jm_getDisplay_0) :jm_getCurrent_0) @l_gameCanvasRunnableInterface)) (not (== (JR/invoke @l_allbinaryGameCanvasRunnableInterface :jm_getType_0) (JR/invoke (JR/sget 'NullGameCanvasRunnable "NULL_GAME_CANVAS_RUNNABLE") :jm_getType_0))))
+                (if (and (not (JR/eq (JR/invoke (JR/invoke this :jm_getDisplay_0) :jm_getCurrent_0) @l_gameCanvasRunnableInterface)) (not (JR/eq (JR/invoke @l_allbinaryGameCanvasRunnableInterface :jm_getType_0) (JR/invoke (JR/sget 'NullGameCanvasRunnable "NULL_GAME_CANVAS_RUNNABLE") :jm_getType_0))))
                     (do
                     (JR/invoke this :jm_setDisplay_1 @l_gameCanvasRunnableInterface)))
                 (JR/invoke this :jm_unPauseAppBackground_1 false))
@@ -405,7 +409,7 @@
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of @l_stringBuffer) this (JR/fget this :COMMAND_ACTION))
                 (if (or (JR/invoke this :jm_isResized_0) (JR/invoke (JR/fget this :fullScreenUtil) :jm_isScreenChange_1 (JR/fget this :isFullScreen)))
                     (do
-                    (JR/invoke this :jm_updateFullScreen_0)))
+                    (GameMidlet/jm_updateFullScreen_0 this)))
                 (JR/scall 'AllBinaryMediaManager :jm_setMuted_1 false))
                 (if (JR/eq @l_command (JR/fget @l_gameCommandsFactory :DISPLAY_LOAD_FORM))
                 (do
@@ -478,13 +482,14 @@
                     (JR/invoke (JR/fget this :features) :jm_removeDefault_1 (JR/fget @l_mainFeatureFactory :FULL_SCREEN)))
                     (do
                     (JR/invoke (JR/fget this :features) :jm_addDefault_1 (JR/fget @l_mainFeatureFactory :FULL_SCREEN))))
-                (JR/invoke this :jm_updateFullScreen_0))))))))))))))))))))))))))))))))))))
+                (GameMidlet/jm_updateFullScreen_0 this))))))))))))))))))))))))))))))))))))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :commonStrings) :EXCEPTION_LABEL)) :jm_append_1 (JR/invoke @l_command :jm_getLabel_0))) this (JR/fget (JR/fget this :midletStrings) :COMMAND_ACTION) @l_e)
             (if (not (JR/eq @l_command (JR/fget (JR/scall 'GameCommandsFactory :jm_getInstance_0) :EXIT_COMMAND)))
                 (do
-                (JR/invoke this :jm_exitProgress_1 false)))) :else (throw jt)))))))
+                (JR/invoke this :jm_exitProgress_1 false)))) :else (throw jt))))))))
+(JR/signature 'GameMidlet :jm_commandAction_2 "Ljavax/microedition/lcdui/Command;Ljavax/microedition/lcdui/Displayable;" 'jm_commandAction_2)
 
     
 (defn jm_updateFullScreen_0 [this]
@@ -501,6 +506,7 @@
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
+(JR/signature 'GameMidlet :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_getInputMappingInstructionsCanvas_0 [this]
@@ -520,19 +526,19 @@
     
 (defn jm_getHelpPaintable_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_createHighScoresCanvas_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_startGameCanvasRunnableInterface_0 [this]
   (let [ l_threadFactoryUtil (volatile! nil)]
         (vreset! l_threadFactoryUtil (JR/scall 'ThreadFactoryUtil :jm_getInstance_0))
         (JR/fset this :thread (JR/invoke @l_threadFactoryUtil :jm_getInstanceGameCanvasRunnable_1 (JR/fget this :allbinaryGameCanvasRunnableInterface)))
-        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Thread Priority: ") :jm_appendint_1 (JR/i32 (JR/invoke (JR/fget this :thread) :jm_getPriority_0)))) this "startGameCanvasRunnableInterface")
+        (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Thread Priority: ") :jm_appendint_1 (JR/invoke (JR/fget this :thread) :jm_getPriority_0))) this "startGameCanvasRunnableInterface")
         (JR/invoke (JR/fget this :allbinaryGameCanvasRunnableInterface) :jm_setThread_1 (JR/fget this :thread))
         (JR/invoke @l_threadFactoryUtil :jm_start_1 (JR/fget this :thread))))
 
@@ -568,6 +574,7 @@
 (defn jm_setGameCanvasRunnableInterface_1 [this p_gameCanvasRunnableInterface]
   (let [ l_gameCanvasRunnableInterface (volatile! p_gameCanvasRunnableInterface)]
         (JR/fset this :allbinaryGameCanvasRunnableInterface @l_gameCanvasRunnableInterface)))
+(JR/signature 'GameMidlet :jm_setGameCanvasRunnableInterface_1 "Lorg/allbinary/game/displayable/canvas/GameCanvasRunnableInterface;" 'jm_setGameCanvasRunnableInterface_1)
 
     
 (defn jm_createGameLayerManager_0 [this]
@@ -607,6 +614,7 @@
 (defn jm_setLoadGameForm_1 [this p_loadGameForm]
   (let [ l_loadGameForm (volatile! p_loadGameForm)]
         (JR/fset this :loadGameForm @l_loadGameForm)))
+(JR/signature 'GameMidlet :jm_setLoadGameForm_1 "Lorg/allbinary/game/configuration/LoadGameForm;" 'jm_setLoadGameForm_1)
 
     
 (defn jm_getLoadGameForm_0 [this]
@@ -617,6 +625,7 @@
 (defn jm_setResized_1 [this p_resized]
   (let [ l_resized (volatile! p_resized)]
         (JR/fset this :resized @l_resized)))
+(JR/signature 'GameMidlet :jm_setResized_1 "Z" 'jm_setResized_1)
 
     
 (defn jm_isResized_0 [this]

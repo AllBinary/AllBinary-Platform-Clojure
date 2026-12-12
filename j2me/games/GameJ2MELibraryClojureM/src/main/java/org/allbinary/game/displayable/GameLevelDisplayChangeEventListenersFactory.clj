@@ -52,6 +52,7 @@
   (let [ l_displayChangeEventListener (volatile! p_displayChangeEventListener)]
         (JR/invoke (JR/fget this :list) :jm_add_1 @l_displayChangeEventListener)
         (JR/invoke (JR/scall 'DisplayChangeEventHandler :jm_getInstance_0) :jm_addListenerInterface_1 @l_displayChangeEventListener)))
+(JR/signature 'GameLevelDisplayChangeEventListenersFactory :jm_add_1 "Lorg/allbinary/graphics/displayable/event/DisplayChangeEventListener;" 'jm_add_1)
 
     
 (defn jm_clear_0 [this]

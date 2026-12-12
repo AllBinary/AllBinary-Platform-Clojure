@@ -56,6 +56,7 @@
 (defn jm_setFrame_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)))
+(JR/signature 'VectorBaseRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_nextFrame_0 [this]
@@ -76,6 +77,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'VectorBaseRotationAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]
@@ -107,17 +109,20 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "paintVectors" @l_e)) :else (throw jt)))))))
+(JR/signature 'VectorBaseRotationAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_getPoints_1 [this p_frame]
   (let [ l_frame (volatile! p_frame)]
         (JR/aget* (JR/fget this :currentPoints) @l_frame)))
+(JR/signature 'VectorBaseRotationAnimation :jm_getPoints_1 "I" 'jm_getPoints_1)
 
     
 (defn jm_setPoints_1 [this p_currentPoints]
   (let [ l_currentPoints (volatile! p_currentPoints)]
         (JR/fset this :currentPoints @l_currentPoints)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/alen (JR/fget this :currentPoints))))))
+(JR/signature 'VectorBaseRotationAnimation :jm_setPoints_1 "[[[I" 'jm_setPoints_1)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -128,6 +133,7 @@
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/invoke-super 'RotationAnimation this :jm_setBasicColorP_1 @l_basicColor)))
+(JR/signature 'VectorBaseRotationAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
 
 

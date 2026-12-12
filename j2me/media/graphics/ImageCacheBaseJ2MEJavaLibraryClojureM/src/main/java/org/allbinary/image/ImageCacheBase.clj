@@ -72,6 +72,7 @@
             (do
             (JR/jreturn (JR/sget 'NullImage "NULL_IMAGE"))))
         @l_imageCanBeNull)))
+(JR/signature 'ImageCacheBase :jm_getImage_1 "Ljava/lang/Object;" 'jm_getImage_1)
 
     
 (defn jm_releaseAll_0 [this]
@@ -94,6 +95,7 @@
                 (vreset! l_foundIndex @l_index)
                 (JR/jreturn @l_foundIndex)))))
         @l_foundIndex)))
+(JR/signature 'ImageCacheBase :jm_getIndexWH_2 "II" 'jm_getIndexWH_2)
 
     
 (defn jm_getFromAvailable_3 [this p_foundIndex p_width p_height]
@@ -105,26 +107,31 @@
                 (vreset! l_list (JR/aget* (JR/fget this :availableListOfList) @l_foundIndex))
                 (JR/jreturn (JR/invoke @l_list :jm_removeAt_1 (unchecked-int (unchecked-subtract (JR/invoke @l_list :jm_size_0) 1))))))))
         (JR/sget 'NullImage "NULL_IMAGE"))))
+(JR/signature 'ImageCacheBase :jm_getFromAvailable_3 "III" 'jm_getFromAvailable_3)
 
     
 (defn jm_get_3 [this p_caller p_width p_height]
   (let [ l_caller (volatile! p_caller) l_width (volatile! p_width) l_height (volatile! p_height)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'ImageCacheBase :jm_get_3 "Ljava/lang/String;II" 'jm_get_3)
 
     
 (defn jm_getWithKey_1 [this p_key]
   (let [ l_key (volatile! p_key)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'ImageCacheBase :jm_getWithKey_1 "Ljava/lang/Object;" 'jm_getWithKey_1)
 
     
 (defn jm_createImage_3 [this p_caller p_width p_height]
   (let [ l_caller (volatile! p_caller) l_width (volatile! p_width) l_height (volatile! p_height)]
         (JR/invoke (JR/fget this :imageFactory) :jm_createImage_3 @l_caller @l_width @l_height)))
+(JR/signature 'ImageCacheBase :jm_createImage_3 "Ljava/lang/String;II" 'jm_createImage_3)
 
     
 (defn jm_createImageFromInputStream_2 [this p_key p_inputStream]
   (let [ l_key (volatile! p_key) l_inputStream (volatile! p_inputStream)]
         (JR/invoke (JR/fget this :imageFactory) :jm_createImageFromInputStream_2 @l_key @l_inputStream)))
+(JR/signature 'ImageCacheBase :jm_createImageFromInputStream_2 "Ljava/lang/Object;Ljava/io/InputStream;" 'jm_createImageFromInputStream_2)
 
     
 (defn jm_toString_0 [this]
@@ -156,6 +163,7 @@
 (defn jm_init_1 [this p_image]
   (let [ l_image (volatile! p_image)]
         nil))
+(JR/signature 'ImageCacheBase :jm_init_1 "Ljavax/microedition/lcdui/Image;" 'jm_init_1)
 
     
 (defn jm_initProgress_0 [this]

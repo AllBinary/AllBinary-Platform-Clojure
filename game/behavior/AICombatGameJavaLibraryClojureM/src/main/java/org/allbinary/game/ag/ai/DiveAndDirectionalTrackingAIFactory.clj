@@ -47,6 +47,7 @@
         (JR/invoke @l_hashtable2 :jm_put_2 (JR/sget 'BasicAI "AI_VISITOR") (JR/scall 'LastKeyAIVisitorFactory :jm_getInstance_0))
         (vreset! l_artificialIntelligenceInterface (JR/invoke (BasicRandomAIFactory/jnew_0) :jm_getInstance_3 @l_hashtable2 @l_ownerLayerInterface @l_gameInput))
         (DiveAndDirectionalTrackingAI/jnew_4 @l_ownerLayerInterface @l_artificialIntelligenceInterface @l_gameInput @l_visitorCanBeNull)))
+(JR/signature 'DiveAndDirectionalTrackingAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 
 

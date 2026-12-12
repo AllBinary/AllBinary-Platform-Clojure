@@ -90,6 +90,7 @@
 (defn jm_setHighestLevel_1 [this p_highestLevel]
   (let [ l_highestLevel (volatile! p_highestLevel)]
         (JR/fset this :highestLevel @l_highestLevel)))
+(JR/signature 'GameInfo :jm_setHighestLevel_1 "I" 'jm_setHighestLevel_1)
 
     
 (defn jm_getCurrentLevel_0 [this]
@@ -101,6 +102,7 @@
   (let [ l_currentLevel (volatile! p_currentLevel)]
         (JR/fset this :currentLevel @l_currentLevel)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :NEW_LEVEL)) :jm_appendint_1 (JR/invoke this :jm_getCurrentLevel_0))) this (JR/fget this :SET_CURRENT_LEVEL))))
+(JR/signature 'GameInfo :jm_setCurrentLevel_1 "I" 'jm_setCurrentLevel_1)
 
     
 (defn jm_nextGameLevel_0 [this]

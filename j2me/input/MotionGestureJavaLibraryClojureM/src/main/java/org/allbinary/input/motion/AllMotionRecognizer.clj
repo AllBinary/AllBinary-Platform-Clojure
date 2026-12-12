@@ -70,6 +70,7 @@
             (JR/invoke @l_point :jm_setX_1 @l_x)
             (JR/invoke @l_point :jm_setY_1 @l_y)
             (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processPressedMotionEvent_3 @l_point @l_deviceId @l_modifiers)))))
+(JR/signature 'AllMotionRecognizer :jm_processStartMotionEvent_4 "IIII" 'jm_processStartMotionEvent_4)
 
     
 (defn jm_processEndMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
@@ -86,6 +87,7 @@
         (if (JR/fget this :touchButtonProcessing)
             (do
             (JR/fset this :touchButtonProcessing false)))))
+(JR/signature 'AllMotionRecognizer :jm_processEndMotionEvent_4 "IIII" 'jm_processEndMotionEvent_4)
 
     
 (defn jm_processDraggedMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
@@ -99,6 +101,7 @@
             (JR/invoke @l_point :jm_setX_1 @l_x)
             (JR/invoke @l_point :jm_setY_1 @l_y)
             (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processDraggedMotionEvent_3 @l_point @l_deviceId @l_modifiers)))))
+(JR/signature 'AllMotionRecognizer :jm_processDraggedMotionEvent_4 "IIII" 'jm_processDraggedMotionEvent_4)
 
     
 (defn jm_processMovedMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
@@ -111,6 +114,7 @@
             (JR/invoke @l_point :jm_setX_1 @l_x)
             (JR/invoke @l_point :jm_setY_1 @l_y)
             (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processMovedMotionEvent_3 @l_point @l_deviceId @l_modifiers)))))
+(JR/signature 'AllMotionRecognizer :jm_processMovedMotionEvent_4 "IIII" 'jm_processMovedMotionEvent_4)
 
     
 (defn jm_processScrolledMotionEvent_4 [this p_x p_y p_deviceId p_modifiers]
@@ -119,6 +123,7 @@
         (JR/invoke @l_point :jm_setX_1 @l_x)
         (JR/invoke @l_point :jm_setY_1 @l_y)
         (JR/invoke (JR/fget this :motionGestureRecognizer) :jm_processScrolledMotionEvent_3 @l_point @l_deviceId @l_modifiers)))
+(JR/signature 'AllMotionRecognizer :jm_processScrolledMotionEvent_4 "IIII" 'jm_processScrolledMotionEvent_4)
 
     
 (defn jm_getMotionGestureRecognizer_0 [this]

@@ -42,21 +42,25 @@
 (defn jm_isCollision_2 [this p_ownerLayer p_allbinaryCollidableLayer]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_allbinaryCollidableLayer (volatile! p_allbinaryCollidableLayer)]
         false))
+(JR/signature 'CollidableNeverCollideBehavior :jm_isCollision_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollision_2)
 
     
 (defn jm_collide_2 [this p_ownerLayer p_allbinaryCollidableLayer]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_allbinaryCollidableLayer (volatile! p_allbinaryCollidableLayer)]
         nil))
+(JR/signature 'CollidableNeverCollideBehavior :jm_collide_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_collide_2)
 
     
 (defn jm_collideInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
         nil))
+(JR/signature 'CollidableNeverCollideBehavior :jm_collideInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_collideInterface_2)
 
     
 (defn jm_isCollisionInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_collidableInterfaceCompositeInterface (volatile! p_collidableInterfaceCompositeInterface)]
         false))
+(JR/signature 'CollidableNeverCollideBehavior :jm_isCollisionInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_isCollisionInterface_2)
 
 
 

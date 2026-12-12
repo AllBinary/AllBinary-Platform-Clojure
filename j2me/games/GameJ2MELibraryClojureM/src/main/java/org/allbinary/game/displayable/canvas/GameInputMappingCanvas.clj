@@ -61,7 +61,7 @@
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :START) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
         (if (nil? @l_helpPaintable)
             (do
-            (JR/jthrow (new java.lang.Exception "Help Paintable Exception"))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "Help Paintable Exception"))))
         (JR/fset this :abeClientInformation @l_abeClientInformation)
         (JR/fset this :helpPaintable @l_helpPaintable)
         (JR/fset this :inputMapping (JR/invoke (JR/scall 'PlatformInputMappingFactory :jm_getInstance_0) :jm_getPersistentInputMappingInstance_0))
@@ -89,27 +89,32 @@
         (JR/invoke this :jm_addCommand_1 (GameInputMappingCanvas/jstatic_DEFAULT))
         (JR/invoke this :jm_addCommand_1 (JR/sget 'GameInputMappingInstructionsCanvas "DISPLAY"))
         (JR/invoke this :jm_setCommandListener_1 @l_cmdListener)))
+(JR/signature 'GameInputMappingCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_keyPressed_1 [this p_keyCode]
   (let [ l_keyCode (volatile! p_keyCode)]
         (JR/invoke this :jm_keyPressedByDevice_2 @l_keyCode 0)))
+(JR/signature 'GameInputMappingCanvas :jm_keyPressed_1 "I" 'jm_keyPressed_1)
 
     
 (defn jm_keyReleased_1 [this p_keyCode]
   (let [ l_keyCode (volatile! p_keyCode)]
         (JR/invoke this :jm_keyReleasedByDevice_2 @l_keyCode 0)))
+(JR/signature 'GameInputMappingCanvas :jm_keyReleased_1 "I" 'jm_keyReleased_1)
 
     
 (defn jm_keyRepeated_1 [this p_keyCode]
   (let [ l_keyCode (volatile! p_keyCode)]
         (JR/invoke this :jm_keyRepeatedByDevice_2 @l_keyCode 0)))
+(JR/signature 'GameInputMappingCanvas :jm_keyRepeated_1 "I" 'jm_keyRepeated_1)
 
     
 (defn jm_keyPressedByDevice_2 [this p_keyCode p_deviceId]
   (let [ l_keyCode (volatile! p_keyCode) l_deviceId (volatile! p_deviceId)]
-        (JR/invoke this :jm_addGameKey_2 @l_keyCode false)
+        (GameInputMappingCanvas/jm_addGameKey_2 this @l_keyCode false)
         (JR/invoke-super 'GameCommandCanvas this :jm_keyPressedByDevice_2 @l_keyCode 0)))
+(JR/signature 'GameInputMappingCanvas :jm_keyPressedByDevice_2 "II" 'jm_keyPressedByDevice_2)
 
     
 (defn jm_addGameKey_2 [this p_keyCode p_repeated]
@@ -122,6 +127,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Key Event Error" this (JR/fget (JR/fget this :gameInputStrings) :ADD_KEY_EVENT) @l_e)) :else (throw jt)))))))
+(JR/signature 'GameInputMappingCanvas :jm_addGameKey_2 "IZ" 'jm_addGameKey_2)
 
     
 (defn jm_processInputMapping_2 [this p_gameKey p_input]
@@ -134,9 +140,10 @@
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :PROCESS))
         (if (not (JR/eq (JR/fget this :selectedGameKey) (JR/fget this :NONE)))
             (do
-            (JR/invoke this :jm_gameActionCrud_2 @l_gameKey @l_input))
+            (GameInputMappingCanvas/jm_gameActionCrud_2 this @l_gameKey @l_input))
             (do
-            (JR/invoke this :jm_setSelectedAction_1 @l_gameKey)))))
+            (GameInputMappingCanvas/jm_setSelectedAction_1 this @l_gameKey)))))
+(JR/signature 'GameInputMappingCanvas :jm_processInputMapping_2 "Lorg/allbinary/game/input/GameKey;Lorg/allbinary/game/input/Input;" 'jm_processInputMapping_2)
 
     
 (defn jm_setSelectedAction_1 [this p_gameKey]
@@ -146,6 +153,7 @@
         (JR/fset this :selectedInput (JR/fget this :NONE))
         (JR/invoke (JR/fget this :helpPaintable) :jm_update_2 (JR/fget this :selectedGameKey) (JR/fget this :selectedInput))
         (JR/invoke (JR/fget this :repaintBehavior) :jm_onChangeRepaint_1 this)))
+(JR/signature 'GameInputMappingCanvas :jm_setSelectedAction_1 "Lorg/allbinary/game/input/GameKey;" 'jm_setSelectedAction_1)
 
     
 (defn jm_gameActionCrud_2 [this p_gameKey p_input]
@@ -167,12 +175,13 @@
                 (JR/invoke (JR/fget this :helpPaintable) :jm_update_2 (JR/fget this :selectedGameKey) (JR/fget this :selectedInput))
                 (JR/invoke (JR/fget this :repaintBehavior) :jm_onChangeRepaint_1 this))
                 (do
-                (JR/invoke this :jm_addNewMapping_2 @l_gameKey @l_input))))
+                (GameInputMappingCanvas/jm_addNewMapping_2 this @l_gameKey @l_input))))
             (if (JR/invoke (JR/fget this :inputMapping) :jm_isDelete_1 @l_input)
             (do
-            (JR/invoke this :jm_deleteCurrentMapping_0))
+            (GameInputMappingCanvas/jm_deleteCurrentMapping_0 this))
             (do
-            (JR/invoke this :jm_setSelectedAction_1 @l_gameKey))))))
+            (GameInputMappingCanvas/jm_setSelectedAction_1 this @l_gameKey))))))
+(JR/signature 'GameInputMappingCanvas :jm_gameActionCrud_2 "Lorg/allbinary/game/input/GameKey;Lorg/allbinary/game/input/Input;" 'jm_gameActionCrud_2)
 
     
 (defn jm_addNewMapping_2 [this p_gameKey p_input]
@@ -193,7 +202,8 @@
             (JR/invoke this :jm_update_0))
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to" this @l_METHOD_NAME)
-            (JR/invoke this :jm_setSelectedAction_1 @l_gameKey)))))
+            (GameInputMappingCanvas/jm_setSelectedAction_1 this @l_gameKey)))))
+(JR/signature 'GameInputMappingCanvas :jm_addNewMapping_2 "Lorg/allbinary/game/input/GameKey;Lorg/allbinary/game/input/Input;" 'jm_addNewMapping_2)
 
     
 (defn jm_deleteCurrentMapping_0 [this]
@@ -236,6 +246,7 @@
         (JR/invoke (JR/fget this :helpPaintable) :jm_paint_1 @l_graphics)
         (JR/invoke (JR/fget this :paintable) :jm_paint_1 @l_graphics)
         (JR/invoke-super 'GameCommandCanvas this :jm_paint_1 @l_graphics)))
+(JR/signature 'GameInputMappingCanvas :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

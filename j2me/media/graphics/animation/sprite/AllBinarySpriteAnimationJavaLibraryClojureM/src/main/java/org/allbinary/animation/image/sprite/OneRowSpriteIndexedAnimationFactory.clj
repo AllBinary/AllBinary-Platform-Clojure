@@ -69,12 +69,14 @@
   (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx @l_dx)
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy @l_dy)))
+(JR/signature 'OneRowSpriteIndexedAnimationFactory :jm_init_2 "II" 'jm_init_2)
 
     
 (defn jm_initW_1 [this p_dx]
   (let [ l_dx (volatile! p_dx)]
         (JR/invoke this :jm_init_2 @l_dx 0)
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx (unchecked-int (unchecked-add (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) (unchecked-int (unchecked-negate (JR/c2i (JR/ishr (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) 2)))))))))
+(JR/signature 'OneRowSpriteIndexedAnimationFactory :jm_initW_1 "I" 'jm_initW_1)
 
     
 (defn jm_getInstance_1 [this p_instanceId]
@@ -85,6 +87,7 @@
             (AdjustedSpriteIndexedAnimation/jnew_6 @l_sprite (JR/invoke this :jm_getImage_0) (JR/fget (JR/scall 'BasicColorUtil :jm_getInstance_0) :ZERO_ARRAY) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0)))
             (do
             (SpriteIndexedAnimation/jnew_4 @l_sprite (JR/invoke this :jm_getImage_0) (JR/fget (JR/scall 'BasicColorUtil :jm_getInstance_0) :ZERO_ARRAY) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))))
+(JR/signature 'OneRowSpriteIndexedAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
 
 

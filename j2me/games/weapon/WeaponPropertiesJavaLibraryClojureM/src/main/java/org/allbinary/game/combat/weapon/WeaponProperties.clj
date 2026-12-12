@@ -67,8 +67,8 @@
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_MESSAGE) :jm_appendlong_1 @l_speed)) this (JR/fget @l_commonStrings :CONSTRUCTOR))
             (WeaponProperties/jstatic_set_messageSent true)))
-        (JR/invoke this :jm_setReloadTime_1 @l_reloadTime)
-        (JR/invoke this :jm_setTargetingTime_1 @l_targetingTime)
+        (WeaponProperties/jm_setReloadTime_1 this @l_reloadTime)
+        (WeaponProperties/jm_setTargetingTime_1 this @l_targetingTime)
         (JR/invoke this :jm_setDamage_1 @l_damage)
         (JR/invoke this :jm_setDissipation_1 @l_dissipation)
         (JR/invoke this :jm_setSpeed_1 (BasicDecimal/jnew_1 @l_speed))
@@ -87,6 +87,7 @@
 (defn jm_setReloadTime_1 [this p_reloadTime]
   (let [ l_reloadTime (volatile! p_reloadTime)]
         (JR/fset this :reloadTime @l_reloadTime)))
+(JR/signature 'WeaponProperties :jm_setReloadTime_1 "J" 'jm_setReloadTime_1)
 
     
 (defn jm_getReloadTime_0 [this]
@@ -97,6 +98,7 @@
 (defn jm_setTargetingTime_1 [this p_targetingTime]
   (let [ l_targetingTime (volatile! p_targetingTime)]
         (JR/fset this :targetingTime @l_targetingTime)))
+(JR/signature 'WeaponProperties :jm_setTargetingTime_1 "J" 'jm_setTargetingTime_1)
 
     
 (defn jm_getTargetingTime_0 [this]
@@ -112,11 +114,13 @@
 (defn jm_setSpeed_1 [this p_speed]
   (let [ l_speed (volatile! p_speed)]
         (JR/fset this :speed @l_speed)))
+(JR/signature 'WeaponProperties :jm_setSpeed_1 "Lorg/allbinary/logic/math/BasicDecimal;" 'jm_setSpeed_1)
 
     
 (defn jm_getDamageI_1 [this p_range]
   (let [ l_range (volatile! p_range)]
         (unchecked-int (unchecked-subtract (JR/invoke this :jm_getDamage_0) (JR/idiv (unchecked-int (unchecked-multiply (JR/invoke this :jm_getDissipation_0) @l_range)) (JR/invoke (JR/fget this :speed) :jm_getScaled_0))))))
+(JR/signature 'WeaponProperties :jm_getDamageI_1 "I" 'jm_getDamageI_1)
 
     
 (defn jm_toStringArray_0 [this]

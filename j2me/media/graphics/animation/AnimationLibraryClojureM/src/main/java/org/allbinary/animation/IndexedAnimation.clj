@@ -59,6 +59,7 @@
 (defn jm_setFrame_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         nil))
+(JR/signature 'IndexedAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_getFrame_0 [this]
@@ -68,7 +69,7 @@
     
 (defn jm_getAnimationSize_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_getSize_0 [this]
@@ -93,6 +94,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'IndexedAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]
@@ -105,6 +107,7 @@
         (JR/invoke this :jm_setFrame_1 (JR/invoke @l_indexedAnimation :jm_getFrame_0))
         (JR/invoke this :jm_setDx_1 (JR/invoke @l_indexedAnimation :jm_getDx_0))
         (JR/invoke this :jm_setDy_1 (JR/invoke @l_indexedAnimation :jm_getDy_0))))
+(JR/signature 'IndexedAnimation :jm_setState_1 "Lorg/allbinary/animation/IndexedAnimation;" 'jm_setState_1)
 
     
 (defn jm_getWidth_0 [this]

@@ -47,6 +47,7 @@
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :menuPaintableInterface) :jm_paint_1 @l_graphics)
         (JR/invoke (JR/fget this :ownershipPaintableInterface) :jm_paint_1 @l_graphics)))
+(JR/signature 'MainGameDemoStatePaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_getOwnershipPaintableInterface_0 [this]

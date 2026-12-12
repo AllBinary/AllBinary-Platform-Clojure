@@ -66,6 +66,7 @@
   (let [ l_collidableInferface (volatile! p_collidableInferface)]
         (JR/invoke-super 'MultiPlayerGameLayer this :jm_setCollidableInferface_1 @l_collidableInferface)
         (JR/fset this :collidableWeaponBehavior (JR/invoke this :jm_getCollidableInferface_0))))
+(JR/signature 'WeaponLayer :jm_setCollidableInferface_1 "Lorg/allbinary/game/collision/CollidableBaseBehavior;" 'jm_setCollidableInferface_1)
 
     
 (defn jm_initXYZ_3 [this p_x p_y p_z]
@@ -73,6 +74,7 @@
         (JR/fset this :x @l_x)
         (JR/fset this :y @l_y)
         (JR/fset this :z @l_z)))
+(JR/signature 'WeaponLayer :jm_initXYZ_3 "III" 'jm_initXYZ_3)
 
     
 (defn jm_init_5 [this p_sourceLayerInterface p_angle p_otherAngle p_weaponProperties p_scoreable]
@@ -90,6 +92,7 @@
         (JR/fset this :initDamage (JR/invoke @l_weaponProperties :jm_getDamage_0))
         (JR/invoke this :jm_setDestroyed_1 false)
         (JR/invoke (JR/fget this :movement) :jm_init_3 (JR/invoke @l_weaponProperties :jm_getSpeed_0) @l_angle @l_otherAngle)))
+(JR/signature 'WeaponLayer :jm_init_5 "Lorg/allbinary/layer/AllBinaryLayer;IILorg/allbinary/game/combat/weapon/WeaponProperties;Lorg/allbinary/game/score/ScoreableInterface;" 'jm_init_5)
 
     
 (defn jm_setGroupInterfaces_0 [this]
@@ -126,6 +129,7 @@
                     (JR/invoke this :jm_setDestroyed_1 true)))))))
         (JR/invoke (JR/fget this :movement) :jm_process_1 this)
         (JR/fset this :totalDamage (unchecked-int (unchecked-add (JR/fget this :totalDamage) (JR/invoke (JR/fget this :weaponProperties) :jm_getDissipation_0))))))
+(JR/signature 'WeaponLayer :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 
     
 (defn jm_isDestroyed_0 [this]
@@ -136,11 +140,13 @@
 (defn jm_damage_2 [this p_damage p_damageType]
   (let [ l_damage (volatile! p_damage) l_damageType (volatile! p_damageType)]
         (JR/fset this :totalDamage (unchecked-int (unchecked-add (JR/fget this :totalDamage) (unchecked-int (unchecked-multiply @l_damage @l_damage)))))))
+(JR/signature 'WeaponLayer :jm_damage_2 "II" 'jm_damage_2)
 
     
 (defn jm_givePoints_1 [this p_total]
   (let [ l_total (volatile! p_total)]
         (JR/invoke (JR/fget this :scoreableInterface) :jm_addPoints_1 (unchecked-int (unchecked-multiply (JR/invoke (JR/scall 'GameConfigurationUtil :jm_getInstance_0) :jm_getCompetitionValue_0) @l_total)))))
+(JR/signature 'WeaponLayer :jm_givePoints_1 "I" 'jm_givePoints_1)
 
     
 (defn jm_isExhausted_0 [this]
@@ -160,6 +166,7 @@
             (JR/invoke this :jm_givePoints_1 @l_total)
             (JR/jreturn @l_total)))
         0)))
+(JR/signature 'WeaponLayer :jm_getDamage_1 "I" 'jm_getDamage_1)
 
     
 (defn jm_setDestroyed_1 [this p_destroyed]
@@ -169,6 +176,7 @@
             (do
             (JR/fset this :scoreableInterface (JR/scall 'NoScoreable :jm_getInstance_0))
             (JR/invoke (JR/scall 'DestroyedLayerProcessor :jm_getInstance_0) :jm_add_1 this)))))
+(JR/signature 'WeaponLayer :jm_setDestroyed_1 "Z" 'jm_setDestroyed_1)
 
     
 (defn jm_getInitDamage_0 [this]
@@ -179,6 +187,7 @@
 (defn jm_setAnimationInterface_1 [this p_animationInterface]
   (let [ l_animationInterface (volatile! p_animationInterface)]
         (JR/fset this :animationInterface @l_animationInterface)))
+(JR/signature 'WeaponLayer :jm_setAnimationInterface_1 "Lorg/allbinary/animation/Animation;" 'jm_setAnimationInterface_1)
 
     
 (defn jm_getAnimationInterface_0 [this]
@@ -194,6 +203,7 @@
 (defn jm_setInitAnimationInterfaceP_1 [this p_initAnimationInterface]
   (let [ l_initAnimationInterface (volatile! p_initAnimationInterface)]
         (JR/fset this :initAnimationInterface @l_initAnimationInterface)))
+(JR/signature 'WeaponLayer :jm_setInitAnimationInterfaceP_1 "Lorg/allbinary/animation/Animation;" 'jm_setInitAnimationInterfaceP_1)
 
     
 (defn jm_getDestroyedAnimationInterface_0 [this]
@@ -209,18 +219,21 @@
 (defn jm_setOwnerLayerInterface_1 [this p_sourceLayerInterface]
   (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface)]
         (JR/fset this :sourceLayerInterface @l_sourceLayerInterface)))
+(JR/signature 'WeaponLayer :jm_setOwnerLayerInterface_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_setOwnerLayerInterface_1)
 
     
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics) l_viewPosition (volatile! nil)]
         (vreset! l_viewPosition (JR/invoke this :jm_getViewPosition_0))
         (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (unchecked-int (unchecked-subtract (JR/invoke @l_viewPosition :jm_getX_0) (JR/invoke this :jm_getHalfWidth_0))) (unchecked-int (unchecked-subtract (JR/invoke @l_viewPosition :jm_getY_0) (JR/invoke this :jm_getHalfHeight_0))))))
+(JR/signature 'WeaponLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics) l_viewPosition (volatile! nil)]
         (vreset! l_viewPosition (JR/invoke this :jm_getViewPosition_0))
         (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 @l_graphics (unchecked-int (unchecked-subtract (JR/invoke @l_viewPosition :jm_getX_0) (JR/invoke this :jm_getHalfWidth_0))) (unchecked-int (unchecked-subtract (JR/invoke @l_viewPosition :jm_getY_0) (JR/invoke this :jm_getHalfHeight_0))) (unchecked-int (unchecked-subtract (JR/invoke @l_viewPosition :jm_getZ_0) (JR/invoke this :jm_getHalfDepth_0))))))
+(JR/signature 'WeaponLayer :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     
 (defn jm_getMovement_0 [this]
@@ -231,6 +244,7 @@
 (defn jm_setMovement_1 [this p_movement]
   (let [ l_movement (volatile! p_movement)]
         (JR/fset this :movement @l_movement)))
+(JR/signature 'WeaponLayer :jm_setMovement_1 "Lorg/allbinary/physics/movement/Movement;" 'jm_setMovement_1)
 
     
 (defn jm_getType_0 [this]
@@ -251,6 +265,7 @@
 (defn jm_setWeaponPropertiesP_1 [this p_weaponProperties]
   (let [ l_weaponProperties (volatile! p_weaponProperties)]
         (JR/fset this :weaponProperties @l_weaponProperties)))
+(JR/signature 'WeaponLayer :jm_setWeaponPropertiesP_1 "Lorg/allbinary/game/combat/weapon/WeaponProperties;" 'jm_setWeaponPropertiesP_1)
 
     
 (defn jm_getWeaponPropertiesP_0 [this]
@@ -266,6 +281,7 @@
 (defn jm_set_1 [this p_gl]
   (let [ l_gl (volatile! p_gl)]
         (JR/invoke (JR/fget this :initAnimationInterface) :jm_set_1 @l_gl)))
+(JR/signature 'WeaponLayer :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
 
 

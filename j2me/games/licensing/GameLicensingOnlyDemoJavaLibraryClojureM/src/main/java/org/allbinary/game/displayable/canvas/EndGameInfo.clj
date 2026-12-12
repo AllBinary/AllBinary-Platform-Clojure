@@ -56,6 +56,7 @@
             (do
             (JR/invoke this :jm_setWinStr_1 (JR/fget this :NORMAL_GAME_OVER_WIN))
             (JR/invoke this :jm_setGameOverStr_1 (JR/fget this :TEASER_DEMO_GAME_END))))))
+(JR/signature 'EndGameInfo :jm_update_2 "Lorg/allbinary/game/GameInfo;Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_update_2)
 
     
 (defn jm_getGameOverStr_0 [this]
@@ -66,6 +67,7 @@
 (defn jm_setGameOverStr_1 [this p_gameOverStr]
   (let [ l_gameOverStr (volatile! p_gameOverStr)]
         (JR/fset this :gameOverStr @l_gameOverStr)))
+(JR/signature 'EndGameInfo :jm_setGameOverStr_1 "Ljava/lang/String;" 'jm_setGameOverStr_1)
 
     
 (defn jm_getWinStr_0 [this]
@@ -76,6 +78,7 @@
 (defn jm_setWinStr_1 [this p_winStr]
   (let [ l_winStr (volatile! p_winStr)]
         (JR/fset this :winStr @l_winStr)))
+(JR/signature 'EndGameInfo :jm_setWinStr_1 "Ljava/lang/String;" 'jm_setWinStr_1)
 
 
 

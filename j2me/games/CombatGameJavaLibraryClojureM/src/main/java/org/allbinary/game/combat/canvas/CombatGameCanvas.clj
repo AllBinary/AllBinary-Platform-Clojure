@@ -51,8 +51,9 @@
     
 (defn jm_initApp_1 [this p_abeClientInformation]
   (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
-        (JR/invoke this :jm_CombatGameCanvas_init_0)
+        (CombatGameCanvas/jm_CombatGameCanvas_init_0 this)
         (JR/invoke-super 'AllBinaryGameCanvas this :jm_initApp_1 @l_abeClientInformation)))
+(JR/signature 'CombatGameCanvas :jm_initApp_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_initApp_1)
 
     
 (defn jm_initConfigurablePortion_1 [this p_portion]
@@ -69,6 +70,7 @@
             (do
             (CombatGameCanvas/jstatic_set_basicLayerProcessor (JR/anew "Object" 1 1))
             (JR/aset* (CombatGameCanvas/jstatic_basicLayerProcessor) 0 (JR/scall 'DestroyedLayerProcessor :jm_getInstance_0))))))
+(JR/signature 'CombatGameCanvas :jm_initConfigurablePortion_1 "I" 'jm_initConfigurablePortion_1)
 
     
 (defn jm_processPlayingGame_0 [this]

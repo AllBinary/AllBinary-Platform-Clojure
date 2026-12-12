@@ -49,6 +49,7 @@
 (defn jm_processInput_1 [this p_layerManager]
   (let [ l_layerManager (volatile! p_layerManager)]
         nil))
+(JR/signature 'NullPlayerGameInputComposite :jm_processInput_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processInput_1)
 
     
 (defn jm_initInputProcessors_0 [this]

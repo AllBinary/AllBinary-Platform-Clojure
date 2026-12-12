@@ -42,6 +42,7 @@
 (defn jm_processEvent_2 [this p_allbinaryLayerManager p_gameKeyEvent]
   (let [ l_allbinaryLayerManager (volatile! p_allbinaryLayerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         (JR/invoke (JR/fget this :collidableDestroyableDamageableLayer) :jm_right_0)))
+(JR/signature 'SpecialRightGameInputProcessor :jm_processEvent_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_processEvent_2)
 
 
 

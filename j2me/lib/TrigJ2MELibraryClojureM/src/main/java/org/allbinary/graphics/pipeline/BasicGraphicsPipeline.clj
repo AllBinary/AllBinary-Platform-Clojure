@@ -46,6 +46,7 @@
 (defn jm_setInitMatrix_1 [this p_points]
   (let [ l_points (volatile! p_points)]
         (JR/fset this :pointBasicArrayList @l_points)))
+(JR/signature 'BasicGraphicsPipeline :jm_setInitMatrix_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setInitMatrix_1)
 
     
 (defn jm_createMatrix_0 [this]
@@ -68,11 +69,13 @@
                 (do
                 (JR/invoke @l_newBasicArrayList :jm_add_1 @l_secondPoint)))))
         (JR/fset this :pointBasicArrayList @l_newBasicArrayList)))
+(JR/signature 'BasicGraphicsPipeline :jm_translate_2 "II" 'jm_translate_2)
 
     
 (defn jm_rotateToAngle_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
-        (JR/invoke this :jm_rotate_1 (JR/invoke @l_angle :jm_getValue_0))))
+        (BasicGraphicsPipeline/jm_rotate_1 this (JR/invoke @l_angle :jm_getValue_0))))
+(JR/signature 'BasicGraphicsPipeline :jm_rotateToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_rotateToAngle_1)
 
     
 (defn jm_rotate_1 [this p_angle]
@@ -102,6 +105,7 @@
                 (do
                 (JR/invoke @l_newBasicArrayList :jm_add_1 @l_secondPoint)))))
         (JR/fset this :pointBasicArrayList @l_newBasicArrayList)))
+(JR/signature 'BasicGraphicsPipeline :jm_rotate_1 "I" 'jm_rotate_1)
 
     
 (defn jm_mirror_1 [this p_width]
@@ -129,6 +133,7 @@
                 (do
                 (JR/invoke @l_newBasicArrayList :jm_add_1 @l_secondPoint)))))
         (JR/fset this :pointBasicArrayList @l_newBasicArrayList)))
+(JR/signature 'BasicGraphicsPipeline :jm_mirror_1 "I" 'jm_mirror_1)
 
     
 (defn jm_getMatrix_0 [this]

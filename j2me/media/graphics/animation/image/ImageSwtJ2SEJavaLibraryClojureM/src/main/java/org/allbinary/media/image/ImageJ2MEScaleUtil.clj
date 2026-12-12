@@ -56,12 +56,14 @@
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (JR/aset* @l_scaledImages @l_index (JR/invoke this :jm_scale_3 (JR/aget* @l_images @l_index) @l_width @l_height))))
         @l_scaledImages))
+(JR/signature 'ImageJ2MEScaleUtil :jm_scaleArray_3 "[Ljavax/microedition/lcdui/Image;II" 'jm_scaleArray_3)
 
     
 (defn jm_scale_3 [this p_image p_width p_height]
   (let [ l_image (volatile! p_image) l_width (volatile! p_width) l_height (volatile! p_height) l_scaledImage (volatile! nil)]
         (vreset! l_scaledImage (JR/invoke (JR/scall 'ImageCopyUtil :jm_getInstance_0) :jm_createImageWH_4 @l_image @l_width @l_height true))
         @l_scaledImage))
+(JR/signature 'ImageJ2MEScaleUtil :jm_scale_3 "Ljavax/microedition/lcdui/Image;II" 'jm_scale_3)
 
 
 

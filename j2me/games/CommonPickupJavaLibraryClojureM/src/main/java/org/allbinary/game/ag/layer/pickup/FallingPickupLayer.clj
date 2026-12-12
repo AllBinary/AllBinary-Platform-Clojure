@@ -46,6 +46,7 @@
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
         (JR/invoke this :jm_setPosition_3 (JR/fget this :x) (JR/add (JR/fget this :y) 1) (JR/fget this :z))))
+(JR/signature 'FallingPickupLayer :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 
     
 (defn jm_implmentsTickableInterface_0 [this]

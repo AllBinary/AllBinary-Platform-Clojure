@@ -73,11 +73,13 @@
             (vreset! l_integer (JR/aget* (JR/fget (JR/fget this :nameBasicArrayList) :objectArray) @l_index))
             (JR/invoke this :jm_delete_3 @l_abeClientInformation @l_gameInfo (JR/invoke @l_integer :jm_intValue_0))))
         (JR/invoke this :jm_clear_0)))
+(JR/signature 'HighScoreNamePersistanceSingleton :jm_deleteAll_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/game/GameInfo;" 'jm_deleteAll_2)
 
     
 (defn jm_getRecordId_1 [this p_abeClientInformation]
   (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
         (JR/invoke (JR/fget this :platformRecordIdUtil) :jm_getRecordId_2 @l_abeClientInformation (JR/fget this :RECORD_ID))))
+(JR/signature 'HighScoreNamePersistanceSingleton :jm_getRecordId_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_getRecordId_1)
 
     
 (defn jm_delete_3 [this p_abeClientInformation p_gameInfo p_deleteId]
@@ -85,7 +87,7 @@
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Deleting: ") :jm_appendint_1 @l_deleteId)) this (JR/fget (JR/fget this :commonStrings) :delete))
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (HighScoreNamePersistanceSingleton/jm_getRecordId_1 this @l_abeClientInformation) true))
             (JR/invoke @l_recordStore :jm_deleteRecord_1 @l_deleteId))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
@@ -95,6 +97,7 @@
                 (do
                 (JR/scall 'PreLogUtil :jm_put_3 "Closing RecordStore" this (JR/fget (JR/fget this :commonStrings) :delete))
                 (JR/invoke @l_recordStore :jm_closeRecordStore_0)))))))
+(JR/signature 'HighScoreNamePersistanceSingleton :jm_delete_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/game/GameInfo;I" 'jm_delete_3)
 
     
 (defn jm_getIds_0 [this]
@@ -109,7 +112,7 @@
             (if (JR/eq (JR/fget this :name) (JR/fget (JR/scall 'StringUtil :jm_getInstance_0) :EMPTY_STRING))
                 (do
                 (vreset! l_LOADING_ID "Loading id: ")
-                (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
+                (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (HighScoreNamePersistanceSingleton/jm_getRecordId_1 this @l_abeClientInformation) true))
                 (vreset! l_recordEnum (JR/invoke @l_recordStore :jm_enumerateRecords_3 (JR/sget 'NullRecordFilter "NULL_RECORD_FILTER") (JR/sget 'NullRecordComparator "NULL_RECORD_COMPARATOR") true))
                 (vreset! l_smallIntegerSingletonFactory (JR/scall 'SmallIntegerSingletonFactory :jm_getInstance_0))
                 (vreset! l_recordAsBytes nil)
@@ -119,8 +122,8 @@
                     (vreset! l_id (JR/invoke @l_recordEnum :jm_nextRecordId_0))
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 @l_LOADING_ID) :jm_appendint_1 @l_id)) this (JR/fget (JR/fget this :commonStrings) :LOAD))
                     (vreset! l_recordAsBytes (JR/invoke (JR/fget this :tsUtil) :jm_getRecord_2 @l_recordStore @l_id))
-                    (vreset! l_byteArrayInputStream (new java.io.ByteArrayInputStream @l_recordAsBytes))
-                    (vreset! l_inputStream (new java.io.DataInputStream @l_byteArrayInputStream))
+                    (vreset! l_byteArrayInputStream (JR/jvm-new java.io.ByteArrayInputStream @l_recordAsBytes))
+                    (vreset! l_inputStream (JR/jvm-new java.io.DataInputStream @l_byteArrayInputStream))
                     (JR/jwhile false false (> (JR/invoke @l_inputStream :jm_available_0) 0)
                         (JR/fset this :name (JR/invoke @l_inputStream :jm_readUTF_0)))
                     (JR/invoke (JR/fget this :nameBasicArrayList) :jm_add_1 (JR/invoke @l_smallIntegerSingletonFactory :jm_getAt_1 @l_id))))))
@@ -138,6 +141,7 @@
                     (JR/instance-of je 'RecordStoreException) (do (vreset! l_e je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :LOAD) @l_e)) :else (throw jt)))))))
         (JR/fget this :name)))
+(JR/signature 'HighScoreNamePersistanceSingleton :jm_load_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/game/GameInfo;" 'jm_load_2)
 
     
 (defn jm_save_3 [this p_abeClientInformation p_gameInfo p_name]
@@ -145,9 +149,9 @@
         (vreset! l_recordStore (JR/sget 'NullRecordStore "NULL_RECORD_STORE"))
         (try (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Saving: ") :jm_append_1 @l_name)) this (JR/fget (JR/fget this :commonStrings) :SAVE))
-            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation) true))
-            (vreset! l_byteArrayOutputStream (new java.io.ByteArrayOutputStream))
-            (vreset! l_outputStream (new java.io.DataOutputStream @l_byteArrayOutputStream))
+            (vreset! l_recordStore (JR/scall 'RecordStore :jm_openRecordStore_2 (HighScoreNamePersistanceSingleton/jm_getRecordId_1 this @l_abeClientInformation) true))
+            (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
+            (vreset! l_outputStream (JR/jvm-new java.io.DataOutputStream @l_byteArrayOutputStream))
             (JR/invoke @l_outputStream :jm_writeUTF_1 @l_name)
             (vreset! l_savedGameBytes (JR/invoke @l_byteArrayOutputStream :jm_toByteArray_0))
             (JR/invoke @l_recordStore :jm_addRecord_3 @l_savedGameBytes 0 (JR/alen @l_savedGameBytes))
@@ -164,6 +168,7 @@
                 (catch Throwable jt (let [je (JR/caught jt)] (cond
                     (JR/instance-of je 'RecordStoreException) (do (vreset! l_e je)
                 (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this (JR/fget (JR/fget this :commonStrings) :SAVE) @l_e)) :else (throw jt)))))))))
+(JR/signature 'HighScoreNamePersistanceSingleton :jm_save_3 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/game/GameInfo;Ljava/lang/String;" 'jm_save_3)
 
 
 

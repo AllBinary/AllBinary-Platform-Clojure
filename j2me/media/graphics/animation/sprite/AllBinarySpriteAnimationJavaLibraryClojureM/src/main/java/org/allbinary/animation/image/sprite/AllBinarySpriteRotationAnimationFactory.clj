@@ -84,6 +84,7 @@
   (let [ l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx @l_dx)
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy @l_dy)))
+(JR/signature 'AllBinarySpriteRotationAnimationFactory :jm_init_2 "II" 'jm_init_2)
 
     
 (defn jm_initWH_2 [this p_dx p_dy]
@@ -91,6 +92,7 @@
         (JR/invoke this :jm_init_2 @l_dx @l_dy)
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dx (unchecked-int (unchecked-add (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) (JR/idiv (unchecked-int (unchecked-negate (JR/c2i (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width)))) 5))))
         (JR/fset (JR/fget this :animationFactoryInitializationVisitor) :dy (unchecked-int (unchecked-add (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) (JR/idiv (unchecked-int (unchecked-negate (JR/c2i (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height)))) 5))))))
+(JR/signature 'AllBinarySpriteRotationAnimationFactory :jm_initWH_2 "II" 'jm_initWH_2)
 
     
 (defn jm_getInstance_1 [this p_instanceId]
@@ -101,11 +103,13 @@
             (AllBinaryAdjustedSpriteRotationAnimation/jnew_5 @l_sprite (JR/invoke this :jm_getImage_0) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dx) (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :dy) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0)))
             (do
             (AllBinarySpriteRotationAnimation/jnew_3 @l_sprite (JR/invoke this :jm_getImage_0) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))))
+(JR/signature 'AllBinarySpriteRotationAnimationFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
   (let [ l_animationInterface (volatile! p_animationInterface)]
         (JR/invoke this :jm_getInstance_1 0)))
+(JR/signature 'AllBinarySpriteRotationAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
 
 

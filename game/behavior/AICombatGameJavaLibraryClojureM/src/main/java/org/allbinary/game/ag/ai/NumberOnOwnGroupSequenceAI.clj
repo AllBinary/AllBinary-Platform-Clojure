@@ -52,6 +52,7 @@
                 (do
                 (JR/invoke this :jm_next_0)))))
         (JR/invoke-super 'SequenceAI this :jm_processAI_1 @l_allBinaryLayerManager)))
+(JR/signature 'NumberOnOwnGroupSequenceAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 
 

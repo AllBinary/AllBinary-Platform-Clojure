@@ -53,11 +53,13 @@
         (JR/fset this :pickedUpLayerInterfaceFactoryInterface @l_pickedUpLayerInterfaceFactoryInterface)
         (JR/fset this :animationInterface @l_animationInterface)
         (JR/invoke this :jm_setDestroyed_1 false)))
+(JR/signature 'PickupLayer :jm_init_2 "Lorg/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface;Lorg/allbinary/animation/Animation;" 'jm_init_2)
 
     
 (defn jm_initXYZ_3 [this p_x p_y p_z]
   (let [ l_x (volatile! p_x) l_y (volatile! p_y) l_z (volatile! p_z)]
         (JR/invoke this :jm_setPosition_3 @l_x @l_y @l_z)))
+(JR/signature 'PickupLayer :jm_initXYZ_3 "III" 'jm_initXYZ_3)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -66,6 +68,7 @@
         (vreset! l_viewX (JR/invoke @l_viewPosition :jm_getX_0))
         (vreset! l_viewY (JR/invoke @l_viewPosition :jm_getY_0))
         (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics @l_viewX @l_viewY)))
+(JR/signature 'PickupLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
@@ -74,6 +77,7 @@
         (vreset! l_viewX (JR/invoke @l_viewPosition :jm_getX_0))
         (vreset! l_viewY (JR/invoke @l_viewPosition :jm_getY_0))
         (JR/invoke (JR/fget this :animationInterface) :jm_paintThreedXYZ_4 @l_graphics @l_viewX @l_viewY 3)))
+(JR/signature 'PickupLayer :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     
 (defn jm_getPickedUpLayerInterfaceFactoryInterface_0 [this]
@@ -97,22 +101,26 @@
         (if (JR/invoke this :jm_isDestroyed_0)
             (do
             (JR/invoke (JR/scall 'DestroyedLayerProcessor :jm_getInstance_0) :jm_add_1 this)))))
+(JR/signature 'PickupLayer :jm_setDestroyed_1 "Z" 'jm_setDestroyed_1)
 
     
 (defn jm_damage_2 [this p_damage p_damageType]
   (let [ l_damage (volatile! p_damage) l_damageType (volatile! p_damageType)]
         nil))
+(JR/signature 'PickupLayer :jm_damage_2 "II" 'jm_damage_2)
 
     
 (defn jm_getDamage_1 [this p_damageType]
   (let [ l_damageType (volatile! p_damageType)]
         0))
+(JR/signature 'PickupLayer :jm_getDamage_1 "I" 'jm_getDamage_1)
 
     
 (defn jm_set_1 [this p_gl]
   (let [ l_gl (volatile! p_gl) l_openGLSurfaceChangedInterface (volatile! nil)]
         (vreset! l_openGLSurfaceChangedInterface (JR/fget this :animationInterface))
         (JR/invoke @l_openGLSurfaceChangedInterface :jm_set_1 @l_gl)))
+(JR/signature 'PickupLayer :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
 
 

@@ -30,7 +30,7 @@
 (defn jclinit_p1 []
   (let [this nil]
     (reset! jsv_instance (ExceptionUtil/jnew_0))
-    (reset! jsv_PRETEND_EXCEPTION (new java.lang.Exception "Not Really An Exception"))
+    (reset! jsv_PRETEND_EXCEPTION (JR/jvm-new java.lang.Exception "Not Really An Exception"))
     nil))
 
 (defn jclinit [] (jclinit_p1) nil)
@@ -60,12 +60,13 @@
   (let [ l_e (volatile! p_e) l_byteArrayOutputStream (volatile! nil) l_printStream (volatile! nil) l_output (volatile! nil)](JR/method
         (if (some? @l_e)
             (do
-            (vreset! l_byteArrayOutputStream (new java.io.ByteArrayOutputStream))
-            (vreset! l_printStream (new java.io.PrintStream @l_byteArrayOutputStream))
+            (vreset! l_byteArrayOutputStream (JR/jvm-new java.io.ByteArrayOutputStream))
+            (vreset! l_printStream (JR/jvm-new java.io.PrintStream @l_byteArrayOutputStream))
             (JR/invoke @l_e :jm_printStackTrace_1 @l_printStream)
             (vreset! l_output (JR/to-string-of @l_byteArrayOutputStream))
             (JR/jreturn (JR/new-string @l_output))))
         (JR/fget this :NONE))))
+(JR/signature 'ExceptionUtil :jm_getStackTrace_1 "Ljava/lang/Throwable;" 'jm_getStackTrace_1)
 
 
 

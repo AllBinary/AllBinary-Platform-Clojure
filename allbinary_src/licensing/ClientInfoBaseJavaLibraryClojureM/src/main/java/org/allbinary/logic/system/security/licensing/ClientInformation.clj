@@ -97,6 +97,7 @@
 (defn jm_getLicenseServer_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         (JR/aget* (JR/fget (JR/fget this :licenseServers) :objectArray) @l_index)))
+(JR/signature 'ClientInformation :jm_getLicenseServer_1 "I" 'jm_getLicenseServer_1)
 
     
 (defn jm_getNumberOfLicenseServers_0 [this]
@@ -130,6 +131,7 @@
             true)
             (do
             false))))
+(JR/signature 'ClientInformation :jm_isSameId_1 "Ljava/lang/String;" 'jm_isSameId_1)
 
     
 (defn jm_isLargerOrDifferentServerList_1 [this p_list]
@@ -149,11 +151,13 @@
                     (do
                     (JR/jreturn true)))))))
         false)))
+(JR/signature 'ClientInformation :jm_isLargerOrDifferentServerList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_isLargerOrDifferentServerList_1)
 
     
 (defn jm_setHardSale_1 [this p_hardSale]
   (let [ l_hardSale (volatile! p_hardSale)]
         (JR/fset this :hardSale @l_hardSale)))
+(JR/signature 'ClientInformation :jm_setHardSale_1 "Z" 'jm_setHardSale_1)
 
     
 (defn jm_isHardSale_0 [this]
@@ -164,16 +168,19 @@
 (defn jm_setOperatingSystemInterface_1 [this p_operatingSystemInterface]
   (let [ l_operatingSystemInterface (volatile! p_operatingSystemInterface)]
         (JR/fset this :operatingSystemInterface @l_operatingSystemInterface)))
+(JR/signature 'ClientInformation :jm_setOperatingSystemInterface_1 "Lorg/allbinary/logic/system/os/GenericOperatingSystem;" 'jm_setOperatingSystemInterface_1)
 
     
 (defn jm_setLicenseId_1 [this p_licenseId]
   (let [ l_licenseId (volatile! p_licenseId)]
         (JR/fset this :licenseId @l_licenseId)))
+(JR/signature 'ClientInformation :jm_setLicenseId_1 "Ljava/lang/String;" 'jm_setLicenseId_1)
 
     
 (defn jm_setLicenseServers_1 [this p_licenseServers]
   (let [ l_licenseServers (volatile! p_licenseServers)]
         (JR/fset this :licenseServers @l_licenseServers)))
+(JR/signature 'ClientInformation :jm_setLicenseServers_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setLicenseServers_1)
 
     
 (defn jm_toShortString_0 [this]

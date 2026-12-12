@@ -45,8 +45,8 @@
 
     
 (defn jm_getInstance_0 []
-  (let [this nil]
-        (ColorChangeEventHandler/jstatic_eventHandler)))
+  (locking (the-ns 'ColorChangeEventHandler) (let [this nil]
+        (ColorChangeEventHandler/jstatic_eventHandler))))
 
 
 

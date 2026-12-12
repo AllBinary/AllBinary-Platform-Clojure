@@ -46,7 +46,7 @@
 (defn jinit_0 [this]
   (let []
     nil (jinitfields this)
-        (JR/fset this :rand (new java.util.Random (java.lang.System/currentTimeMillis))))
+        (JR/fset this :rand (JR/jvm-new java.util.Random (java.lang.System/currentTimeMillis))))
   this)
 
 (defn jnew_0 []
@@ -55,18 +55,21 @@
     
 (defn jm_setSeed_1 [this p_seed]
   (let [ l_seed (volatile! p_seed)]
-        (JR/fset this :rand (new java.util.Random @l_seed))))
+        (JR/fset this :rand (JR/jvm-new java.util.Random @l_seed))))
+(JR/signature 'MyRandomFactory :jm_setSeed_1 "J" 'jm_setSeed_1)
 
     
 (defn jm_getNextInt_1 [this p_range]
   (let [ l_range (volatile! p_range) l_div (volatile! nil)]
         (vreset! l_div (unchecked-int (unchecked-add (JR/idiv java.lang.Integer/MAX_VALUE @l_range) 1)))
         (JR/idiv (JR/invoke (JR/fget this :rand) :jm_nextInt_0) @l_div)))
+(JR/signature 'MyRandomFactory :jm_getNextInt_1 "I" 'jm_getNextInt_1)
 
     
 (defn jm_getAbsoluteNextInt_1 [this p_range]
   (let [ l_range (volatile! p_range)]
         (JR/invoke (JR/fget this :mathUtil) :jm_abs_1 (JR/invoke this :jm_getNextInt_1 @l_range))))
+(JR/signature 'MyRandomFactory :jm_getAbsoluteNextInt_1 "I" 'jm_getAbsoluteNextInt_1)
 
     
 (defn jm_getAbsoluteNextIntAllowZero_1 [this p_range]
@@ -76,11 +79,13 @@
             0)
             (do
             (JR/invoke (JR/fget this :mathUtil) :jm_abs_1 (JR/invoke this :jm_getNextInt_1 @l_range))))))
+(JR/signature 'MyRandomFactory :jm_getAbsoluteNextIntAllowZero_1 "I" 'jm_getAbsoluteNextIntAllowZero_1)
 
     
 (defn jm_shuffle_1 [this p_intArray]
   (let [ l_intArray (volatile! p_intArray)]
         (JR/invoke this :jm_shuffleTotal_2 @l_intArray (unchecked-int (unchecked-multiply (JR/alen @l_intArray) 7)))))
+(JR/signature 'MyRandomFactory :jm_shuffle_1 "[I" 'jm_shuffle_1)
 
     
 (defn jm_shuffleTotal_2 [this p_intArray p_shuffleTotal]
@@ -96,11 +101,13 @@
             (vreset! l_value (JR/aget* @l_intArray @l_randomIndex))
             (JR/aset* @l_intArray @l_randomIndex (JR/aget* @l_intArray @l_randomIndex2))
             (JR/aset* @l_intArray @l_randomIndex2 @l_value)))))
+(JR/signature 'MyRandomFactory :jm_shuffleTotal_2 "[II" 'jm_shuffleTotal_2)
 
     
 (defn jm_shuffle2_2 [this p_intArray p_intArray2]
   (let [ l_intArray (volatile! p_intArray) l_intArray2 (volatile! p_intArray2)]
         (JR/invoke this :jm_shuffle2Total_3 @l_intArray @l_intArray2 (unchecked-int (unchecked-multiply (JR/alen @l_intArray) 7)))))
+(JR/signature 'MyRandomFactory :jm_shuffle2_2 "[I[I" 'jm_shuffle2_2)
 
     
 (defn jm_shuffle2Total_3 [this p_intArray p_intArray2 p_shuffleTotal]
@@ -120,6 +127,7 @@
             (JR/aset* @l_intArray @l_randomIndex2 @l_value)
             (JR/aset* @l_intArray2 @l_randomIndex (JR/aget* @l_intArray2 @l_randomIndex2))
             (JR/aset* @l_intArray2 @l_randomIndex2 @l_value2)))))
+(JR/signature 'MyRandomFactory :jm_shuffle2Total_3 "[I[II" 'jm_shuffle2Total_3)
 
     
 (defn jm_main_1 [p_args]
@@ -161,7 +169,7 @@
                     (vreset! l_found true)))))
             (if (not @l_found)
                 (do
-                (JR/jthrow (new java.lang.RuntimeException))))))))
+                (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))))))
 
 
 

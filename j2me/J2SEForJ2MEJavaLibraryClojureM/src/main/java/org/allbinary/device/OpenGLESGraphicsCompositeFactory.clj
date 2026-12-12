@@ -51,6 +51,7 @@
 (defn jm_set_1 [this p_openGLESGraphicsFactory]
   (let [ l_openGLESGraphicsFactory (volatile! p_openGLESGraphicsFactory)]
         (JR/fset this :openGLESGraphicsFactory @l_openGLESGraphicsFactory)))
+(JR/signature 'OpenGLESGraphicsCompositeFactory :jm_set_1 "Lorg/allbinary/device/OpenGLESGraphicsFactory;" 'jm_set_1)
 
     
 (defn jm_get_0 [this]

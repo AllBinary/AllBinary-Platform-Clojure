@@ -80,6 +80,7 @@
             @l_image)
             (do
             (JR/invoke this :jm_createImage_1 @l_originalImage)))))
+(JR/signature 'ImageCopyUtil :jm_createImageForRotation_1 "Ljavax/microedition/lcdui/Image;" 'jm_createImageForRotation_1)
 
     
 (defn jm_createImage_1 [this p_originalImage]
@@ -105,6 +106,7 @@
             (vreset! l_image (SwtMutableImage/jnew_1 (JR/scall 'SwtDeviceComponent :jm_createImage_1 (JR/invoke (JR/fget @l_originalImmutableImage :image) :jm_getImageData_0))))))
         (vreset! l_image (JR/scall 'SwtOpenGLESImageBridge :jm_addImage_2 (JR/fget this :openGLUtil) @l_image))
         @l_image)))
+(JR/signature 'ImageCopyUtil :jm_createImage_1 "Ljavax/microedition/lcdui/Image;" 'jm_createImage_1)
 
     
 (defn jm_createImageWH_4 [this p_originalImage p_width p_height p_mutable]
@@ -150,6 +152,7 @@
                 (vreset! l_image (SwtImmutableImage/jnew_2 (JR/invoke @l_originalImmutableImage :jm_getName_0) (PostLoadSwtImmutableImageProcessor/jnew_1 @l_originalImmutableImage)))))))
         (vreset! l_image (JR/scall 'SwtOpenGLESImageBridge :jm_addImage_2 (JR/fget this :openGLUtil) @l_image))
         @l_image)))
+(JR/signature 'ImageCopyUtil :jm_createImageWH_4 "Ljavax/microedition/lcdui/Image;IIZ" 'jm_createImageWH_4)
 
     
 (defn jm_createImage2_4 [this p_originalImage p_width p_height p_mutable]
@@ -175,7 +178,7 @@
                 (JR/fset @l_openGLESImageProperties :scaleY (JR/fget @l_openGLESImageProperties :scaleY2))
                 (JR/fset @l_openGLESImageProperties :scaleX (* (JR/fget @l_openGLESImageProperties :scaleX) 0.75))
                 (JR/fset @l_openGLESImageProperties :scaleY (* (JR/fget @l_openGLESImageProperties :scaleY) 0.75))
-                (if (not (JR/eq (rem (JR/invoke @l_originalImage :jm_getHeight_0) 2) 0))
+                (if (not (== (rem (JR/invoke @l_originalImage :jm_getHeight_0) 2) 0))
                     (do
                     (JR/fset @l_openGLESImageProperties :scaleX2 (JR/add (JR/fget @l_openGLESImageProperties :scaleX2) (/ (double 1.0) (JR/f32 @l_openGLWidth))))
                     (JR/fset @l_openGLESImageProperties :scaleY2 (JR/add (JR/fget @l_openGLESImageProperties :scaleY2) (/ (double 1.0) (JR/f32 @l_openGLHeight))))))
@@ -184,16 +187,16 @@
                 (vreset! l_image @l_originalImage)
                 (vreset! l_openGLESImage (JR/scall 'SwtOpenGLESImageBridge :jm_getOpenGLESImage_1 (JR/scall 'SwtOpenGLESImageBridge :jm_addImage_2 (JR/fget this :openGLUtil) @l_image)))
                 (vreset! l_openGLESImageProperties (JR/fget @l_openGLESImage :openGLESImageProperties))
-                (JR/fset @l_openGLESImageProperties :scaleX2 (JR/f32 (/ (double (JR/f32 @l_width)) (JR/invoke @l_openGLESImage :jm_getWidth_0))))
+                (JR/fset @l_openGLESImageProperties :scaleX2 (/ (double (JR/f32 @l_width)) (JR/f32 (JR/invoke @l_openGLESImage :jm_getWidth_0))))
                 (JR/fset @l_openGLESImageProperties :scaleX (JR/fget @l_openGLESImageProperties :scaleX2))
-                (JR/fset @l_openGLESImageProperties :scaleY2 (JR/f32 (/ (double (JR/f32 @l_height)) (JR/invoke @l_openGLESImage :jm_getHeight_0))))
+                (JR/fset @l_openGLESImageProperties :scaleY2 (/ (double (JR/f32 @l_height)) (JR/f32 (JR/invoke @l_openGLESImage :jm_getHeight_0))))
                 (JR/fset @l_openGLESImageProperties :scaleY (JR/fget @l_openGLESImageProperties :scaleY2))
                 (if (JR/invoke (JR/invoke @l_image :jm_getName_0) :jm_startsWith_1 (JR/fget this :INFORMATION))
                     (do
                     (JR/fset @l_openGLESImage :openGLESImageTranslate (OpenGLESDeviceImageTranslate/jnew_0))
                     (vreset! l_openGLESDeviceImageTranslate (JR/fget @l_openGLESImage :openGLESImageTranslate))
-                    (JR/fset @l_openGLESDeviceImageTranslate :translateX (JR/div (/ (double (JR/invoke @l_displayInfoSingleton :jm_getLastWidth_0)) 1.4) (JR/fget @l_openGLESImageProperties :scaleX)))
-                    (JR/fset @l_openGLESDeviceImageTranslate :translateY (JR/div (JR/div (JR/invoke @l_displayInfoSingleton :jm_getLastHeight_0) 4) (JR/fget @l_openGLESImageProperties :scaleY)))
+                    (JR/fset @l_openGLESDeviceImageTranslate :translateX (/ (double (/ (double (JR/f32 (JR/invoke @l_displayInfoSingleton :jm_getLastWidth_0))) 1.4)) (JR/fget @l_openGLESImageProperties :scaleX)))
+                    (JR/fset @l_openGLESDeviceImageTranslate :translateY (/ (double (JR/f32 (JR/idiv (JR/invoke @l_displayInfoSingleton :jm_getLastHeight_0) 4))) (JR/fget @l_openGLESImageProperties :scaleY)))
                     (JR/fset @l_openGLESImageProperties :scaleX (* (JR/fget @l_openGLESImageProperties :scaleX) 0.25))
                     (JR/fset @l_openGLESImageProperties :scaleY (* (JR/fget @l_openGLESImageProperties :scaleY) 0.25)))
                     (do
@@ -203,7 +206,7 @@
                         (do
                         (JR/fset @l_openGLESImage :openGLESImageTranslate (OpenGLESDeviceImageTranslate/jnew_0))
                         (vreset! l_openGLESDeviceImageTranslate (JR/fget @l_openGLESImage :openGLESImageTranslate))
-                        (JR/fset @l_openGLESDeviceImageTranslate :translateX (JR/div (JR/div (- (JR/invoke @l_displayInfoSingleton :jm_getLastWidth_0)) 40) (JR/fget @l_openGLESImageProperties :scaleX)))))
+                        (JR/fset @l_openGLESDeviceImageTranslate :translateX (/ (double (JR/f32 (JR/idiv (unchecked-int (unchecked-negate (JR/c2i (JR/invoke @l_displayInfoSingleton :jm_getLastWidth_0)))) 40))) (JR/fget @l_openGLESImageProperties :scaleX)))))
                     (if (JR/invoke (JR/invoke @l_image :jm_getName_0) :jm_startsWith_1 (JR/fget this :LEADERBOARD))
                         (do
                         nil)
@@ -233,6 +236,7 @@
                     (vreset! l_image (SwtImmutableImage/jnew_2 (JR/invoke @l_originalImmutableImage :jm_getName_0) (PostLoadSwtImmutableImageProcessor/jnew_1 @l_originalImmutableImage)))))))
             (vreset! l_image (JR/scall 'SwtOpenGLESImageBridge :jm_addImage_2 (JR/fget this :openGLUtil) @l_image))))
         @l_image)))
+(JR/signature 'ImageCopyUtil :jm_createImage2_4 "Ljavax/microedition/lcdui/Image;IIZ" 'jm_createImage2_4)
 
     
 (defn jm_createImageScale_3 [this p_originalImage p_canvasScale p_resize]
@@ -241,8 +245,8 @@
             (do
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget this :NO_COPY) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))
             (JR/jreturn @l_originalImage)))
-        (vreset! l_newWidth (JR/i32 (* (JR/invoke @l_originalImage :jm_getWidth_0) @l_canvasScale)))
-        (vreset! l_newHeight (JR/i32 (* (JR/invoke @l_originalImage :jm_getHeight_0) @l_canvasScale)))
+        (vreset! l_newWidth (JR/d2i (* (JR/f32 (JR/invoke @l_originalImage :jm_getWidth_0)) @l_canvasScale)))
+        (vreset! l_newHeight (JR/d2i (* (JR/f32 (JR/invoke @l_originalImage :jm_getHeight_0)) @l_canvasScale)))
         (if @l_resize
             (do
             (if (< @l_newWidth @l_newHeight)
@@ -256,10 +260,10 @@
             (do
             (vreset! l_originalImageData (JR/invoke (JR/invoke @l_originalImage :jm_getImage_0) :jm_getImageData_0))
             (vreset! l_mutableImage2 @l_image)
-            (vreset! l_halfWidthDelta (JR/div (- @l_newWidth (JR/invoke @l_originalImage :jm_getWidth_0)) 2))
-            (vreset! l_halfHeightDelta (JR/div (- @l_newHeight (JR/invoke @l_originalImage :jm_getHeight_0)) 2))
-            (vreset! l_originalPixelArray (JR/anew "INT" 1 (* (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0))))
-            (vreset! l_newPixelArray (JR/anew "INT" 1 (* (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0))))
+            (vreset! l_halfWidthDelta (JR/idiv (unchecked-int (unchecked-subtract @l_newWidth (JR/invoke @l_originalImage :jm_getWidth_0))) 2))
+            (vreset! l_halfHeightDelta (JR/idiv (unchecked-int (unchecked-subtract @l_newHeight (JR/invoke @l_originalImage :jm_getHeight_0))) 2))
+            (vreset! l_originalPixelArray (JR/anew "INT" 1 (unchecked-int (unchecked-multiply (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0)))))
+            (vreset! l_newPixelArray (JR/anew "INT" 1 (unchecked-int (unchecked-multiply (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0)))))
             (vreset! l_width (JR/invoke @l_originalImage :jm_getWidth_0))
             (vreset! l_height (JR/invoke @l_originalImage :jm_getHeight_0))
             (do (vreset! l_i 0)
@@ -275,10 +279,10 @@
             (do
             (vreset! l_originalImmutableImage @l_image)
             (vreset! l_originalImageData (JR/invoke (JR/invoke @l_originalImage :jm_getImage_0) :jm_getImageData_0))
-            (vreset! l_halfWidthDelta (JR/div (- @l_newWidth (JR/invoke @l_originalImage :jm_getWidth_0)) 2))
-            (vreset! l_halfHeightDelta (JR/div (- @l_newHeight (JR/invoke @l_originalImage :jm_getHeight_0)) 2))
-            (vreset! l_originalPixelArray (JR/anew "INT" 1 (* (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0))))
-            (vreset! l_newPixelArray (JR/anew "INT" 1 (* (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0))))
+            (vreset! l_halfWidthDelta (JR/idiv (unchecked-int (unchecked-subtract @l_newWidth (JR/invoke @l_originalImage :jm_getWidth_0))) 2))
+            (vreset! l_halfHeightDelta (JR/idiv (unchecked-int (unchecked-subtract @l_newHeight (JR/invoke @l_originalImage :jm_getHeight_0))) 2))
+            (vreset! l_originalPixelArray (JR/anew "INT" 1 (unchecked-int (unchecked-multiply (JR/invoke @l_originalImage :jm_getWidth_0) (JR/invoke @l_originalImage :jm_getHeight_0)))))
+            (vreset! l_newPixelArray (JR/anew "INT" 1 (unchecked-int (unchecked-multiply (JR/invoke @l_image :jm_getWidth_0) (JR/invoke @l_image :jm_getHeight_0)))))
             (vreset! l_width (JR/invoke @l_originalImage :jm_getWidth_0))
             (vreset! l_height (JR/invoke @l_originalImage :jm_getHeight_0))
             (do (vreset! l_i 0)
@@ -291,6 +295,7 @@
                     (JR/aset* @l_newPixelArray (unchecked-int (unchecked-add @l_index (unchecked-int (unchecked-multiply @l_index2 @l_width)))) (JR/aget* @l_originalPixelArray (unchecked-int (unchecked-add (unchecked-int (unchecked-subtract @l_index @l_halfWidthDelta)) (unchecked-int (unchecked-multiply (unchecked-int (unchecked-subtract @l_index2 @l_halfHeightDelta)) @l_width))))))))))
             (JR/invoke (JR/invoke (JR/invoke @l_originalImmutableImage :jm_getImage_0) :jm_getImageData_0) :jm_setPixels_5 0 0 (JR/invoke @l_image :jm_getWidth_0) @l_newPixelArray 0)
             @l_image)))))
+(JR/signature 'ImageCopyUtil :jm_createImageScale_3 "Ljavax/microedition/lcdui/Image;FZ" 'jm_createImageScale_3)
 
 
 

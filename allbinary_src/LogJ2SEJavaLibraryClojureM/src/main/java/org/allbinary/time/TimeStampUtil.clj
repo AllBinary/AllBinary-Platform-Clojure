@@ -33,7 +33,7 @@
 
 (defn jinitfields [this]
   (JR/fdefault this :simpleDataFormat nil)
-    (JR/fset this :simpleDataFormat (new java.text.SimpleDateFormat "yyyy-MM-dd HH:mm:ss.SSS"))
+    (JR/fset this :simpleDataFormat (JR/jvm-new java.text.SimpleDateFormat "yyyy-MM-dd HH:mm:ss.SSS"))
   this)
 
     

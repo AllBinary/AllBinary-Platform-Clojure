@@ -66,21 +66,25 @@
         (vreset! l_value (bit-or (JR/ishl @l_green 8) @l_value))
         (vreset! l_value (bit-or @l_blue @l_value))
         @l_value))
+(JR/signature 'BasicColorUtil :jm_getRGB_3 "III" 'jm_getRGB_3)
 
     
 (defn jm_getARGB_4 [this p_alphaValue p_r p_g p_b]
   (let [ l_alphaValue (volatile! p_alphaValue) l_r (volatile! p_r) l_g (volatile! p_g) l_b (volatile! p_b)]
         (unchecked-int (unchecked-add (unchecked-int (unchecked-add (unchecked-int (unchecked-add (bit-and (JR/ishl @l_alphaValue 24) (JR/fget this :ALPHA)) (bit-and (JR/ishl @l_r 16) (unchecked-int 0x00FF0000)))) (bit-and (JR/ishl @l_g 8) (unchecked-int 0x0000FF00)))) (bit-and @l_b (unchecked-int 0x000000FF))))))
+(JR/signature 'BasicColorUtil :jm_getARGB_4 "IIII" 'jm_getARGB_4)
 
     
 (defn jm_get_2 [this p_alphaValue p_color]
   (let [ l_alphaValue (volatile! p_alphaValue) l_color (volatile! p_color)]
         (unchecked-int (unchecked-add (bit-and (JR/ishl @l_alphaValue 24) (JR/fget this :ALPHA)) @l_color))))
+(JR/signature 'BasicColorUtil :jm_get_2 "II" 'jm_get_2)
 
     
 (defn jm_invert_1 [this p_color]
   (let [ l_color (volatile! p_color)]
         (bit-or (unchecked-int (unchecked-subtract (unchecked-int 0xFFFFFF) @l_color)) (JR/fget this :ALPHA))))
+(JR/signature 'BasicColorUtil :jm_invert_1 "I" 'jm_invert_1)
 
 
 

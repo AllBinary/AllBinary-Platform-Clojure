@@ -55,18 +55,21 @@
         (do (vreset! l_index 0)
             (JR/jfor false false (< @l_index @l_maxLives) (do (JR/vinc l_index 1 :int false))
             (JR/aset* (JR/fget this :xArray) @l_index (unchecked-int (unchecked-add (JR/invoke this :jm_getX_0) (unchecked-int (unchecked-multiply @l_index 16)))))))))
+(JR/signature 'LivesHudWidget :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_onDisplayChangeEvent_1 [this p_displayChangeEvent]
   (let [ l_displayChangeEvent (volatile! p_displayChangeEvent)]
         (JR/invoke-super 'BasicHud this :jm_onDisplayChangeEvent_1 @l_displayChangeEvent)
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
+(JR/signature 'LivesHudWidget :jm_onDisplayChangeEvent_1 "Lorg/allbinary/graphics/displayable/event/DisplayChangeEvent;" 'jm_onDisplayChangeEvent_1)
 
     
 (defn jm_setX_1 [this p_x]
   (let [ l_x (volatile! p_x)]
         (JR/invoke-super 'BasicHud this :jm_setX_1 @l_x)
         (JR/fset this :myFontProcessor (JR/fget this :updateMyFontProcessor))))
+(JR/signature 'LivesHudWidget :jm_setX_1 "I" 'jm_setX_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -75,11 +78,13 @@
         (do (vreset! l_index (JR/invoke (JR/invoke this :jm_getLifeInterface_0) :jm_get_0))
             (JR/jfor false false (>= (JR/vinc l_index -1 :int false) 0) (do )
             (JR/invoke (JR/fget this :animationInterface) :jm_paintXY_3 @l_graphics (JR/aget* (JR/fget this :xArray) @l_index) (JR/invoke this :jm_getY_0))))))
+(JR/signature 'LivesHudWidget :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'LivesHudWidget :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     
 (defn jm_getLifeInterface_0 [this]

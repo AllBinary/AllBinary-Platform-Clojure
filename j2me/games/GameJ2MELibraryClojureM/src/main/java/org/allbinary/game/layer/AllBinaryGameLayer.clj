@@ -59,7 +59,8 @@
     
 (defn jm_set_1 [this p_gl]
   (let [ l_gl (volatile! p_gl)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'AllBinaryGameLayer :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
     
 (defn jm_move_0 [this]
@@ -74,17 +75,20 @@
     
 (defn jm_processInput_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'AllBinaryGameLayer :jm_processInput_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processInput_1)
 
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'AllBinaryGameLayer :jm_processTick_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processTick_1)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
+(JR/signature 'AllBinaryGameLayer :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onViewPositionChangeEvent_0 [this]
@@ -99,11 +103,13 @@
             (JR/invoke this :jm_setVisible_1 true))
             (do
             (JR/invoke this :jm_setVisible_1 false)))))
+(JR/signature 'AllBinaryGameLayer :jm_onChangeEvent_1 "Lorg/allbinary/view/event/ViewPositionEvent;" 'jm_onChangeEvent_1)
 
     
 (defn jm_paintFirst_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :paintable) :jm_paint_1 @l_graphics)))
+(JR/signature 'AllBinaryGameLayer :jm_paintFirst_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintFirst_1)
 
     
 (defn jm_paintDebug_1 [this p_graphics]
@@ -113,18 +119,21 @@
         (vreset! l_viewY (JR/invoke @l_viewPosition :jm_getY_0))
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/fget this :RED))
         (JR/invoke @l_graphics :jm_drawRect_4 @l_viewX @l_viewY (JR/invoke this :jm_getWidth_0) (JR/invoke this :jm_getHeight_0))))
+(JR/signature 'AllBinaryGameLayer :jm_paintDebug_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintDebug_1)
 
     
 (defn jm_setWidth_1 [this p_width]
   (let [ l_width (volatile! p_width)]
         (JR/invoke-super 'AllBinaryLayer this :jm_setLayerWidth_1 @l_width)
         (JR/invoke this :jm_setHalfWidth_1 (JR/ishr @l_width 1))))
+(JR/signature 'AllBinaryGameLayer :jm_setWidth_1 "I" 'jm_setWidth_1)
 
     
 (defn jm_setHeight_1 [this p_height]
   (let [ l_height (volatile! p_height)]
         (JR/invoke-super 'AllBinaryLayer this :jm_setLayerHeight_1 @l_height)
         (JR/invoke this :jm_setHalfHeight_1 (JR/ishr @l_height 1))))
+(JR/signature 'AllBinaryGameLayer :jm_setHeight_1 "I" 'jm_setHeight_1)
 
 
 

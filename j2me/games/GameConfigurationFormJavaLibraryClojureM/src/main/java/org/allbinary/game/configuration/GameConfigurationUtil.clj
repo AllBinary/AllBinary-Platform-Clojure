@@ -64,6 +64,7 @@
         (vreset! l_gameConfigurationSingleton (JR/scall 'GameConfigurationSingleton :jm_getInstance_0))
         (vreset! l_gameConfiguration (JR/invoke @l_gameConfigurationSingleton :jm_getInstanceByName_1 (JR/invoke @l_gauge :jm_getLabel_0)))
         (JR/invoke this :jm_updateChallange_2 @l_gameOptionsForm @l_gameConfiguration)))
+(JR/signature 'GameConfigurationUtil :jm_change_2 "Lorg/allbinary/game/configuration/GameOptionsForm;Lorg/allbinary/game/configuration/GameConfigurationGauge;" 'jm_change_2)
 
     
 (defn jm_update_1 [this p_gauge]
@@ -81,6 +82,7 @@
         (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/i32 (JR/invoke @l_value :jm_intValue_0)))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :UPDATE))
         (JR/invoke @l_gameConfiguration :jm_setValue_1 @l_value)))
+(JR/signature 'GameConfigurationUtil :jm_update_1 "Lorg/allbinary/game/configuration/GameConfigurationGauge;" 'jm_update_1)
 
     
 (defn jm_setDefault_1 [this p_gauge]
@@ -95,6 +97,7 @@
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "setDefault")
         (JR/invoke @l_gauge :jm_setValue_1 (- (JR/invoke (JR/invoke @l_gameConfiguration :jm_getDefaultValue_0) :jm_intValue_0) (JR/invoke (JR/invoke @l_gameConfiguration :jm_getMinValue_0) :jm_intValue_0)))
         (JR/invoke @l_gameConfiguration :jm_setValue_1 (JR/invoke @l_gameConfiguration :jm_getDefaultValue_0))))
+(JR/signature 'GameConfigurationUtil :jm_setDefault_1 "Lorg/allbinary/game/configuration/GameConfigurationGauge;" 'jm_setDefault_1)
 
     
 (defn jm_updateChallange_2 [this p_gameOptionsForm p_gameConfiguration]
@@ -129,6 +132,7 @@
                         (if (JR/eq @l_nextGameConfiguration (JR/fget @l_gameConfigurationCentral :SPEED_CHALLENGE_LEVEL))
                         (do
                         (JR/invoke @l_gauge :jm_setValue_1 (- (JR/invoke (JR/invoke (JR/fget @l_gameConfigurationCentral :SPEED_CHALLENGE_LEVEL) :jm_getValue_0) :jm_intValue_0) (JR/invoke (JR/invoke @l_gameConfiguration :jm_getMinValue_0) :jm_intValue_0))))))))))))))))
+(JR/signature 'GameConfigurationUtil :jm_updateChallange_2 "Lorg/allbinary/game/configuration/GameOptionsForm;Lorg/allbinary/game/configuration/GameConfiguration;" 'jm_updateChallange_2)
 
     
 (defn jm_updateCompetitionValue_0 [this]

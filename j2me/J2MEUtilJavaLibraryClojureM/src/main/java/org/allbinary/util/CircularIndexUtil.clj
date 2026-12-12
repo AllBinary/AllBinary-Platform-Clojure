@@ -77,6 +77,7 @@
             (do
             (JR/jreturn)))
         (JR/fset this :index @l_index))))
+(JR/signature 'CircularIndexUtil :jm_setIndex_1 "I" 'jm_setIndex_1)
 
     
 (defn jm_getIndex_0 [this]
@@ -99,6 +100,7 @@
         (JR/fset this :size @l_size)
         (JR/fset this :lastIndex (unchecked-int (unchecked-subtract @l_size 1)))
         (JR/fset this :index 0)))
+(JR/signature 'CircularIndexUtil :jm_setSize_1 "I" 'jm_setSize_1)
 
     
 (defn jm_getSize_0 [this]

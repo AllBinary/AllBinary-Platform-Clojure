@@ -53,11 +53,13 @@
 (defn jm_process_1 [this p_gameState]
   (let [ l_gameState (volatile! p_gameState)]
         nil))
+(JR/signature 'AdConfiguration :jm_process_1 "Lorg/allbinary/game/state/GameState;" 'jm_process_1)
 
     
 (defn jm_processDemo_1 [this p_state]
   (let [ l_state (volatile! p_state)]
         nil))
+(JR/signature 'AdConfiguration :jm_processDemo_1 "I" 'jm_processDemo_1)
 
     
 (defn jm_setShowAds_0 [this]
@@ -68,6 +70,7 @@
 (defn jm_setToggleAds_1 [this p_showAds]
   (let [ l_showAds (volatile! p_showAds)]
         nil))
+(JR/signature 'AdConfiguration :jm_setToggleAds_1 "Z" 'jm_setToggleAds_1)
 
     
 (defn jm_isShowAds_0 [this]

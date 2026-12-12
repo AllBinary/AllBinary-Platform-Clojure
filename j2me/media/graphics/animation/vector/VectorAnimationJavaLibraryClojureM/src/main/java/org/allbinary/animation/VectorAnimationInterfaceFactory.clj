@@ -49,11 +49,13 @@
 (defn jm_getInstance_1 [this p_instanceId]
   (let [ l_instanceId (volatile! p_instanceId)]
         (VectorAnimation/jnew_3 (JR/fget this :currentPoints) (JR/invoke this :jm_getBasicColorP_0) (JR/invoke (JR/fget this :animationBehaviorFactory) :jm_getOrCreateInstance_0))))
+(JR/signature 'VectorAnimationInterfaceFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_setBasicColorP_1 [this p_basicColor]
   (let [ l_basicColor (volatile! p_basicColor)]
         (JR/fset this :basicColor @l_basicColor)))
+(JR/signature 'VectorAnimationInterfaceFactory :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_getBasicColorP_0 [this]
@@ -64,6 +66,7 @@
 (defn jm_setInitialScale_1 [this p_scaleProperties]
   (let [ l_scaleProperties (volatile! p_scaleProperties)]
         nil))
+(JR/signature 'VectorAnimationInterfaceFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 
 
 

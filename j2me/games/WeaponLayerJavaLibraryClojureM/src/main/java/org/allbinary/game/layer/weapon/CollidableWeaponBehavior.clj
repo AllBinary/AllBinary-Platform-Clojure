@@ -47,7 +47,7 @@
 (defn jinit_1 [this p_collidable]
   (let [ l_collidable (volatile! p_collidable)]
         (CollidableDestroyableDamageableBehavior/jinit_1 this @l_collidable) (jinitfields this)
-        (JR/invoke this :jm_setCollided_1 false)
+        (CollidableWeaponBehavior/jm_setCollided_1 this false)
         (JR/invoke this :jm_setCollidable_1 true)
         (JR/fset this :collisionHelper (JR/scall 'CollidableHelperFactory :jm_getInstance_0)))
   this)
@@ -58,8 +58,9 @@
     
 (defn jm_init_1 [this p_sourceLayerInterface]
   (let [ l_sourceLayerInterface (volatile! p_sourceLayerInterface)]
-        (JR/invoke this :jm_setCollided_1 false)
+        (CollidableWeaponBehavior/jm_setCollided_1 this false)
         (JR/invoke (JR/fget this :collisionHelper) :jm_setOwnerLayerInterface_1 @l_sourceLayerInterface)))
+(JR/signature 'CollidableWeaponBehavior :jm_init_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_init_1)
 
     
 (defn jm_isCollision_2 [this p_ownerLayer p_collisionLayer]
@@ -70,12 +71,14 @@
                 (do
                 (JR/jreturn (JR/invoke-super 'CollidableDestroyableDamageableBehavior this :jm_isCollision_2 @l_ownerLayer @l_collisionLayer))))))
         false)))
+(JR/signature 'CollidableWeaponBehavior :jm_isCollision_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_isCollision_2)
 
     
 (defn jm_collide_2 [this p_ownerLayer p_collisionLayer]
   (let [ l_ownerLayer (volatile! p_ownerLayer) l_collisionLayer (volatile! p_collisionLayer)]
         (JR/invoke-super 'CollidableDestroyableDamageableBehavior this :jm_collide_2 @l_ownerLayer @l_collisionLayer)
         (JR/fset this :collided true)))
+(JR/signature 'CollidableWeaponBehavior :jm_collide_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/layer/CollidableCompositeLayer;" 'jm_collide_2)
 
     
 (defn jm_isCollisionInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
@@ -89,6 +92,7 @@
                     (do
                     (JR/jreturn true)))))))
         false)))
+(JR/signature 'CollidableWeaponBehavior :jm_isCollisionInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_isCollisionInterface_2)
 
     
 (defn jm_collideInterface_2 [this p_ownerLayer p_collidableInterfaceCompositeInterface]
@@ -97,11 +101,13 @@
         (vreset! l_damageableInterface @l_collidableInterfaceCompositeInterface)
         (JR/invoke (JR/fget this :damageUtil) :jm_process_2 @l_ownerDamageableInterface @l_damageableInterface)
         (JR/fset this :collided true)))
+(JR/signature 'CollidableWeaponBehavior :jm_collideInterface_2 "Lorg/allbinary/game/layer/CollidableCompositeLayer;Lorg/allbinary/game/collision/CollidableInterfaceCompositeInterface;" 'jm_collideInterface_2)
 
     
 (defn jm_getCollisionTypeWith_1 [this p_layerInterface]
   (let [ l_layerInterface (volatile! p_layerInterface)]
         (JR/fget (JR/scall 'CollisionTypeFactory :jm_getInstance_0) :COLLISION)))
+(JR/signature 'CollidableWeaponBehavior :jm_getCollisionTypeWith_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_getCollisionTypeWith_1)
 
     
 (defn jm_isCollided_0 [this]
@@ -112,6 +118,7 @@
 (defn jm_setCollided_1 [this p_collided]
   (let [ l_collided (volatile! p_collided)]
         (JR/fset this :collided @l_collided)))
+(JR/signature 'CollidableWeaponBehavior :jm_setCollided_1 "Z" 'jm_setCollided_1)
 
 
 

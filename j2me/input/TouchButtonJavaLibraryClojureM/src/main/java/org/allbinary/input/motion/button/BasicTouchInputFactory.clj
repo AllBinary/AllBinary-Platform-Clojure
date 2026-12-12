@@ -85,7 +85,7 @@
 
     
 (defn jm_init_1 [this p_inputToGameKeyMapping]
-  (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
+  (locking this (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
         (if (not (JR/fget this :initialized))
             (do
             (JR/fset this :initialized true)
@@ -102,12 +102,14 @@
             (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_SIX))
             (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_SEVEN_TESTING_ONLY))
             (JR/invoke (JR/fget this :list) :jm_add_1 (JR/fget this :SPECIAL_BUTTON_EIGHT_TESTING_ONLY))
-            (JR/invoke this :jm_updateAllFromList_2 (JR/fget this :list) @l_inputToGameKeyMapping)))))
+            (JR/invoke this :jm_updateAllFromList_2 (JR/fget this :list) @l_inputToGameKeyMapping))))))
+(JR/signature 'BasicTouchInputFactory :jm_init_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_init_1)
 
     
 (defn jm_updateAll_1 [this p_inputToGameKeyMapping]
   (let [ l_inputToGameKeyMapping (volatile! p_inputToGameKeyMapping)]
         (JR/invoke this :jm_updateAllFromList_2 (JR/fget this :list) @l_inputToGameKeyMapping)))
+(JR/signature 'BasicTouchInputFactory :jm_updateAll_1 "Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_updateAll_1)
 
     
 (defn jm_updateAllFromList_2 [this p_list p_inputToGameKeyMapping]
@@ -118,6 +120,7 @@
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (vreset! l_touchButtonInput (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (JR/invoke @l_touchButtonInput :jm_update_1 @l_inputToGameKeyMapping)))))
+(JR/signature 'BasicTouchInputFactory :jm_updateAllFromList_2 "Lorg/allbinary/util/BasicArrayList;Lorg/allbinary/game/input/mapping/InputToGameKeyMapping;" 'jm_updateAllFromList_2)
 
     
 (defn jm_getList_0 [this]

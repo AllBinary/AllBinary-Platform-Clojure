@@ -65,6 +65,7 @@
             (do
             (vreset! l_scaledImage @l_image)))
         @l_scaledImage))
+(JR/signature 'AnimationFactoryImageScaleUtil :jm_createImage_5 "Ljavax/microedition/lcdui/Image;IIII" 'jm_createImage_5)
 
     
 (defn jm_processAdjust_1 [this p_baseImageAnimationFactory]
@@ -83,6 +84,7 @@
                 (JR/fset @l_animationFactoryInitializationVisitor :dy (JR/d2i (* (JR/f32 (JR/fget @l_animationFactoryInitializationVisitor :originalDy)) @l_scaleY))))))
             (do
             nil))))
+(JR/signature 'AnimationFactoryImageScaleUtil :jm_processAdjust_1 "Lorg/allbinary/animation/image/BaseImageAnimationFactory;" 'jm_processAdjust_1)
 
 
 

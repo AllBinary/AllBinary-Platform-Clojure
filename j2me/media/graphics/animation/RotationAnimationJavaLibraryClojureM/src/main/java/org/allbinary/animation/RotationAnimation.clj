@@ -106,7 +106,7 @@
     
 (defn jm_adjustFrame_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
-        (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 @l_angle (JR/i32 (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0))))))
+        (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 @l_angle (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0)))))
 (JR/signature 'RotationAnimation :jm_adjustFrame_1 "S" 'jm_adjustFrame_1)
 
     

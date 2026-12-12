@@ -91,6 +91,7 @@
 (defn jm_initCommands_1 [this p_cmdListener]
   (let [ l_cmdListener (volatile! p_cmdListener)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED) this "initCommands")))
+(JR/signature 'RunnableCanvas :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_isMainCanvas_0 [this]
@@ -105,6 +106,7 @@
 (defn jm_setThread_1 [this p_thread]
   (let [ l_thread (volatile! p_thread)]
         (JR/fset this :thread @l_thread)))
+(JR/signature 'RunnableCanvas :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_setRunning_1 [this p_running]
@@ -116,10 +118,11 @@
             (locking this
                 (JR/invoke (JR/fget this :threadObjectUtil) :jm_notifyObject_1 this))))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget this :IS_RUNNING)) :jm_appendboolean_1 (JR/fget this :running))) this (JR/fget this :SET_RUNNING))))
+(JR/signature 'RunnableCanvas :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_isRunning_0 [this]
-  (let [ l_stringBuffer (volatile! nil)]
+  (locking this (let [ l_stringBuffer (volatile! nil)]
         (if (JR/eq (JR/fget this :thread) (JR/fget this :currentThread))
             (do
             (JR/fget this :running))
@@ -134,7 +137,7 @@
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 (JR/fget this :currentThread)))))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget this :IS_RUNNING))
-            false))))
+            false)))))
 
     
 (defn jm_getLoopTimeHelperP_0 [this]
@@ -147,6 +150,7 @@
         (JR/fset (JR/fget this :loopTimeHelper) :delay @l_wait)
         (JR/fset this :pauseWait (unchecked-multiply @l_wait 3))
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "setWait - delay: ") :jm_appendint_1 (JR/fget (JR/fget this :loopTimeHelper) :delay))) this (JR/fget (JR/fget this :commonStrings) :CONSTRUCTOR))))
+(JR/signature 'RunnableCanvas :jm_setWait_1 "I" 'jm_setWait_1)
 
     
 (defn jm_getWait_0 [this]
@@ -167,7 +171,7 @@
 (defn jm_showNotify_0 [this]
   (let [ l_e (volatile! nil)]
         (try (do
-            (JR/invoke this :jm_stopWaiting_0))
+            (RunnableCanvas/jm_stopWaiting_0 this))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "showNotify" @l_e)) :else (throw jt)))))))
@@ -182,14 +186,15 @@
 
     
 (defn jm_waitOnNotify_1 [this p_wait]
-  (let [ l_wait (volatile! p_wait)]
+  (locking this (let [ l_wait (volatile! p_wait)]
         (if (not (JR/fget this :notified))
             (do
             (if (> @l_wait 0)
                 (do
                 (JR/invoke (JR/fget this :threadObjectUtil) :jm_waitObjectFor_2 this @l_wait))
                 (do
-                (JR/invoke (JR/fget this :threadObjectUtil) :jm_waitObject_1 this)))))))
+                (JR/invoke (JR/fget this :threadObjectUtil) :jm_waitObject_1 this))))))))
+(JR/signature 'RunnableCanvas :jm_waitOnNotify_1 "J" 'jm_waitOnNotify_1)
 
     
 (defn jm_processSleep_0 [this]
@@ -205,6 +210,7 @@
 (defn jm_processGameSleep_1 [this p_sleep]
   (let [ l_sleep (volatile! p_sleep)]
         (java.lang.Thread/sleep @l_sleep)))
+(JR/signature 'RunnableCanvas :jm_processGameSleep_1 "J" 'jm_processGameSleep_1)
 
     
 (defn jm_processLoopSleep_0 [this]

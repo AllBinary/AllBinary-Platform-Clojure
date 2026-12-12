@@ -106,11 +106,13 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget @l_commonStrings :EXCEPTION) this (JR/fget @l_commonStrings :LOAD) @l_e)) :else (throw jt)))))))
+(JR/signature 'GameConfigurationCentral :jm_load_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_load_1)
 
     
 (defn jm_setGameControlFidelity_1 [this p_gameControlFidelity]
   (let [ l_gameControlFidelity (volatile! p_gameControlFidelity)]
         (JR/fset this :gameControlFidelity @l_gameControlFidelity)))
+(JR/signature 'GameConfigurationCentral :jm_setGameControlFidelity_1 "I" 'jm_setGameControlFidelity_1)
 
     
 (defn jm_getGameControlFidelity_0 [this]

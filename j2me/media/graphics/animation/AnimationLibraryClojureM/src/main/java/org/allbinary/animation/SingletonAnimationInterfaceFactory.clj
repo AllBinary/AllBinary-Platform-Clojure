@@ -44,16 +44,19 @@
 (defn jm_getInstance_1 [this p_instanceId]
   (let [ l_instanceId (volatile! p_instanceId)]
         (JR/fget this :animationInterface)))
+(JR/signature 'SingletonAnimationInterfaceFactory :jm_getInstance_1 "I" 'jm_getInstance_1)
 
     
 (defn jm_getInstanceAnimation_1 [this p_animationInterface]
   (let [ l_animationInterface (volatile! p_animationInterface)]
         (JR/fget this :animationInterface)))
+(JR/signature 'SingletonAnimationInterfaceFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
     
 (defn jm_setInitialScale_1 [this p_scaleProperties]
   (let [ l_scaleProperties (volatile! p_scaleProperties)]
         nil))
+(JR/signature 'SingletonAnimationInterfaceFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
 
 
 

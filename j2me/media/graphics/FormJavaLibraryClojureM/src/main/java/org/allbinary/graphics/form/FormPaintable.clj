@@ -44,6 +44,7 @@
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :form) :jm_paint_1 @l_graphics)))
+(JR/signature 'FormPaintable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_getForm_0 [this]

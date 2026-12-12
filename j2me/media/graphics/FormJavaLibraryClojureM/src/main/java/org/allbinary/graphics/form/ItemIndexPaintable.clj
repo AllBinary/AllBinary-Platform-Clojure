@@ -49,6 +49,7 @@
 (defn jm_paint_5 [this p_graphics p_index p_item p_dx p_dy]
   (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         0))
+(JR/signature 'ItemIndexPaintable :jm_paint_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paint_5)
 
 
 

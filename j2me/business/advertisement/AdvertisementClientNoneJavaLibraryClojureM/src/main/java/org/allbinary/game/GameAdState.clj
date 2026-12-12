@@ -43,11 +43,13 @@
 (defn jm_onVirtualKeyboardEvent_1 [this p_virtualKeyboardEvent]
   (let [ l_virtualKeyboardEvent (volatile! p_virtualKeyboardEvent)]
         nil))
+(JR/signature 'GameAdState :jm_onVirtualKeyboardEvent_1 "Lorg/allbinary/input/event/VirtualKeyboardEvent;" 'jm_onVirtualKeyboardEvent_1)
 
     
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/invoke-super 'GameAdStateBase this :jm_onEvent_1 @l_eventObject)))
+(JR/signature 'GameAdState :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
 
 

@@ -63,6 +63,7 @@
             (do
             (JR/fset this :index 0)
             (JR/invoke this :jm_processAI_1 @l_allBinaryLayerManager))))))
+(JR/signature 'UpDownVectorAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 
 

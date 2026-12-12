@@ -44,17 +44,19 @@
     
 (defn jm_fetchHighScores_2 [this p_gameInfo p_highScoresResultsListener]
   (let [ l_gameInfo (volatile! p_gameInfo) l_highScoresResultsListener (volatile! p_highScoresResultsListener)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'HighScoresBase :jm_fetchHighScores_2 "Lorg/allbinary/game/GameInfo;Lorg/allbinary/game/score/HighScoresResultsListener;" 'jm_fetchHighScores_2)
 
     
 (defn jm_fetchHighScoresPreload_3 [this p_gameInfo p_highScoresResultsListener p_preload]
   (let [ l_gameInfo (volatile! p_gameInfo) l_highScoresResultsListener (volatile! p_highScoresResultsListener) l_preload (volatile! p_preload)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'HighScoresBase :jm_fetchHighScoresPreload_3 "Lorg/allbinary/game/GameInfo;Lorg/allbinary/game/score/HighScoresResultsListener;Z" 'jm_fetchHighScoresPreload_3)
 
     
 (defn jm_createHighScoresHelper_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
 
 

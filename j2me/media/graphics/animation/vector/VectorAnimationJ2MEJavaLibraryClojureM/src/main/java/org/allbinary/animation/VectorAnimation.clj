@@ -65,7 +65,8 @@
         (JR/invoke-super 'IndexedAnimation this :jm_setBasicColorP_1 @l_basicColor)
         (if @l_changed
             (do
-            (JR/invoke this :jm_updateModifiers_0)))))
+            (VectorAnimation/jm_updateModifiers_0 this)))))
+(JR/signature 'VectorAnimation :jm_setBasicColorP_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setBasicColorP_1)
 
     
 (defn jm_changeBasicColor_1 [this p_basicColor]
@@ -77,7 +78,8 @@
         (JR/invoke-super 'IndexedAnimation this :jm_changeBasicColor_1 @l_basicColor)
         (if @l_changed
             (do
-            (JR/invoke this :jm_updateModifiers_0)))))
+            (VectorAnimation/jm_updateModifiers_0 this)))))
+(JR/signature 'VectorAnimation :jm_changeBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_changeBasicColor_1)
 
     
 (defn jm_setAlpha_1 [this p_alpha]
@@ -89,17 +91,20 @@
         (JR/invoke-super 'IndexedAnimation this :jm_setAlpha_1 @l_alpha)
         (if @l_changed
             (do
-            (JR/invoke this :jm_updateModifiers_0)))))
+            (VectorAnimation/jm_updateModifiers_0 this)))))
+(JR/signature 'VectorAnimation :jm_setAlpha_1 "I" 'jm_setAlpha_1)
 
     
 (defn jm_setScale_2 [this p_scaleX p_scaleY]
   (let [ l_scaleX (volatile! p_scaleX) l_scaleY (volatile! p_scaleY)]
         nil))
+(JR/signature 'VectorAnimation :jm_setScale_2 "FF" 'jm_setScale_2)
 
     
 (defn jm_setMaxScale_2 [this p_maxScaleX p_maxScaleY]
   (let [ l_maxScaleX (volatile! p_maxScaleX) l_maxScaleY (volatile! p_maxScaleY)]
         nil))
+(JR/signature 'VectorAnimation :jm_setMaxScale_2 "FF" 'jm_setMaxScale_2)
 
     
 (defn jm_updateModifiers_0 [this]
@@ -120,6 +125,7 @@
 (defn jm_setSequence_1 [this p_sequence]
   (let [ l_sequence (volatile! p_sequence)]
         nil))
+(JR/signature 'VectorAnimation :jm_setSequence_1 "[I" 'jm_setSequence_1)
 
     
 (defn jm_getSequence_0 [this]
@@ -160,12 +166,14 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "paintVectors" @l_e)) :else (throw jt)))))))
+(JR/signature 'VectorAnimation :jm_paintVectors_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintVectors_3)
 
     
 (defn jm_paintXY_3 [this p_graphics p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP_2 @l_graphics (JR/fget this :basicColor))
         (JR/invoke this :jm_paintVectors_3 @l_graphics @l_x @l_y)))
+(JR/signature 'VectorAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_getFrame_0 [this]
@@ -176,17 +184,20 @@
 (defn jm_setFrame_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         (JR/invoke (JR/fget this :circularIndexUtil) :jm_setIndex_1 @l_index)))
+(JR/signature 'VectorAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_getPoints_1 [this p_frame]
   (let [ l_frame (volatile! p_frame)]
         (JR/aget* (JR/fget this :currentPoints) @l_frame)))
+(JR/signature 'VectorAnimation :jm_getPoints_1 "I" 'jm_getPoints_1)
 
     
 (defn jm_setPoints_1 [this p_currentPoints]
   (let [ l_currentPoints (volatile! p_currentPoints)]
         (JR/fset this :currentPoints @l_currentPoints)
         (JR/fset this :circularIndexUtil (JR/scall 'CircularIndexUtil :jm_createInstance_1 (JR/alen @l_currentPoints)))))
+(JR/signature 'VectorAnimation :jm_setPoints_1 "[[[I" 'jm_setPoints_1)
 
     
 (defn jm_getBasicColorP_0 [this]

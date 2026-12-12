@@ -61,6 +61,7 @@
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_groupCommonFactory :ID_LABEL))
         (JR/invoke @l_stringBuffer :jm_appendshort_1 (JR/fget this :teamId))
         (JR/fset this :string (JR/to-string-of @l_stringBuffer))))
+(JR/signature 'Group :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_getGroupId_0 [this]

@@ -53,6 +53,7 @@
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_displayChangeEventListener (volatile! nil)]
         (vreset! l_displayChangeEventListener @l_eventListenerInterface)
         (JR/invoke @l_displayChangeEventListener :jm_onDisplayChangeEvent_1 @l_eventObject)))
+(JR/signature 'DisplayChangeEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 
 

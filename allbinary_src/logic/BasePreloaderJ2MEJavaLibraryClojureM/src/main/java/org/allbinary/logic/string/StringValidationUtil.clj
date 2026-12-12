@@ -59,6 +59,7 @@
             (do
             (JR/jreturn true)))
         false)))
+(JR/signature 'StringValidationUtil :jm_containsSpaces_1 "Ljava/lang/String;" 'jm_containsSpaces_1)
 
     
 (defn jm_isNumber_1 [this p_value]
@@ -77,6 +78,7 @@
                     (do
                     (JR/jreturn false)))))))
         true)))
+(JR/signature 'StringValidationUtil :jm_isNumber_1 "Ljava/lang/String;" 'jm_isNumber_1)
 
     
 (defn jm_isNumberFromChar_1 [this p_digit]
@@ -85,6 +87,7 @@
             (do
             (JR/jreturn false)))
         true)))
+(JR/signature 'StringValidationUtil :jm_isNumberFromChar_1 "C" 'jm_isNumberFromChar_1)
 
     
 (defn jm_isValidRequired_3 [this p_value p_min p_max]
@@ -93,6 +96,7 @@
             (do
             (JR/jreturn false)))
         true)))
+(JR/signature 'StringValidationUtil :jm_isValidRequired_3 "Ljava/lang/String;II" 'jm_isValidRequired_3)
 
     
 (defn jm_isValidRequiredNumber_3 [this p_value p_min p_max]
@@ -104,6 +108,7 @@
             (do
             (JR/jreturn false)))
         true)))
+(JR/signature 'StringValidationUtil :jm_isValidRequiredNumber_3 "Ljava/lang/String;II" 'jm_isValidRequiredNumber_3)
 
     
 (defn jm_isValidNotRequired_3 [this p_value p_min p_max]
@@ -114,6 +119,7 @@
                 (do
                 (JR/jreturn false)))))
         true)))
+(JR/signature 'StringValidationUtil :jm_isValidNotRequired_3 "Ljava/lang/String;II" 'jm_isValidNotRequired_3)
 
     
 (defn jm_isValidNotRequiredNumber_3 [this p_value p_min p_max]
@@ -127,6 +133,7 @@
                 (do
                 (JR/jreturn false)))))
         true)))
+(JR/signature 'StringValidationUtil :jm_isValidNotRequiredNumber_3 "Ljava/lang/String;II" 'jm_isValidNotRequiredNumber_3)
 
     
 (defn jm_isEmpty_1 [this p_string]
@@ -136,6 +143,7 @@
             false)
             (do
             true))))
+(JR/signature 'StringValidationUtil :jm_isEmpty_1 "Ljava/lang/String;" 'jm_isEmpty_1)
 
 
 

@@ -47,6 +47,7 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (JR/invoke this :jm_setIndex_1 @l_index)
             (JR/invoke-super 'SequenceAI this :jm_processAI_1 @l_allBinaryLayerManager)))))
+(JR/signature 'ComboSequenceAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 
 

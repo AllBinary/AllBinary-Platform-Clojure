@@ -47,15 +47,15 @@
         (vreset! l_sensorFeatureFactory (JR/scall 'SensorFeatureFactory :jm_getInstance_0))
         (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_sensorFeatureFactory :ORIENTATION_SENSORS))
             (do
-            (JR/jthrow (new java.lang.Exception "No Orientation Sensors")))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "No Orientation Sensors")))
             (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_sensorFeatureFactory :SIMULATED_ORIENTATION_SENSORS))
             (do
-            (JR/jthrow (new java.lang.Exception "No Simulation Sensors")))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "No Simulation Sensors")))
             (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_sensorFeatureFactory :NO_ORIENTATION))
             (do
             (AccelerometerSensorFactory/jstatic_set_allBinaryAccelerometerSensor (NoAccelerometerSensor/jnew_0)))
             (do
-            (JR/jthrow (new java.lang.Exception "Not Such SensorFeature"))))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "Not Such SensorFeature"))))))))
 
     
 (defn jm_getInstance_0 []

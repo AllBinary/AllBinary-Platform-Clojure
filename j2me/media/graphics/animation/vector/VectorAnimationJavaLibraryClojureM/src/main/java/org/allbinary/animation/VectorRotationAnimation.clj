@@ -44,27 +44,32 @@
   (let [ l_direction (volatile! p_direction) l_angle (volatile! nil)]
         (vreset! l_angle (JR/invoke (JR/fget this :directionUtil) :jm_getFrameAngle_1 @l_direction))
         (JR/invoke this :jm_adjustFrameToAngle_1 @l_angle)))
+(JR/signature 'VectorRotationAnimation :jm_setFrameByDirection_1 "Lorg/allbinary/direction/Direction;" 'jm_setFrameByDirection_1)
 
     
 (defn jm_setFrameToAngle_1 [this p_angle]
   (let [ l_angle (volatile! p_angle)]
         (JR/invoke this :jm_adjustFrameToAngle_1 @l_angle)))
+(JR/signature 'VectorRotationAnimation :jm_setFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_setFrameToAngle_1)
 
     
 (defn jm_setFrame_1 [this p_index]
   (let [ l_index (volatile! p_index)]
         (JR/invoke-super 'VectorBaseRotationAnimation this :jm_setFrame_1 @l_index)
         (JR/invoke (JR/fget this :angleInfo) :jm_adjustAngle_1 (JR/invoke this :jm_getFrame_0))))
+(JR/signature 'VectorRotationAnimation :jm_setFrame_1 "I" 'jm_setFrame_1)
 
     
 (defn jm_adjustFrame_1 [this p_newAngle]
   (let [ l_newAngle (volatile! p_newAngle)]
         (JR/invoke this :jm_setFrame_1 (JR/invoke (JR/fget this :frameUtil) :jm_getFrameForAngle_2 @l_newAngle (JR/invoke (JR/invoke (JR/fget this :angleInfo) :jm_getAngleIncrementInfo_0) :jm_getAngleIncrement_0)))))
+(JR/signature 'VectorRotationAnimation :jm_adjustFrame_1 "S" 'jm_adjustFrame_1)
 
     
 (defn jm_adjustFrameToAngle_1 [this p_newAngle]
   (let [ l_newAngle (volatile! p_newAngle)]
         (JR/invoke this :jm_adjustFrame_1 (JR/invoke @l_newAngle :jm_getValue_0))))
+(JR/signature 'VectorRotationAnimation :jm_adjustFrameToAngle_1 "Lorg/allbinary/math/Angle;" 'jm_adjustFrameToAngle_1)
 
 
 

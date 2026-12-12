@@ -52,6 +52,7 @@
 (defn jm_getRectangle_1 [this p_resource]
   (let [ l_resource (volatile! p_resource)]
         (JR/invoke this :jm_getRectangleXY_3 @l_resource 0 0)))
+(JR/signature 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getRectangle_1 "Ljava/lang/String;" 'jm_getRectangle_1)
 
     
 (defn jm_getRectangleXY_3 [this p_resource p_x p_y]
@@ -69,17 +70,20 @@
                 (if (not (JR/eq @l_rectangle (JR/sget 'RectangleFactory "SINGLETON")))
                     (do
                     (JR/jreturn (Rectangle/jnew_3 (JR/invoke @l_pointFactory :jm_createXY_2 @l_x @l_y) (JR/ishr (unchecked-int (unchecked-multiply (JR/invoke @l_rectangle :jm_getWidth_0) @l_scale)) 1) (JR/ishr (unchecked-int (unchecked-multiply (JR/invoke @l_rectangle :jm_getHeight_0) @l_scale)) 1)))))))))
-        (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "No rectangle available for current feature selection or Resource: ") :jm_append_1 @l_resource)))))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "No rectangle available for current feature selection or Resource: ") :jm_append_1 @l_resource)))))))
+(JR/signature 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getRectangleXY_3 "Ljava/lang/String;II" 'jm_getRectangleXY_3)
 
     
 (defn jm_getProcedural_1 [this p_resource]
   (let [ l_resource (volatile! p_resource)]
-        (JR/invoke this :jm_getBasicAnimationInterfaceFactoryInstance_1 @l_resource)))
+        (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getBasicAnimationInterfaceFactoryInstance_1 this @l_resource)))
+(JR/signature 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getProcedural_1 "Ljava/lang/String;" 'jm_getProcedural_1)
 
     
 (defn jm_get_1 [this p_resource]
   (let [ l_resource (volatile! p_resource)]
-        (JR/invoke this :jm_getBasicAnimationInterfaceFactoryInstance_1 @l_resource)))
+        (FeaturedAnimationInterfaceFactoryInterfaceFactory/jm_getBasicAnimationInterfaceFactoryInstance_1 this @l_resource)))
+(JR/signature 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_get_1 "Ljava/lang/String;" 'jm_get_1)
 
     
 (defn jm_getBasicAnimationInterfaceFactoryInstance_1 [this p_resource]
@@ -129,7 +133,7 @@
                     (JR/invoke @l_stringBuffer :jm_append_1 @l_HAS_KEY)
                     (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/invoke @l_featureInterface :jm_getHashtable_0) :jm_size_0))
                     (JR/invoke @l_stringBuffer :jm_append_1 @l_RESOURCES_LABEL)))))
-            (JR/jthrow (new java.lang.Exception (JR/to-string-of @l_stringBuffer))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of @l_stringBuffer))))
             (do
             (vreset! l_stringBuffer (StringMaker/jnew_0))
             (do (vreset! l_index 0)
@@ -139,7 +143,8 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :SPACE))))
             (vreset! l_result (JR/to-string-of @l_stringBuffer))
             (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
-            (JR/jthrow (new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringBuffer :jm_append_1 "No feature resource type available for Resource: ") :jm_append_1 @l_resource) :jm_append_1 " Resource Factories Available: ") :jm_append_1 @l_result)))))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke @l_stringBuffer :jm_append_1 "No feature resource type available for Resource: ") :jm_append_1 @l_resource) :jm_append_1 " Resource Factories Available: ") :jm_append_1 @l_result)))))))))
+(JR/signature 'FeaturedAnimationInterfaceFactoryInterfaceFactory :jm_getBasicAnimationInterfaceFactoryInstance_1 "Ljava/lang/String;" 'jm_getBasicAnimationInterfaceFactoryInstance_1)
 
 
 

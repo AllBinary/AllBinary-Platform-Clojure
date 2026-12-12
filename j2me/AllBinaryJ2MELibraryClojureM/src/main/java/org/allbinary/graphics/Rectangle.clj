@@ -53,6 +53,7 @@
 (defn jm_setPoint_1 [this p_point]
   (let [ l_point (volatile! p_point)]
         (JR/fset this :point @l_point)))
+(JR/signature 'Rectangle :jm_setPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_setPoint_1)
 
     
 (defn jm_getMaxX_0 [this]
@@ -73,6 +74,7 @@
 (defn jm_setWidth_1 [this p_width]
   (let [ l_width (volatile! p_width)]
         (JR/fset this :width @l_width)))
+(JR/signature 'Rectangle :jm_setWidth_1 "I" 'jm_setWidth_1)
 
     
 (defn jm_getHeight_0 [this]
@@ -83,6 +85,7 @@
 (defn jm_setHeight_1 [this p_height]
   (let [ l_height (volatile! p_height)]
         (JR/fset this :height @l_height)))
+(JR/signature 'Rectangle :jm_setHeight_1 "I" 'jm_setHeight_1)
 
     
 (defn jm_toString_0 [this]

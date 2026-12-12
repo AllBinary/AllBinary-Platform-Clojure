@@ -53,6 +53,7 @@
             (JR/jfor false false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
             (vreset! l_layerPlacementInterface (JR/aget* (JR/fget @l_list :objectArray) @l_index))
             (JR/invoke this :jm_process_1 @l_layerPlacementInterface)))))
+(JR/signature 'LayerPlacer :jm_processList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_processList_1)
 
     
 (defn jm_process_1 [this p_layerPlacementInterface]
@@ -75,6 +76,7 @@
             (vreset! l_z (unchecked-int (unchecked-add (JR/invoke @l_point :jm_getZ_0) (JR/invoke @l_relativePoint :jm_getZ_0))))
             (vreset! l_layerInterface (JR/invoke @l_layerInterfaceFactory :jm_getNexInstance_4 @l_layerHashtable @l_x @l_y @l_z))
             (JR/invoke (JR/fget this :layerInterfaceVisitor) :jm_visit_1 @l_layerInterface))))
+(JR/signature 'LayerPlacer :jm_process_1 "Lorg/allbinary/game/layer/LayerPlacementInterface;" 'jm_process_1)
 
     
 (defn jm_getPoint_1 [this p_layerPlacementInterface]
@@ -96,7 +98,8 @@
             (vreset! l_y (unchecked-int (unchecked-negate (JR/c2i @l_height))))
             (JR/invoke @l_pointFactory :jm_createXY_2 @l_x @l_y))
             (do
-            (JR/jthrow (new java.lang.Exception "PlacementType Not Recognized")))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "PlacementType Not Recognized")))))))
+(JR/signature 'LayerPlacer :jm_getPoint_1 "Lorg/allbinary/game/layer/LayerPlacementInterface;" 'jm_getPoint_1)
 
 
 

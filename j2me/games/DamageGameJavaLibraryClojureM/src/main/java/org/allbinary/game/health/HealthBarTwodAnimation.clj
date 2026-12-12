@@ -44,6 +44,7 @@
         (vreset! l_ax (JR/invoke (JR/invoke (JR/fget this :allbinaryLayer) :jm_getViewPosition_0) :jm_getX_0))
         (JR/invoke (JR/fget this :basicSetColorUtil) :jm_setBasicColorP3_3 @l_graphics (JR/fget this :basicColor) (JR/fget this :colorP))
         (JR/invoke @l_graphics :jm_fillRect_4 @l_ax (unchecked-int (unchecked-subtract (JR/invoke this :jm_getY_0) 1)) (JR/fget this :x2) (JR/fget this :thickness))))
+(JR/signature 'HealthBarTwodAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
 
 

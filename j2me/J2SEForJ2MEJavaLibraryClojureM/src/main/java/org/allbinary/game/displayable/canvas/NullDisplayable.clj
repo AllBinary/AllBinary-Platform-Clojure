@@ -43,6 +43,7 @@
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :baseGameStatistics) :jm_nextRefresh_0)))
+(JR/signature 'NullDisplayable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

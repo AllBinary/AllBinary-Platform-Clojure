@@ -46,6 +46,7 @@
         (vreset! l_healthInterfaceCompositeInterface @l_sourceLayerInterface)
         (vreset! l_healthInterface (JR/invoke @l_healthInterfaceCompositeInterface :jm_getHealthInterface_0))
         (JR/invoke @l_healLayer :jm_visit_1 @l_healthInterface)))
+(JR/signature 'HealLayerCircularStaticPool :jm_visit_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_visit_1)
 
 
 

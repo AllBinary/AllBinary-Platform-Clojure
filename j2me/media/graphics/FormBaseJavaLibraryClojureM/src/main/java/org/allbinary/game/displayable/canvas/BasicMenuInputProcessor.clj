@@ -47,16 +47,19 @@
 (defn jm_onMotionGestureEvent_1 [this p_motionGestureEvent]
   (let [ l_motionGestureEvent (volatile! p_motionGestureEvent)]
         (JR/invoke (JR/fget this :motionGestureEventList) :jm_add_1 @l_motionGestureEvent)))
+(JR/signature 'BasicMenuInputProcessor :jm_onMotionGestureEvent_1 "Lorg/allbinary/input/motion/gesture/observer/MotionGestureEvent;" 'jm_onMotionGestureEvent_1)
 
     
 (defn jm_onScrolledMotionGestureEvent_1 [this p_motionGestureEvent]
   (let [ l_motionGestureEvent (volatile! p_motionGestureEvent)]
         nil))
+(JR/signature 'BasicMenuInputProcessor :jm_onScrolledMotionGestureEvent_1 "Lorg/allbinary/input/motion/gesture/observer/MotionGestureEvent;" 'jm_onScrolledMotionGestureEvent_1)
 
     
 (defn jm_setCanvas_1 [this p_canvas]
   (let [ l_canvas (volatile! p_canvas)]
         (JR/fset this :canvas @l_canvas)))
+(JR/signature 'BasicMenuInputProcessor :jm_setCanvas_1 "Lorg/allbinary/graphics/displayable/MyCanvas;" 'jm_setCanvas_1)
 
     
 (defn jm_getCanvas_0 [this]

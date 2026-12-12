@@ -47,11 +47,13 @@
 (defn jm_initViewArray_1 [this p_viewArray]
   (let [ l_viewArray (volatile! p_viewArray)]
         nil))
+(JR/signature 'GameAdStateBase :jm_initViewArray_1 "[Ljava/lang/Object;" 'jm_initViewArray_1)
 
     
 (defn jm_onStart_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         (JR/invoke this :jm_init_0)))
+(JR/signature 'GameAdStateBase :jm_onStart_1 "Ljava/lang/Object;" 'jm_onStart_1)
 
     
 (defn jm_init_0 [this]
@@ -62,6 +64,7 @@
 (defn jm_isShowingAtLocation_1 [this p_location]
   (let [ l_location (volatile! p_location)]
         false))
+(JR/signature 'GameAdStateBase :jm_isShowingAtLocation_1 "I" 'jm_isShowingAtLocation_1)
 
     
 (defn jm_isShowingAt_0 [this]
@@ -82,11 +85,13 @@
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'EventStrings :jm_getInstance_0) :PERFORMANCE_MESSAGE) this)))
+(JR/signature 'GameAdStateBase :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_processAdState_2 [this p_gameState p_gameType]
   (let [ l_gameState (volatile! p_gameState) l_gameType (volatile! p_gameType)]
         nil))
+(JR/signature 'GameAdStateBase :jm_processAdState_2 "Lorg/allbinary/game/state/GameState;Lorg/allbinary/game/GameType;" 'jm_processAdState_2)
 
     
 (defn jm_processPageAdState_0 [this]
@@ -102,6 +107,7 @@
 (defn jm_playingAdStateWH_2 [this p_width p_height]
   (let [ l_width (volatile! p_width) l_height (volatile! p_height)]
         nil))
+(JR/signature 'GameAdStateBase :jm_playingAdStateWH_2 "II" 'jm_playingAdStateWH_2)
 
     
 (defn jm_notPlayingAdState_0 [this]
@@ -112,6 +118,7 @@
 (defn jm_setGameIsReady_1 [this p_gameIsReady]
   (let [ l_gameIsReady (volatile! p_gameIsReady)]
         nil))
+(JR/signature 'GameAdStateBase :jm_setGameIsReady_1 "Z" 'jm_setGameIsReady_1)
 
     
 (defn jm_isGameIsReady_0 [this]
@@ -137,6 +144,7 @@
 (defn jm_setOkayToShowAds_1 [this p_okayToShowAds]
   (let [ l_okayToShowAds (volatile! p_okayToShowAds)]
         (JR/fset this :okayToShowAdsP @l_okayToShowAds)))
+(JR/signature 'GameAdStateBase :jm_setOkayToShowAds_1 "Z" 'jm_setOkayToShowAds_1)
 
     
 (defn jm_isOkayToShowAds_0 [this]

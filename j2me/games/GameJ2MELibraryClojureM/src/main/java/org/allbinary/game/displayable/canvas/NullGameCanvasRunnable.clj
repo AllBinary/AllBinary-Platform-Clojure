@@ -76,6 +76,7 @@
 (defn jm_setHighScoreSubmitted_1 [this p_highScoreSubmitted]
   (let [ l_highScoreSubmitted (volatile! p_highScoreSubmitted)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_setHighScoreSubmitted_1 "Z" 'jm_setHighScoreSubmitted_1)
 
     
 (defn jm_processGameOver_0 [this]
@@ -91,6 +92,7 @@
 (defn jm_initCommands_1 [this p_cmdListener]
   (let [ l_cmdListener (volatile! p_cmdListener)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_initCommands_1 "Ljavax/microedition/lcdui/CommandListener;" 'jm_initCommands_1)
 
     
 (defn jm_getCurrentStateHashtable_0 [this]
@@ -106,6 +108,7 @@
 (defn jm_setLoadStateHashtable_1 [this p_hashtable]
   (let [ l_hashtable (volatile! p_hashtable)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_setLoadStateHashtable_1 "Lorg/allbinary/util/ABHashtable;" 'jm_setLoadStateHashtable_1)
 
     
 (defn jm_getType_0 [this]
@@ -116,6 +119,7 @@
 (defn jm_setGameState_1 [this p_gameState]
   (let [ l_gameState (volatile! p_gameState)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_setGameState_1 "Lorg/allbinary/game/state/GameState;" 'jm_setGameState_1)
 
     
 (defn jm_getGameState_0 [this]
@@ -126,16 +130,19 @@
 (defn jm_itemStateChanged_1 [this p_item]
   (let [ l_item (volatile! p_item)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_itemStateChanged_1 "Ljavax/microedition/lcdui/Item;" 'jm_itemStateChanged_1)
 
     
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_paintThreed_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_paintThreed_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paintThreed_1)
 
     
 (defn jm_isRunning_0 [this]
@@ -146,11 +153,13 @@
 (defn jm_setRunning_1 [this p_isRunning]
   (let [ l_isRunning (volatile! p_isRunning)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_setRunning_1 "Z" 'jm_setRunning_1)
 
     
 (defn jm_setThread_1 [this p_thread]
   (let [ l_thread (volatile! p_thread)]
         nil))
+(JR/signature 'NullGameCanvasRunnable :jm_setThread_1 "Ljava/lang/Thread;" 'jm_setThread_1)
 
     
 (defn jm_run_0 [this]

@@ -66,7 +66,7 @@
         (vreset! l_velocityInterfaceCompositeInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (JR/fset this :velocityInterface (JR/invoke @l_velocityInterfaceCompositeInterface :jm_getVelocityProperties_0))
         (JR/invoke (JR/scall 'DestroyedEventHandler :jm_getInstance_0) :jm_addListenerInterface_1 this)
-        (JR/invoke this :jm_init_0))
+        (DiveAndDirectionalTrackingAI/jm_init_0 this))
   this)
 
 (defn jnew_4 [p_ownerLayerInterface p_artificialIntelligenceInterface p_gameInput p_visitor ]
@@ -75,16 +75,16 @@
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
-        (if (JR/invoke this :jm_isBeyondTarget_0)
+        (if (DiveAndDirectionalTrackingAI/jm_isBeyondTarget_0 this)
             (do
-            (JR/invoke this :jm_init_0)
+            (DiveAndDirectionalTrackingAI/jm_init_0 this)
             (JR/invoke (JR/fget this :velocityInterface) :jm_zero_0)))
         (if (not (JR/fget this :diveP))
             (do
-            (JR/invoke this :jm_target_1 @l_allBinaryLayerManager))
+            (DiveAndDirectionalTrackingAI/jm_target_1 this @l_allBinaryLayerManager))
             (do
-            (JR/invoke this :jm_dive_0)
-            (JR/invoke this :jm_attack_0)))
+            (DiveAndDirectionalTrackingAI/jm_dive_0 this)
+            (DiveAndDirectionalTrackingAI/jm_attack_0 this)))
         (JR/invoke (JR/fget this :list) :jm_clear_0)))
 (JR/signature 'DiveAndDirectionalTrackingAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
@@ -112,8 +112,8 @@
             (JR/jreturn)))
         (vreset! l_x (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getXP_0))
         (vreset! l_y (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getYP_0))
-        (vreset! l_yDistance (- (- (JR/invoke @l_ownerLayerInterface :jm_getYP_0) @l_y) (JR/invoke @l_ownerLayerInterface :jm_getHeight_0)))
-        (vreset! l_xDistance (- (- (JR/invoke @l_ownerLayerInterface :jm_getXP_0) @l_x) (JR/invoke @l_ownerLayerInterface :jm_getWidth_0)))
+        (vreset! l_yDistance (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract (JR/invoke @l_ownerLayerInterface :jm_getYP_0) @l_y)) (JR/invoke @l_ownerLayerInterface :jm_getHeight_0))))
+        (vreset! l_xDistance (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract (JR/invoke @l_ownerLayerInterface :jm_getXP_0) @l_x)) (JR/invoke @l_ownerLayerInterface :jm_getWidth_0))))
         (vreset! l_directionFactory (JR/scall 'DirectionFactory :jm_getInstance_0))
         (if (> (JR/invoke (JR/fget this :mathUtil) :jm_abs_1 @l_yDistance) (JR/invoke (JR/fget this :mathUtil) :jm_abs_1 @l_xDistance))
             (do
@@ -132,15 +132,15 @@
                 (JR/fset this :directionOfTarget (JR/fget @l_directionFactory :RIGHT)))))))
         (if (and (not (JR/fget this :initialDropped)) (not (JR/eq (JR/fget this :directionOfTarget) (JR/fget @l_directionFactory :NOT_BORDERED_WITH))))
             (do
-            (JR/invoke this :jm_drop_0)))
+            (DiveAndDirectionalTrackingAI/jm_drop_0 this)))
         (if (JR/fget this :initialDropped)
             (do
             (if (or (JR/eq (JR/fget this :directionOfTarget) (JR/fget @l_directionFactory :UP)) (JR/eq (JR/fget this :directionOfTarget) (JR/fget @l_directionFactory :DOWN)))
                 (do
-                (JR/invoke this :jm_verticalTargeting_1 @l_x))
+                (DiveAndDirectionalTrackingAI/jm_verticalTargeting_1 this @l_x))
                 (if (or (JR/eq (JR/fget this :directionOfTarget) (JR/fget @l_directionFactory :LEFT)) (JR/eq (JR/fget this :directionOfTarget) (JR/fget @l_directionFactory :RIGHT)))
                 (do
-                (JR/invoke this :jm_horizontalTargeting_1 @l_y))
+                (DiveAndDirectionalTrackingAI/jm_horizontalTargeting_1 this @l_y))
                 (do
                 (JR/invoke (JR/fget this :artificialIntelligenceInterface) :jm_processAI_1 @l_allBinaryLayerManager)))))))))
 (JR/signature 'DiveAndDirectionalTrackingAI :jm_target_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_target_1)
@@ -151,13 +151,13 @@
         (vreset! l_ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (if (< (JR/invoke @l_ownerLayerInterface :jm_getXP_0) @l_x)
             (do
-            (JR/invoke this :jm_moveRight_0)))
+            (DiveAndDirectionalTrackingAI/jm_moveRight_0 this)))
         (if (> (JR/invoke @l_ownerLayerInterface :jm_getXP_0) @l_x)
             (do
-            (JR/invoke this :jm_moveLeft_0)))
+            (DiveAndDirectionalTrackingAI/jm_moveLeft_0 this)))
         (if (and (> (JR/invoke @l_ownerLayerInterface :jm_getXP_0) (unchecked-int (unchecked-subtract @l_x 3))) (< (JR/invoke @l_ownerLayerInterface :jm_getXP_0) (unchecked-int (unchecked-add @l_x 3))))
             (do
-            (JR/invoke this :jm_setDive_0)))))
+            (DiveAndDirectionalTrackingAI/jm_setDive_0 this)))))
 (JR/signature 'DiveAndDirectionalTrackingAI :jm_verticalTargeting_1 "I" 'jm_verticalTargeting_1)
 
     
@@ -166,13 +166,13 @@
         (vreset! l_ownerLayerInterface (JR/invoke this :jm_getOwnerLayerInterface_0))
         (if (< (JR/invoke @l_ownerLayerInterface :jm_getYP_0) @l_y)
             (do
-            (JR/invoke this :jm_moveDown_0)))
+            (DiveAndDirectionalTrackingAI/jm_moveDown_0 this)))
         (if (> (JR/invoke @l_ownerLayerInterface :jm_getYP_0) @l_y)
             (do
-            (JR/invoke this :jm_moveUp_0)))
+            (DiveAndDirectionalTrackingAI/jm_moveUp_0 this)))
         (if (and (> (JR/invoke @l_ownerLayerInterface :jm_getYP_0) (unchecked-int (unchecked-subtract @l_y 3))) (< (JR/invoke @l_ownerLayerInterface :jm_getYP_0) (unchecked-int (unchecked-add @l_y 3))))
             (do
-            (JR/invoke this :jm_setDive_0)))))
+            (DiveAndDirectionalTrackingAI/jm_setDive_0 this)))))
 (JR/signature 'DiveAndDirectionalTrackingAI :jm_horizontalTargeting_1 "I" 'jm_horizontalTargeting_1)
 
     
@@ -234,28 +234,28 @@
   (let []
         (if (JR/eq (JR/fget this :directionOfTarget) (JR/fget (JR/fget this :directionFactory) :DOWN))
             (do
-            (if (> (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getYP_0) (JR/add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getYP_0) (JR/fget this :MIN_DISTANCE)))
+            (if (> (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getYP_0) (unchecked-int (unchecked-add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getYP_0) (JR/fget this :MIN_DISTANCE))))
                 (do
                 true)
                 (do
                 false)))
             (if (JR/eq (JR/fget this :directionOfTarget) (JR/fget (JR/fget this :directionFactory) :UP))
             (do
-            (if (< (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getYP_0) (JR/add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getYP_0) (JR/fget this :MIN_DISTANCE)))
+            (if (< (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getYP_0) (unchecked-int (unchecked-add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getYP_0) (JR/fget this :MIN_DISTANCE))))
                 (do
                 true)
                 (do
                 false)))
             (if (JR/eq (JR/fget this :directionOfTarget) (JR/fget (JR/fget this :directionFactory) :RIGHT))
             (do
-            (if (> (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getXP_0) (JR/add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getXP_0) (JR/fget this :MIN_DISTANCE)))
+            (if (> (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getXP_0) (unchecked-int (unchecked-add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getXP_0) (JR/fget this :MIN_DISTANCE))))
                 (do
                 true)
                 (do
                 false)))
             (if (JR/eq (JR/fget this :directionOfTarget) (JR/fget (JR/fget this :directionFactory) :LEFT))
             (do
-            (if (< (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getXP_0) (JR/add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getXP_0) (JR/fget this :MIN_DISTANCE)))
+            (if (< (JR/invoke (JR/invoke this :jm_getOwnerLayerInterface_0) :jm_getXP_0) (unchecked-int (unchecked-add (JR/invoke (JR/fget this :lastTrackingLayerInterface) :jm_getXP_0) (JR/fget this :MIN_DISTANCE))))
                 (do
                 true)
                 (do

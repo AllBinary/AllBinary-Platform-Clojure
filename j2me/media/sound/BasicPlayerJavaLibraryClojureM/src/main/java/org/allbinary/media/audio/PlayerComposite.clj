@@ -52,13 +52,15 @@
 
     
 (defn jm_addPlayerListener_1 [this p_playerListener]
-  (let [ l_playerListener (volatile! p_playerListener)]
-        (JR/invoke (JR/fget this :player) :jm_addPlayerListener_1 @l_playerListener)))
+  (locking this (let [ l_playerListener (volatile! p_playerListener)]
+        (JR/invoke (JR/fget this :player) :jm_addPlayerListener_1 @l_playerListener))))
+(JR/signature 'PlayerComposite :jm_addPlayerListener_1 "Ljavax/microedition/media/PlayerListener;" 'jm_addPlayerListener_1)
 
     
 (defn jm_removePlayerListener_1 [this p_playerListener]
   (let [ l_playerListener (volatile! p_playerListener)]
         (JR/invoke (JR/fget this :player) :jm_removePlayerListener_1 @l_playerListener)))
+(JR/signature 'PlayerComposite :jm_removePlayerListener_1 "Ljavax/microedition/media/PlayerListener;" 'jm_removePlayerListener_1)
 
     
 (defn jm_close_0 [this]
@@ -112,6 +114,7 @@
 (defn jm_setLoopCount_1 [this p_count]
   (let [ l_count (volatile! p_count)]
         (JR/invoke (JR/fget this :player) :jm_setLoopCount_1 @l_count)))
+(JR/signature 'PlayerComposite :jm_setLoopCount_1 "I" 'jm_setLoopCount_1)
 
     
 (defn jm_setMediaTime_1 [this p_now]
@@ -122,6 +125,7 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 (JR/fget (JR/fget this :commonStrings) :EXCEPTION) this "setMediaTime" @l_e)
             (JR/jreturn (unchecked-int (unchecked-negate (JR/c2i 1))))) :else (throw jt))))))))
+(JR/signature 'PlayerComposite :jm_setMediaTime_1 "J" 'jm_setMediaTime_1)
 
     
 (defn jm_start_0 [this]
@@ -147,17 +151,19 @@
 (defn jm_getControl_1 [this p_controlType]
   (let [ l_controlType (volatile! p_controlType)]
         (JR/invoke (JR/fget this :player) :jm_getControl_1 @l_controlType)))
+(JR/signature 'PlayerComposite :jm_getControl_1 "Ljava/lang/String;" 'jm_getControl_1)
 
     
 (defn jm_getControls_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
     
 (defn jm_setVolume_2 [this p_leftVolume p_rightVolume]
   (let [ l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume) l_controllable2 (volatile! nil)]
         (vreset! l_controllable2 (JR/fget this :player))
         (JR/invoke @l_controllable2 :jm_setVolume_2 @l_leftVolume @l_rightVolume)))
+(JR/signature 'PlayerComposite :jm_setVolume_2 "II" 'jm_setVolume_2)
 
     
 (defn jm_getPlayerP_0 [this]

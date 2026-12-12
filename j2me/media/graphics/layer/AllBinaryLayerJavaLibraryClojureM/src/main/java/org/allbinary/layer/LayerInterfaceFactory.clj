@@ -64,11 +64,13 @@
         (vreset! l_typeInteger (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'Layer "ID")))
         (vreset! l_layerInterfaceFactoryInterface (JR/aget* (JR/fget (JR/fget this :list) :objectArray) (- (JR/invoke @l_typeInteger :jm_intValue_0) 1)))
         (JR/invoke @l_layerInterfaceFactoryInterface :jm_getNextInstance_4 @l_hashtable @l_x @l_y @l_z)))
+(JR/signature 'LayerInterfaceFactory :jm_getNexInstance_4 "Lorg/allbinary/util/ABHashtable;III" 'jm_getNexInstance_4)
 
     
 (defn jm_add_1 [this p_layerInterfaceFactoryInterface]
   (let [ l_layerInterfaceFactoryInterface (volatile! p_layerInterfaceFactoryInterface)]
         (JR/invoke (JR/fget this :list) :jm_add_1 @l_layerInterfaceFactoryInterface)))
+(JR/signature 'LayerInterfaceFactory :jm_add_1 "Lorg/allbinary/layer/LayerInterfaceFactoryInterface;" 'jm_add_1)
 
 
 

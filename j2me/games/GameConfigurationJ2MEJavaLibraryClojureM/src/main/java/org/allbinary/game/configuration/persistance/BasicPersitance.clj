@@ -56,6 +56,7 @@
 (defn jm_deleteRecoreStore_1 [this p_abeClientInformation]
   (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
         (JR/scall 'RecordStore :jm_deleteRecordStore_1 (JR/invoke this :jm_getRecordId_1 @l_abeClientInformation))))
+(JR/signature 'BasicPersitance :jm_deleteRecoreStore_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_deleteRecoreStore_1)
 
     
 (defn jm_deleteAll_1 [this p_abeClientInformation]
@@ -66,6 +67,7 @@
             (vreset! l_integer (JR/aget* (JR/fget (JR/fget this :idList) :objectArray) @l_index))
             (JR/invoke this :jm_delete_2 @l_abeClientInformation (JR/invoke @l_integer :jm_intValue_0))))
         (JR/invoke this :jm_clear_0)))
+(JR/signature 'BasicPersitance :jm_deleteAll_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_deleteAll_1)
 
     
 (defn jm_delete_2 [this p_abeClientInformation p_deleteId]
@@ -83,11 +85,13 @@
                 (do
                 (JR/scall 'PreLogUtil :jm_put_3 (JR/fget (JR/fget this :persistanceStrings) :CLOSING_RECORDSTORE) this (JR/fget (JR/fget this :commonStrings) :delete))
                 (JR/invoke @l_recordStore :jm_closeRecordStore_0)))))))
+(JR/signature 'BasicPersitance :jm_delete_2 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;I" 'jm_delete_2)
 
     
 (defn jm_getRecordId_1 [this p_abeClientInformation]
   (let [ l_abeClientInformation (volatile! p_abeClientInformation)]
         (JR/invoke (JR/fget this :platformRecordIdUtil) :jm_getRecordId_2 @l_abeClientInformation (JR/fget this :recordId))))
+(JR/signature 'BasicPersitance :jm_getRecordId_1 "Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;" 'jm_getRecordId_1)
 
     
 (defn jm_getList_0 [this]

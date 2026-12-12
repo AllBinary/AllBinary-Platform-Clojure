@@ -70,6 +70,7 @@
         (JR/aset* (JR/fget this :lastDamageString) @l_index (JR/invoke (JR/fget this :primitiveLongUtil) :jm_getCharArray_1 (JR/aget* (JR/fget this :lastDamage) @l_index)))
         (JR/aset* (JR/fget this :lastDamageStringSizeArray) @l_index (JR/invoke (JR/fget this :primitiveLongUtil) :jm_getCurrentTotalDigits_0))
         (JR/invoke (JR/fget this :circularIndexUtil) :jm_next_0)))
+(JR/signature 'PtsDamageFloaters :jm_add_1 "I" 'jm_add_1)
 
     
 (defn jm_paint_1 [this p_graphics]
@@ -86,6 +87,7 @@
                 (JR/invoke @l_graphics :jm_drawChars_6 (JR/aget* (JR/fget this :lastDamageString) @l_index) 0 (JR/aget* (JR/fget this :lastDamageStringSizeArray) @l_index) (unchecked-int (unchecked-subtract @l_x (JR/invoke (JR/fget this :myRandomFactory) :jm_getNextInt_1 @l_delta))) (unchecked-int (unchecked-subtract @l_y @l_delta)) 0)
                 (JR/invoke (PtsDamageFloaters/jstatic_basicColorArrayIndexer) :jm_next_0)))
             (JR/aset* (JR/fget this :lastDamage) @l_index 0)))))
+(JR/signature 'PtsDamageFloaters :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

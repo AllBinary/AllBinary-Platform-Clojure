@@ -39,6 +39,7 @@
 (defn jm_copyOf_2 [this p_original p_newLength]
   (let [ l_original (volatile! p_original) l_newLength (volatile! p_newLength)]
         (JR/invoke this :jm_copyOfType_3 @l_original @l_newLength (JR/class-name @l_original))))
+(JR/signature 'ArrayUtil :jm_copyOf_2 "[Ljava/lang/Object;I" 'jm_copyOf_2)
 
     
 (defn jm_copyOfType_3 [this p_original p_newLength p_newType]
@@ -46,6 +47,7 @@
         (vreset! l_copy (JR/anew "Object" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfType_3 "[Ljava/lang/Object;ILjava/lang/Class;" 'jm_copyOfType_3)
 
     
 (defn jm_copyOfbyte_2 [this p_original p_newLength]
@@ -53,6 +55,7 @@
         (vreset! l_copy (JR/anew "BYTE" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfbyte_2 "[BI" 'jm_copyOfbyte_2)
 
     
 (defn jm_copyOfshort_2 [this p_original p_newLength]
@@ -60,6 +63,7 @@
         (vreset! l_copy (JR/anew "SHORT" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfshort_2 "[SI" 'jm_copyOfshort_2)
 
     
 (defn jm_copyOfint_2 [this p_original p_newLength]
@@ -67,6 +71,7 @@
         (vreset! l_copy (JR/anew "INT" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfint_2 "[II" 'jm_copyOfint_2)
 
     
 (defn jm_copyOflong_2 [this p_original p_newLength]
@@ -74,6 +79,7 @@
         (vreset! l_copy (JR/anew "LONG" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOflong_2 "[JI" 'jm_copyOflong_2)
 
     
 (defn jm_copyOfchar_2 [this p_original p_newLength]
@@ -81,6 +87,7 @@
         (vreset! l_copy (JR/anew "CHAR" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfchar_2 "[CI" 'jm_copyOfchar_2)
 
     
 (defn jm_copyOffloat_2 [this p_original p_newLength]
@@ -88,6 +95,7 @@
         (vreset! l_copy (JR/anew "FLOAT" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOffloat_2 "[FI" 'jm_copyOffloat_2)
 
     
 (defn jm_copyOfdouble_2 [this p_original p_newLength]
@@ -95,6 +103,7 @@
         (vreset! l_copy (JR/anew "DOUBLE" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfdouble_2 "[DI" 'jm_copyOfdouble_2)
 
     
 (defn jm_copyOfboolean_2 [this p_original p_newLength]
@@ -102,6 +111,7 @@
         (vreset! l_copy (JR/anew "BOOLEAN" 1 @l_newLength))
         (JR/arraycopy @l_original 0 @l_copy 0 (JR/invoke (JR/fget this :mathUtil) :jm_min_2 (JR/alen @l_original) @l_newLength))
         @l_copy))
+(JR/signature 'ArrayUtil :jm_copyOfboolean_2 "[ZI" 'jm_copyOfboolean_2)
 
     
 (defn jm_reverse_1 [this p_intArray]
@@ -114,6 +124,7 @@
             (vreset! l_temp (JR/aget* @l_intArray @l_index))
             (JR/aset* @l_intArray @l_index (JR/aget* @l_intArray (unchecked-int (unchecked-subtract @l_length @l_index))))
             (JR/aset* @l_intArray (unchecked-int (unchecked-subtract @l_length @l_index)) @l_temp)))))
+(JR/signature 'ArrayUtil :jm_reverse_1 "[I" 'jm_reverse_1)
 
     
 (defn jm_flip_3 [this p_intArray p_width p_height]
@@ -131,6 +142,7 @@
                 (vreset! l_temp (JR/aget* @l_intArray @l_index))
                 (JR/aset* @l_intArray @l_index (JR/aget* @l_intArray (unchecked-int (unchecked-add @l_rowIndex @l_x))))
                 (JR/aset* @l_intArray (unchecked-int (unchecked-add @l_rowIndex @l_x)) @l_temp)))))))
+(JR/signature 'ArrayUtil :jm_flip_3 "[III" 'jm_flip_3)
 
     
 (defn jm_toStringFromTwoDimensionaArray_1 [this p_twoDimensionalIntArray]
@@ -149,6 +161,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :BRACE_CLOSE))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :NEW_LINE))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'ArrayUtil :jm_toStringFromTwoDimensionaArray_1 "[[I" 'jm_toStringFromTwoDimensionaArray_1)
 
     
 (defn jm_toStringFromObjectArray_1 [this p_objectArray]
@@ -160,6 +173,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 (JR/aget* @l_objectArray @l_index)))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :COMMA_SEP))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'ArrayUtil :jm_toStringFromObjectArray_1 "[Ljava/lang/Object;" 'jm_toStringFromObjectArray_1)
 
     
 (defn jm_toStringFromByteArray_1 [this p_byteArray]
@@ -171,6 +185,7 @@
             (JR/invoke @l_stringBuffer :jm_appendbyte_1 (JR/aget* @l_byteArray @l_index))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :COMMA_SEP))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'ArrayUtil :jm_toStringFromByteArray_1 "[B" 'jm_toStringFromByteArray_1)
 
 
 

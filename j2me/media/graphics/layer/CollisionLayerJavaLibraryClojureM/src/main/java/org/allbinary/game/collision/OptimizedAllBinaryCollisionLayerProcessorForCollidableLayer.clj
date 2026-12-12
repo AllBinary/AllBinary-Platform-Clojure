@@ -57,6 +57,7 @@
                     (do
                     (JR/invoke @l_collidableBase :jm_collide_2 @l_collidableInterfaceCompositeInterface @l_collidableInterfaceCompositeInterface2)
                     (JR/invoke @l_collidableBase2 :jm_collide_2 @l_collidableInterfaceCompositeInterface2 @l_collidableInterfaceCompositeInterface)))))))))
+(JR/signature 'OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer :jm_processAt_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/layer/AllBinaryLayer;I" 'jm_processAt_3)
 
     
 (defn jm_isProcessorLayer_1 [this p_layerInterface]
@@ -66,6 +67,7 @@
             true)
             (do
             false))))
+(JR/signature 'OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer :jm_isProcessorLayer_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_isProcessorLayer_1)
 
 
 

@@ -81,8 +81,8 @@
         (JR/fset this :scaleProperties @l_scaleProperties)
         (if (JR/fget (JR/fget this :scaleProperties) :shouldScale)
             (do
-            (JR/fset (JR/fget this :scaleProperties) :scaleWidth (JR/i32 (* (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width) (JR/fget (JR/fget this :scaleProperties) :scaleX))))
-            (JR/fset (JR/fget this :scaleProperties) :scaleHeight (JR/i32 (* (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height) (JR/fget (JR/fget this :scaleProperties) :scaleY)))))
+            (JR/fset (JR/fget this :scaleProperties) :scaleWidth (JR/d2i (* (JR/f32 (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :width)) (JR/fget (JR/fget this :scaleProperties) :scaleX))))
+            (JR/fset (JR/fget this :scaleProperties) :scaleHeight (JR/d2i (* (JR/f32 (JR/fget (JR/fget this :animationFactoryInitializationVisitor) :height)) (JR/fget (JR/fget this :scaleProperties) :scaleY)))))
             (do
             nil))))
 (JR/signature 'BaseImageAnimationFactory :jm_setInitialScale_1 "Lorg/allbinary/media/ScaleProperties;" 'jm_setInitialScale_1)
@@ -105,7 +105,7 @@
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/invoke-super java.lang.Object this :jm_toString_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonLabels :HEIGHT_LABEL))
-        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/i32 (JR/invoke (JR/fget this :image) :jm_getHeight_0)))
+        (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke (JR/fget this :image) :jm_getHeight_0))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_commonSeps :SPACE))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/to-string-of (JR/fget this :animationFactoryInitializationVisitor)))
         (JR/to-string-of @l_stringBuffer)))

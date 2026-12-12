@@ -42,7 +42,7 @@
   (JR/fdefault this :NULL_INT_ARRAY_ARRAY nil)
   (JR/fdefault this :NULL_INT_ARRAY_ARRAY_ARRAY nil)
   (JR/fdefault this :NULL_FLOAT_ARRAY nil)
-    (JR/fset this :NULL_OBJECT (new java.lang.Object))
+    (JR/fset this :NULL_OBJECT (JR/jvm-new java.lang.Object))
     (JR/fset this :NULL_CLASS (JR/class-name (JR/fget this :NULL_OBJECT)))
     (JR/fset this :NULL_OBJECT_ARRAY (JR/anew "Object" 1 0))
     (JR/fset this :NULL_CHAR_ARRAY (JR/anew "CHAR" 1 0))

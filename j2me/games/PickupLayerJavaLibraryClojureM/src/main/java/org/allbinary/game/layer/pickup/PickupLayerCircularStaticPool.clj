@@ -55,6 +55,7 @@
         (JR/invoke @l_pickupLayer :jm_initXYZ_3 @l_x @l_y @l_z)
         (JR/invoke @l_pickupLayer :jm_init_2 @l_pickedUpLayerInterfaceFactoryInterface (JR/invoke @l_pickedUpLayerInterfaceFactoryInterface :jm_getAnimationInterface_0))
         @l_pickupLayer))
+(JR/signature 'PickupLayerCircularStaticPool :jm_getInstanceXYZ_4 "Lorg/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface;III" 'jm_getInstanceXYZ_4)
 
 
 

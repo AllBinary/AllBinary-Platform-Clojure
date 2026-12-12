@@ -54,7 +54,7 @@
   (let [ l_commonStrings (volatile! nil) l_e (volatile! nil)]
     nil (jinitfields this)
         (try (do
-            (JR/fset this :name (JR/invoke this :jm_getString_0)))
+            (JR/fset this :name (GameGraphicsResourceUtil/jm_getString_0 this)))
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
@@ -107,13 +107,14 @@
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :QUARTER))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPRITE)))
                 (do
-                (JR/jthrow (new java.lang.Exception "None/Unknown Sub Image Resource Type Specified")))))))
+                (JR/jthrow (JR/jvm-new java.lang.Exception "None/Unknown Sub Image Resource Type Specified")))))))
             (if (JR/invoke (JR/scall 'OpenGLFeatureUtil :jm_getInstance_0) :jm_isAnyThreed_0)
             (do
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CanvasStrings :jm_getInstance_0) :OBJ_MODEL)))
             (do
-            (JR/jthrow (new java.lang.Exception "None/Unknown Main Image Resource Type Specified"))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "None/Unknown Main Image Resource Type Specified"))))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'GameGraphicsResourceUtil :jm_getStringForFeature_1 "Lorg/allbinary/game/configuration/feature/GraphicsFeature;" 'jm_getStringForFeature_1)
 
     
 (defn jm_getName_0 [this]

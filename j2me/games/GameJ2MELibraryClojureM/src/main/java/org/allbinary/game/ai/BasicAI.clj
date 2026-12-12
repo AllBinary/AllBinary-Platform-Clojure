@@ -61,7 +61,8 @@
     
 (defn jm_processAI_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'BasicAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
     
 (defn jm_processKeyAI_1 [this p_key]
@@ -69,11 +70,13 @@
         (if (not (== @l_key (unchecked-int (unchecked-negate (JR/c2i 1)))))
             (do
             (JR/invoke (JR/fget this :gameInput) :jm_add_1 (JR/invoke (JR/fget this :gameKeyEventFactory) :jm_getInstanceForKey_2 this @l_key))))))
+(JR/signature 'BasicAI :jm_processKeyAI_1 "I" 'jm_processKeyAI_1)
 
     
 (defn jm_setLastKey_1 [this p_lastKey]
   (let [ l_lastKey (volatile! p_lastKey)]
         (JR/fset this :lastKey @l_lastKey)))
+(JR/signature 'BasicAI :jm_setLastKey_1 "I" 'jm_setLastKey_1)
 
     
 (defn jm_getLastKey_0 [this]

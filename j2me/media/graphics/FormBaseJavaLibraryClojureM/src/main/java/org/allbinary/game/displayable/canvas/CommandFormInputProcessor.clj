@@ -67,10 +67,10 @@
             (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
             (JR/invoke (JR/fget this :form) :jm_processInputKey_1 @l_key)
             (JR/jreturn 1))
-            (if (JR/eq @l_key (JR/sget 'Canvas "FIRE"))
+            (if (== @l_key (JR/sget 'Canvas "FIRE"))
             (do
             (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
-            (JR/jreturn (JR/invoke this :jm_processCommand_0)))))
+            (JR/jreturn (CommandFormInputProcessor/jm_processCommand_0 this)))))
         0)))
 (JR/signature 'CommandFormInputProcessor :jm_processInput_1 "I" 'jm_processInput_1)
 
@@ -106,7 +106,7 @@
                 (JR/jfor true false (< @l_index @l_size) (do (JR/vinc l_index 1 :int false))
                 (vreset! l_gameKeyEvent (JR/aget* (JR/fget @l_list :objectArray) @l_index))
                 (vreset! l_key (JR/invoke @l_gameKeyEvent :jm_getKey_0))
-                (if (not (JR/eq (JR/invoke @l_gameKeyEvent :jm_getSourceId_0) (JR/fget this :MOTION_GESTURE_SOURCE_ID)))
+                (if (not (== (JR/invoke @l_gameKeyEvent :jm_getSourceId_0) (JR/fget this :MOTION_GESTURE_SOURCE_ID)))
                     (do
                     (if (== (JR/invoke this :jm_processInput_1 @l_key) 1)
                         (do
@@ -147,11 +147,11 @@
                 (if (not (== @l_index (unchecked-int (unchecked-negate (JR/c2i 1)))))
                     (do
                     (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
-                    (if (JR/eq @l_index (JR/invoke (JR/fget this :form) :jm_getSelectedIndex_0))
+                    (if (== @l_index (JR/invoke (JR/fget this :form) :jm_getSelectedIndex_0))
                         (do
                         (if (JR/invoke (JR/fget this :clickTimeHelper) :jm_isTimeTNT_0)
                             (do
-                            (JR/invoke this :jm_processCommand_0))))
+                            (CommandFormInputProcessor/jm_processCommand_0 this))))
                         (do
                         (JR/invoke (JR/fget this :form) :jm_setSelectedIndex_1 @l_index))))
                     (do
@@ -161,7 +161,7 @@
                 (if (not (JR/invoke (JR/fget this :doubleClickTimeHelper) :jm_isTimeTNT_0))
                     (do
                     (JR/invoke (JR/fget this :logUtil) :jm_putF_3 "Double Press" this (JR/fget (JR/fget this :gameInputStrings) :PROCESS_MOTION_INPUT))
-                    (JR/invoke this :jm_processCommand_0)))
+                    (CommandFormInputProcessor/jm_processCommand_0 this)))
                 (JR/fset (JR/fget this :doubleClickTimeHelper) :delay (JR/fget this :DOUBLE_CLICK_DELAY))
                 (JR/invoke (JR/fget this :doubleClickTimeHelper) :jm_setStartTimeTNT_0)))
             (JR/fset this :hasPressed false))

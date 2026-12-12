@@ -76,6 +76,7 @@
 (defn jm_add_1 [this p_string]
   (let [ l_string (volatile! p_string)]
         nil))
+(JR/signature 'BaseGameStatistics :jm_add_1 "Ljava/lang/String;" 'jm_add_1)
 
     
 (defn jm_process_0 [this]
@@ -184,6 +185,7 @@
             (JR/invoke @l_stringBuffer :jm_appendlong_1 (JR/ldiv (JR/fget this :totalRefreshes) @l_totalTime))
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget (JR/scall 'CommonSeps :jm_getInstance_0) :NEW_LINE))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'BaseGameStatistics :jm_toStringAt_1 "J" 'jm_toStringAt_1)
 
     
 (defn jm_toString_0 [this]

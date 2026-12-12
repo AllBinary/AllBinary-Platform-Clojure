@@ -64,6 +64,7 @@
             (vreset! l_frame (JR/invoke @l_rotationAnimationInterface :jm_getFrame_0))))
         (vreset! l_points (JR/invoke (JR/fget this :vectorExplosionGenerator) :jm_getInstance_3 (JR/aget* (JR/fget this :framePoints) @l_frame) 6 (JR/fget (JR/fget this :vectorExplosionGenerator) :ROTATION)))
         (JR/invoke (JR/fget this :vectorAnimationFactoryInterface) :jm_getInstance_2 @l_points (JR/fget this :basicColor))))
+(JR/signature 'IndependentVectorExplosionRotationAnimationFactory :jm_getInstanceAnimation_1 "Lorg/allbinary/animation/Animation;" 'jm_getInstanceAnimation_1)
 
 
 

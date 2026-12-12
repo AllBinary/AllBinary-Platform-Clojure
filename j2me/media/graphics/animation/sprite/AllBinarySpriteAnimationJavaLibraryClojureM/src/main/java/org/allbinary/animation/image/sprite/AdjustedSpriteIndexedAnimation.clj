@@ -48,18 +48,21 @@
         (JR/invoke this :jm_setFrame_1 @l_frame)
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 (unchecked-int (unchecked-add @l_x (JR/fget this :dx))) (unchecked-int (unchecked-add @l_y (JR/fget this :dy))))
         (JR/invoke-super 'SpriteIndexedAnimation this :jm_paint_1 @l_graphics)))
+(JR/signature 'AdjustedSpriteIndexedAnimation :jm_paintFrame_4 "Ljavax/microedition/lcdui/Graphics;III" 'jm_paintFrame_4)
 
     
 (defn jm_paintXY_3 [this p_g p_x p_y]
   (let [ l_g (volatile! p_g) l_x (volatile! p_x) l_y (volatile! p_y)]
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 (unchecked-int (unchecked-add @l_x (JR/fget this :dx))) (unchecked-int (unchecked-add @l_y (JR/fget this :dy))))
         (JR/invoke-super 'SpriteIndexedAnimation this :jm_paint_1 @l_g)))
+(JR/signature 'AdjustedSpriteIndexedAnimation :jm_paintXY_3 "Ljavax/microedition/lcdui/Graphics;II" 'jm_paintXY_3)
 
     
 (defn jm_paint_1 [this p_g]
   (let [ l_g (volatile! p_g)]
         (JR/invoke (JR/fget this :sprite) :jm_setPosition_2 (JR/fget this :dx) (JR/fget this :dy))
         (JR/invoke-super 'SpriteIndexedAnimation this :jm_paint_1 @l_g)))
+(JR/signature 'AdjustedSpriteIndexedAnimation :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
 
 

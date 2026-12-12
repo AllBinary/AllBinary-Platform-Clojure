@@ -79,8 +79,9 @@
             (vreset! l_aChar (JR/char-at @l_string @l_index))
             (if (JR/invoke @l_openGLFeatureUtil :jm_isAnyThreed_0)
                 (do
-                (JR/aset* @l_offsetXArray @l_index (JR/div (JR/invoke @l_font :jm_charWidth_1 @l_aChar) 2))))))
+                (JR/aset* @l_offsetXArray @l_index (JR/idiv (JR/invoke @l_font :jm_charWidth_1 @l_aChar) 2))))))
         (JR/fset this :offsetXArray @l_offsetXArray)))
+(JR/signature 'DrawVerticalStringUtil :jm_updateMeasurement_2 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;" 'jm_updateMeasurement_2)
 
     
 (defn jm_paintVerticle_5 [this p_graphics p_string p_x p_y p_anchor]
@@ -91,6 +92,7 @@
             (JR/jfor false false (>= @l_index 0) (do (JR/vinc l_index -1 :int false))
             (vreset! l_aChar (JR/char-at @l_string @l_index))
             (JR/invoke @l_graphics :jm_drawChar_4 @l_aChar (unchecked-int (unchecked-add @l_x (JR/aget* (JR/fget this :offsetXArray) @l_index))) (unchecked-int (unchecked-add (unchecked-int (unchecked-add @l_y (unchecked-int (unchecked-multiply (JR/fget this :charHeight) @l_index)))) (JR/fget this :offsetY))) @l_anchor)))))
+(JR/signature 'DrawVerticalStringUtil :jm_paintVerticle_5 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;III" 'jm_paintVerticle_5)
 
     
 (defn jm_drawCenterString_6 [this p_graphics p_string p_offset p_length p_x p_y]
@@ -101,6 +103,7 @@
             (catch Throwable jt (let [je (JR/caught jt)] (cond
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (JR/scall 'PreLogUtil :jm_put_3 (JR/to-string-of (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Exception: stringLength: ") :jm_appendint_1 (JR/slength @l_string)) :jm_append_1 " offset: ") :jm_appendint_1 @l_offset) :jm_append_1 " currentLength: ") :jm_appendint_1 @l_length)) this "drawCenterString")) :else (throw jt)))))))
+(JR/signature 'DrawVerticalStringUtil :jm_drawCenterString_6 "Ljavax/microedition/lcdui/Graphics;Ljava/lang/String;IIII" 'jm_drawCenterString_6)
 
     
 (defn jm_drawCenterStrings_5 [this p_graphics p_stringArray p_maxWidth p_x p_y]
@@ -135,6 +138,7 @@
                     (vreset! l_offset (unchecked-int (unchecked-add @l_offset @l_currentLength)))
                     (vreset! l_currentLength @l_linePortion))
                 (JR/vinc l_extraLines -1 :int false)))))))
+(JR/signature 'DrawVerticalStringUtil :jm_drawCenterStrings_5 "Ljavax/microedition/lcdui/Graphics;[Ljava/lang/String;III" 'jm_drawCenterStrings_5)
 
 
 

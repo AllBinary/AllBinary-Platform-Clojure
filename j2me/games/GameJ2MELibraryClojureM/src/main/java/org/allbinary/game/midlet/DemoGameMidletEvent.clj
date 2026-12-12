@@ -44,11 +44,13 @@
 (defn jm_init_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         (JR/invoke this :jm_setSource_1 @l_anyType)))
+(JR/signature 'DemoGameMidletEvent :jm_init_1 "Ljava/lang/Object;" 'jm_init_1)
 
     
 (defn jm_setDemoGameMidletState_1 [this p_demoGameMidletState]
   (let [ l_demoGameMidletState (volatile! p_demoGameMidletState)]
         (JR/fset this :demoGameMidletState @l_demoGameMidletState)))
+(JR/signature 'DemoGameMidletEvent :jm_setDemoGameMidletState_1 "Lorg/allbinary/game/midlet/DemoGameMidletState;" 'jm_setDemoGameMidletState_1)
 
     
 (defn jm_getDemoGameMidletState_0 [this]

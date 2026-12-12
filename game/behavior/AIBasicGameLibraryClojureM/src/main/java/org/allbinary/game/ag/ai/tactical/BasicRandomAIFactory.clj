@@ -42,9 +42,10 @@
         (vreset! l_visitor (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'BasicAI "AI_VISITOR")))
         (if (nil? @l_visitor)
             (do
-            (JR/jthrow (new java.lang.Exception "No Visitor Provided"))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception "No Visitor Provided"))))
         (vreset! l_inputProbability (JR/invoke @l_hashtable :jm_get_1 (JR/sget 'InputProbability "INPUT_PROBABILITY")))
         (BasicRandomAI/jnew_4 @l_ownerLayerInterface @l_gameInput @l_inputProbability @l_visitor)))
+(JR/signature 'BasicRandomAIFactory :jm_getInstance_3 "Lorg/allbinary/util/ABHashtable;Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/game/input/GameInput;" 'jm_getInstance_3)
 
 
 

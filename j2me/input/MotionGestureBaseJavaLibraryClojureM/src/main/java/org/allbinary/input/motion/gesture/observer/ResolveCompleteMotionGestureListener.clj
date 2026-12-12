@@ -57,6 +57,7 @@
                 (vreset! l_completeMotionGestureInputEvent (JR/invoke @l_association :jm_getCommandAction_0))
                 (JR/invoke (JR/scall 'CompleteMotionGestureInputEventHandler :jm_getInstance_0) :jm_fireEvent_1 @l_completeMotionGestureInputEvent)
                 (JR/jbreak)))))))
+(JR/signature 'ResolveCompleteMotionGestureListener :jm_onMotionGestureCompleted_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_onMotionGestureCompleted_1)
 
 
 

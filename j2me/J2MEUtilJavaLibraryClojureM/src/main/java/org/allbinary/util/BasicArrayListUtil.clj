@@ -56,11 +56,13 @@
   (let [ l_list (volatile! p_list) l_i_random (volatile! nil)]
         (vreset! l_i_random (JR/invoke this :jm_getRandomIndex_1 @l_list))
         (JR/aget* (JR/fget @l_list :objectArray) @l_i_random)))
+(JR/signature 'BasicArrayListUtil :jm_getRandom_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_getRandom_1)
 
     
 (defn jm_getRandomIndex_1 [this p_list]
   (let [ l_list (volatile! p_list)]
         (JR/invoke (JR/fget this :myRandomFactory) :jm_getAbsoluteNextInt_1 (JR/invoke @l_list :jm_size_0))))
+(JR/signature 'BasicArrayListUtil :jm_getRandomIndex_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_getRandomIndex_1)
 
     
 (defn jm_reverse_1 [this p_list]
@@ -75,6 +77,7 @@
             (vreset! l_temp (JR/invoke @l_list :jm_removeAt_1 @l_index))
             (JR/invoke @l_list :jm_addAt_2 @l_index (JR/invoke @l_list :jm_removeAt_1 @l_secondSwapIndex))
             (JR/invoke @l_list :jm_addAt_2 (unchecked-int (unchecked-add @l_secondSwapIndex 1)) @l_temp)))))
+(JR/signature 'BasicArrayListUtil :jm_reverse_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_reverse_1)
 
     
 (defn jm_log_1 [this p_list]
@@ -90,6 +93,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 @l_S_LABEL)
             (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/invoke @l_usedList :jm_size_0))))
         (JR/to-string-of @l_stringBuffer)))
+(JR/signature 'BasicArrayListUtil :jm_log_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_log_1)
 
     
 (defn jm_getImmutableInstance_0 [this]

@@ -53,6 +53,7 @@
   (let [ l_eventObject (volatile! p_eventObject) l_eventListenerInterface (volatile! p_eventListenerInterface) l_trackingEventListenerInterface (volatile! nil)]
         (vreset! l_trackingEventListenerInterface @l_eventListenerInterface)
         (JR/invoke @l_trackingEventListenerInterface :jm_onMovement_1 @l_eventObject)))
+(JR/signature 'TrackingEventHandler :jm_process_2 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;Lorg/allbinary/logic/util/event/EventListenerInterface;" 'jm_process_2)
 
 
 

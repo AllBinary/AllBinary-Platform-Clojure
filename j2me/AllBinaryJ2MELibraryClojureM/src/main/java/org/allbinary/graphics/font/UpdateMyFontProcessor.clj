@@ -44,6 +44,7 @@
 (defn jm_process_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke (JR/fget this :updateMeasurementProcessor) :jm_updateMeasurement_1 @l_graphics)))
+(JR/signature 'UpdateMyFontProcessor :jm_process_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_process_1)
 
 
 

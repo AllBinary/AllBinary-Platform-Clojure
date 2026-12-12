@@ -68,6 +68,7 @@
                 (do
                 (JR/jreturn (JR/invoke (JR/aget* (JR/fget this :RESOURCE_LOADING_LEVEL_ARRAY) @l_index) :jm_getName_0))))))
         (JR/s @l_level))))
+(JR/signature 'ResourceLoadingLevelFactory :jm_getLevelString_1 "I" 'jm_getLevelString_1)
 
 
 

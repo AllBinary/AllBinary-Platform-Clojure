@@ -99,6 +99,7 @@
                 (JR/instance-of je java.lang.Exception) (do (vreset! l_e je)
             (vreset! l_commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
             (JR/invoke (JR/fget this :logUtil) :jm_put_4 "Unable to process analog input" this (JR/fget @l_commonStrings :PROCESS) @l_e)) :else (throw jt)))))))
+(JR/signature 'DirectionalAnalogLocationInputProcessor :jm_process_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/analog/AnalogLocationInput;" 'jm_process_2)
 
     
 (defn jm_getSourceId_0 [this]

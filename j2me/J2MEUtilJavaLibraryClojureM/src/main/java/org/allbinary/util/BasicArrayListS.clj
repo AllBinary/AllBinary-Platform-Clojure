@@ -35,7 +35,7 @@
         (BasicArrayList/jinit_1 this (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT_ARRAY)) (jinitfields this)
         (if (< @l_size 0)
             (do
-            (JR/jthrow (new java.lang.IllegalArgumentException (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Init Size Exception: ") :jm_appendint_1 @l_size))))))
+            (JR/jthrow (JR/jvm-new java.lang.IllegalArgumentException (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 "Init Size Exception: ") :jm_appendint_1 @l_size))))))
         (JR/fset this :objectArray (JR/anew "Object" 1 @l_size)))
   this)
 

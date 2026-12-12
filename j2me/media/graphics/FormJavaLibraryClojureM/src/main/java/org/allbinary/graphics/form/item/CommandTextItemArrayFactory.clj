@@ -72,6 +72,7 @@
             (JR/jfor false false (< @l_index @l_size2) (do (JR/vinc l_index 1 :int false))
             (JR/aset* @l_textItemArray @l_index (JR/aget* (JR/fget (JR/fget this :list) :objectArray) @l_index))))
         @l_textItemArray))
+(JR/signature 'CommandTextItemArrayFactory :jm_getInstance_3 "Ljava/lang/Object;Lorg/allbinary/graphics/color/BasicColor;Lorg/allbinary/graphics/color/BasicColor;" 'jm_getInstance_3)
 
 
 

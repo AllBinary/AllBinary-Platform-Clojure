@@ -35,11 +35,13 @@
 (defn jm_updateGL_1 [this p_gl]
   (let [ l_gl (volatile! p_gl)]
         nil))
+(JR/signature 'OpenGLESGraphics :jm_updateGL_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_updateGL_1)
 
     
 (defn jm_set_1 [this p_gl]
   (let [ l_gl (volatile! p_gl)]
         nil))
+(JR/signature 'OpenGLESGraphics :jm_set_1 "Ljavax/microedition/khronos/opengles/GL;" 'jm_set_1)
 
     
 (defn jm_init_0 [this]
@@ -69,7 +71,8 @@
     
 (defn jm_setFontDebug_2 [this p_font p_fontDebug]
   (let [ l_font (volatile! p_font) l_fontDebug (volatile! p_fontDebug)]
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
+(JR/signature 'OpenGLESGraphics :jm_setFontDebug_2 "Ljavax/microedition/lcdui/Font;Lorg/allbinary/graphics/font/FontDebugBase;" 'jm_setFontDebug_2)
 
 
 

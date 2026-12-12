@@ -51,6 +51,7 @@
             (do
             (JR/invoke-super 'BasicAI this :jm_processKeyAI_1 (JR/sget 'Canvas "KEY_NUM1"))
             (JR/fset this :isEven true)))))
+(JR/signature 'SpinnerAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 
 

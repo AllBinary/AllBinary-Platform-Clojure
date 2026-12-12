@@ -40,11 +40,13 @@
 (defn jm_process_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         nil))
+(JR/signature 'SingleSensorGameUpdateProcessor :jm_process_1 "Ljava/lang/Object;" 'jm_process_1)
 
     
 (defn jm_sendNotifications_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         nil))
+(JR/signature 'SingleSensorGameUpdateProcessor :jm_sendNotifications_1 "Ljava/lang/Object;" 'jm_sendNotifications_1)
 
 
 

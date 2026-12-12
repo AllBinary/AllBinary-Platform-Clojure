@@ -61,6 +61,7 @@
         (if (< @l_y 0)
             (do
             (JR/invoke @l_ownerLayerInterface :jm_setPosition_3 @l_x (unchecked-int (unchecked-subtract (JR/invoke @l_displayInfo :jm_getLastHeight_0) @l_height)) (JR/invoke @l_ownerLayerInterface :jm_getZP_0))))))
+(JR/signature 'ScrollOverImmediateAI :jm_processAI_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_processAI_1)
 
 
 

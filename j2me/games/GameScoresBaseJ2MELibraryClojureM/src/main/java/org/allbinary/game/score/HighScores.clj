@@ -52,6 +52,7 @@
 (defn jm_setList_1 [this p_orderedHighScoresList]
   (let [ l_orderedHighScoresList (volatile! p_orderedHighScoresList)]
         (JR/fset this :orderedHighScoresList @l_orderedHighScoresList)))
+(JR/signature 'HighScores :jm_setList_1 "Lorg/allbinary/util/BasicArrayList;" 'jm_setList_1)
 
     
 (defn jm_getList_0 [this]
@@ -72,6 +73,7 @@
 (defn jm_addHighScore_1 [this p_newHighScore]
   (let [ l_newHighScore (volatile! p_newHighScore)]
         (JR/invoke (JR/fget this :orderedHighScoresList) :jm_add_1 @l_newHighScore)))
+(JR/signature 'HighScores :jm_addHighScore_1 "Lorg/allbinary/game/score/HighScore;" 'jm_addHighScore_1)
 
     
 (defn jm_getHeading_0 [this]
@@ -92,6 +94,7 @@
 (defn jm_isBestScore_1 [this p_newHighScore]
   (let [ l_newHighScore (volatile! p_newHighScore)]
         false))
+(JR/signature 'HighScores :jm_isBestScore_1 "Lorg/allbinary/game/score/HighScore;" 'jm_isBestScore_1)
 
     
 (defn jm_toString_0 [this]

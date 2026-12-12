@@ -66,6 +66,7 @@
             (JR/fset this :popupMenuRectangle (Rectangle/jnew_3 (JR/invoke @l_pointFactory :jm_createXY_2 0 25) @l_width (unchecked-int (unchecked-add (unchecked-int (unchecked-multiply (JR/invoke @l_font :jm_getHeight_0) 4)) 2)))))
             (do
             (JR/fset this :popupMenuRectangle (Rectangle/jnew_3 (JR/invoke @l_pointFactory :jm_createXY_2 0 (unchecked-int (unchecked-subtract (JR/invoke @l_displayInfo :jm_getLastHalfHeight_0) 70))) @l_width (unchecked-int (unchecked-multiply (JR/invoke @l_font :jm_getHeight_0) 5))))))))
+(JR/signature 'MyFormUtil :jm_updateMeasurement_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_updateMeasurement_1)
 
     
 (defn jm_getPopupMenuRectangle_0 [this]

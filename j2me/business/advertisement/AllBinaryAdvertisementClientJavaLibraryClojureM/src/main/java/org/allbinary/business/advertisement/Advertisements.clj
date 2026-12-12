@@ -48,6 +48,7 @@
         (if (not (JR/invoke (JR/fget this :pageList) :jm_contains_1 @l_advertisementProcessorInterface))
             (do
             (JR/invoke (JR/fget this :pageList) :jm_add_1 @l_advertisementProcessorInterface)))))
+(JR/signature 'Advertisements :jm_addPage_1 "Lorg/allbinary/business/advertisement/AdvertisementProcessorInterface;" 'jm_addPage_1)
 
     
 (defn jm_startRandomPage_0 [this]
@@ -85,6 +86,7 @@
         (if (not (JR/invoke (JR/fget this :bannerList) :jm_contains_1 @l_advertisementProcessorInterface))
             (do
             (JR/invoke (JR/fget this :bannerList) :jm_add_1 @l_advertisementProcessorInterface)))))
+(JR/signature 'Advertisements :jm_addBanner_1 "Lorg/allbinary/business/advertisement/AdvertisementProcessorInterface;" 'jm_addBanner_1)
 
     
 (defn jm_startAll_0 [this]
@@ -107,6 +109,7 @@
   (let [ l_index (volatile! p_index) l_advertisementProcessorInterface (volatile! nil)]
         (vreset! l_advertisementProcessorInterface (JR/aget* (JR/fget (JR/fget this :bannerList) :objectArray) @l_index))
         @l_advertisementProcessorInterface))
+(JR/signature 'Advertisements :jm_getBanner_1 "I" 'jm_getBanner_1)
 
     
 (defn jm_stopAll_0 [this]

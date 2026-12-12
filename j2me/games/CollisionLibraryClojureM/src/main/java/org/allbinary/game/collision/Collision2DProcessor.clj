@@ -32,6 +32,7 @@
             false)
             (do
             true))))
+(JR/signature 'Collision2DProcessor :jm_isCollision_2 "Lorg/allbinary/layer/AllBinaryLayer;Lorg/allbinary/layer/AllBinaryLayer;" 'jm_isCollision_2)
 
 
 

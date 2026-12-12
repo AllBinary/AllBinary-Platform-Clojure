@@ -69,6 +69,7 @@
             (JR/invoke this :jm_setHealth_1 (JR/invoke this :jm_getMaxHealth_0)))
             (do
             (JR/invoke this :jm_setHealth_1 @l_newHealth)))))
+(JR/signature 'Health :jm_heal_1 "I" 'jm_heal_1)
 
     
 (defn jm_healMax_0 [this]
@@ -98,6 +99,7 @@
             (JR/jreturn)))
         (vreset! l_health (unchecked-int (unchecked-subtract (JR/invoke this :jm_getHealth_0) @l_ahealth)))
         (JR/invoke this :jm_setHealth_1 @l_health))))
+(JR/signature 'Health :jm_damage_1 "I" 'jm_damage_1)
 
     
 (defn jm_isAlive_0 [this]
@@ -117,6 +119,7 @@
 (defn jm_setMaxHealth_1 [this p_maxHealth]
   (let [ l_maxHealth (volatile! p_maxHealth)]
         (JR/fset this :maxHealth @l_maxHealth)))
+(JR/signature 'Health :jm_setMaxHealth_1 "I" 'jm_setMaxHealth_1)
 
     
 (defn jm_setHealth_1 [this p_health]
@@ -132,6 +135,7 @@
         (if (some? (JR/fget this :healthListenerInterface))
             (do
             (JR/invoke (JR/fget this :healthListenerInterface) :jm_onHealthChange_0)))))
+(JR/signature 'Health :jm_setHealth_1 "I" 'jm_setHealth_1)
 
     
 (defn jm_getHealth_0 [this]
@@ -142,6 +146,7 @@
 (defn jm_addListener_1 [this p_healthGraphic]
   (let [ l_healthGraphic (volatile! p_healthGraphic)]
         (JR/fset this :healthListenerInterface @l_healthGraphic)))
+(JR/signature 'Health :jm_addListener_1 "Lorg/allbinary/game/health/HealthListenerInterface;" 'jm_addListener_1)
 
     
 (defn jm_toString_0 [this]

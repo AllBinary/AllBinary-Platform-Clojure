@@ -48,6 +48,7 @@
 (defn jm_onEvent_1 [this p_eventObject]
   (let [ l_eventObject (volatile! p_eventObject)]
         (JR/scall 'ForcedLogUtil :jm_log_2 (JR/fget (JR/scall 'CommonStrings :jm_getInstance_0) :NOT_IMPLEMENTED) this)))
+(JR/signature 'BaseChangedGameFeatureListener :jm_onEvent_1 "Lorg/allbinary/logic/util/event/AllBinaryEventObject;" 'jm_onEvent_1)
 
     
 (defn jm_onGameFeatureChange_1 [this p_gameFeatureEvent]
@@ -55,16 +56,19 @@
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/fget this :gameFeatureUtil) :GAME_FEATURE_CHANGED)) :jm_append_1 (JR/invoke @l_gameFeatureEvent :jm_getWhatChanged_0))) this (JR/fget (JR/fget this :gameFeatureUtil) :ON_GAME_FEATURE_CHANGE))
         (JR/invoke (JR/fget this :list) :jm_add_1 (JR/invoke @l_gameFeatureEvent :jm_getGameOption_0))
         (JR/invoke this :jm_setChanged_1 true)))
+(JR/signature 'BaseChangedGameFeatureListener :jm_onGameFeatureChange_1 "Lorg/allbinary/game/configuration/event/GameFeatureEvent;" 'jm_onGameFeatureChange_1)
 
     
 (defn jm_add_1 [this p_gameFeature]
   (let [ l_gameFeature (volatile! p_gameFeature)]
         (JR/invoke (JR/fget this :list) :jm_add_1 @l_gameFeature)))
+(JR/signature 'BaseChangedGameFeatureListener :jm_add_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_add_1)
 
     
 (defn jm_remove_1 [this p_gameFeature]
   (let [ l_gameFeature (volatile! p_gameFeature)]
         (JR/invoke (JR/fget this :list) :jm_remove_1 @l_gameFeature)))
+(JR/signature 'BaseChangedGameFeatureListener :jm_remove_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_remove_1)
 
     
 (defn jm_setChanged_1 [this p_initialized]
@@ -73,6 +77,7 @@
         (if (not (JR/invoke this :jm_isChanged_0))
             (do
             (JR/invoke (JR/fget this :list) :jm_clear_0)))))
+(JR/signature 'BaseChangedGameFeatureListener :jm_setChanged_1 "Z" 'jm_setChanged_1)
 
     
 (defn jm_isChangedFeature_1 [this p_gameFeature]
@@ -87,6 +92,7 @@
         (JR/invoke @l_stringBuffer :jm_appendboolean_1 @l_isChanged)
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this "isChanged")
         @l_isChanged))
+(JR/signature 'BaseChangedGameFeatureListener :jm_isChangedFeature_1 "Lorg/allbinary/game/configuration/feature/Feature;" 'jm_isChangedFeature_1)
 
     
 (defn jm_isChanged_0 [this]

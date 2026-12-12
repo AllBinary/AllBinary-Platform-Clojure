@@ -37,7 +37,7 @@
         (AllBinaryEventObject/jinit_1 this @l_allBinaryLayerInterface) (jinitfields this)
         (if (not (JR/eq @l_allBinaryLayerInterface (JR/scall 'TrackingEventHandler :jm_getInstance_0)))
             (do
-            (JR/invoke this :jm_setLayerInterface_1 @l_allBinaryLayerInterface))))
+            (TrackingEvent/jm_setLayerInterface_1 this @l_allBinaryLayerInterface))))
   this)
 
 (defn jnew_1 [p_allBinaryLayerInterface ]
@@ -47,6 +47,7 @@
 (defn jm_init_1 [this p_anyType]
   (let [ l_anyType (volatile! p_anyType)]
         (JR/invoke this :jm_setSource_1 @l_anyType)))
+(JR/signature 'TrackingEvent :jm_init_1 "Ljava/lang/Object;" 'jm_init_1)
 
     
 (defn jm_getLayerInterface_0 [this]
@@ -57,11 +58,13 @@
 (defn jm_setLayerInterface_1 [this p_layerInterface]
   (let [ l_layerInterface (volatile! p_layerInterface)]
         (JR/fset this :layerInterface @l_layerInterface)))
+(JR/signature 'TrackingEvent :jm_setLayerInterface_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_setLayerInterface_1)
 
     
 (defn jm_setLayerInterfaceForCircularStaticPool_1 [this p_layerInterface]
   (let [ l_layerInterface (volatile! p_layerInterface)]
         (JR/fset this :layerInterface @l_layerInterface)))
+(JR/signature 'TrackingEvent :jm_setLayerInterfaceForCircularStaticPool_1 "Lorg/allbinary/layer/AllBinaryLayer;" 'jm_setLayerInterfaceForCircularStaticPool_1)
 
     
 (defn jm_toString_0 [this]

@@ -96,6 +96,7 @@
             (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPRITE_FULL))
             (JR/invoke @l_stringBuffer :jm_appendboolean_1 (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_graphicsFeatureFactory :SPRITE_FULL_GRAPHICS)))
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of @l_stringBuffer) this (JR/fget (JR/fget this :commonStrings) :INIT))))))
+(JR/signature 'FeaturedResourceFactory :jm_init_1 "I" 'jm_init_1)
 
     
 (defn jm_clear_0 [this]
@@ -107,6 +108,7 @@
   (let [ l_featureInterface (volatile! p_featureInterface)]
         (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/fget (JR/scall 'CommonLabels :jm_getInstance_0) :START_LABEL)) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_featureInterface))) this (JR/fget (JR/fget this :commonStrings) :ADD))
         (JR/invoke (JR/fget this :list) :jm_add_1 @l_featureInterface)))
+(JR/signature 'FeaturedResourceFactory :jm_add_1 "Lorg/allbinary/game/configuration/feature/GameFeatureControlledInterface;" 'jm_add_1)
 
     
 (defn jm_getList_0 [this]

@@ -56,11 +56,13 @@
 (defn jm_setName_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :name @l_value)))
+(JR/signature 'LogConfigType :jm_setName_1 "Ljava/lang/String;" 'jm_setName_1)
 
     
 (defn jm_setDescription_1 [this p_value]
   (let [ l_value (volatile! p_value)]
         (JR/fset this :description @l_value)))
+(JR/signature 'LogConfigType :jm_setDescription_1 "Ljava/lang/String;" 'jm_setDescription_1)
 
 
 

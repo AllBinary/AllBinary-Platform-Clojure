@@ -59,6 +59,7 @@
 (defn jm_setX_1 [this p_x]
   (let [ l_x (volatile! p_x)]
         (JR/fset this :cx @l_x)))
+(JR/signature 'CustomGPoint :jm_setX_1 "I" 'jm_setX_1)
 
     
 (defn jm_getX_0 [this]
@@ -69,6 +70,7 @@
 (defn jm_setY_1 [this p_y]
   (let [ l_y (volatile! p_y)]
         (JR/fset this :cy @l_y)))
+(JR/signature 'CustomGPoint :jm_setY_1 "I" 'jm_setY_1)
 
     
 (defn jm_getY_0 [this]
@@ -79,6 +81,7 @@
 (defn jm_setZ_1 [this p_z]
   (let [ l_z (volatile! p_z)]
         (JR/fset this :cz @l_z)))
+(JR/signature 'CustomGPoint :jm_setZ_1 "I" 'jm_setZ_1)
 
     
 (defn jm_getZ_0 [this]

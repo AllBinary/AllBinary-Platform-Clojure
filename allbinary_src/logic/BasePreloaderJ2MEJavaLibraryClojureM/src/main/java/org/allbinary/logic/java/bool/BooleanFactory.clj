@@ -65,6 +65,7 @@
             (JR/fget this :TRUE_STRING))
             (do
             (JR/fget this :FALSE_STRING)))))
+(JR/signature 'BooleanFactory :jm_toStringb_1 "Z" 'jm_toStringb_1)
 
 
 

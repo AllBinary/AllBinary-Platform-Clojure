@@ -87,26 +87,30 @@
         (JR/fset this :initX @l_x)
         (JR/fset this :initY @l_y)
         (JR/fset this :initZ @l_z)))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_initPositionXYZ_3 "III" 'jm_initPositionXYZ_3)
 
     
 (defn jm_paint_1 [this p_graphics]
   (let [ l_graphics (volatile! p_graphics)]
         (JR/invoke-super 'CollidableCompositeLayer this :jm_paint_1 @l_graphics)))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_paint_1 "Ljavax/microedition/lcdui/Graphics;" 'jm_paint_1)
 
     
 (defn jm_damage_2 [this p_damage p_damageType]
   (let [ l_damage (volatile! p_damage) l_damageType (volatile! p_damageType)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_damage_2 "II" 'jm_damage_2)
 
     
 (defn jm_getDamage_1 [this p_damageType]
   (let [ l_damageType (volatile! p_damageType)]
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_getDamage_1 "I" 'jm_getDamage_1)
 
     
 (defn jm_isDestroyed_0 [this]
   (let []
-        (JR/jthrow (new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
+        (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget (JR/fget this :commonStrings) :NOT_IMPLEMENTED)))))
 
     
 (defn jm_getGroupInterface_0 [this]
@@ -117,6 +121,7 @@
 (defn jm_setGroupInterface_1 [this p_teamInterface]
   (let [ l_teamInterface (volatile! p_teamInterface)]
         (JR/fset this :groupInterface @l_teamInterface)))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_setGroupInterface_1 "[Lorg/allbinary/game/identification/Group;" 'jm_setGroupInterface_1)
 
     
 (defn jm_setAllBinaryGameLayerManager_1 [this p_allBinaryGameLayerManager]
@@ -124,7 +129,8 @@
         (JR/fset this :allBinaryGameLayerManagerP @l_allBinaryGameLayerManager)
         (if (nil? (JR/fget this :allBinaryGameLayerManagerP))
             (do
-            (JR/jthrow (new java.lang.RuntimeException))))))
+            (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_setAllBinaryGameLayerManager_1 "Lorg/allbinary/game/layer/AllBinaryGameLayerManager;" 'jm_setAllBinaryGameLayerManager_1)
 
     
 (defn jm_isReadyForExplosion_0 [this]
@@ -135,6 +141,7 @@
 (defn jm_setReadyForExplosion_1 [this p_isReadyForExplosion]
   (let [ l_isReadyForExplosion (volatile! p_isReadyForExplosion)]
         (JR/fset this :readyForExplosion @l_isReadyForExplosion)))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_setReadyForExplosion_1 "Z" 'jm_setReadyForExplosion_1)
 
     
 (defn jm_getInitWidth_0 [this]
@@ -190,66 +197,79 @@
 (defn jm_fire_2 [this p_layerManager p_gameKeyEvent]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_fire_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_fire_2)
 
     
 (defn jm_special1_2 [this p_layerManager p_gameKeyEvent]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_special1_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special1_2)
 
     
 (defn jm_special2_2 [this p_layerManager p_gameKeyEvent]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_special2_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special2_2)
 
     
 (defn jm_special3_2 [this p_layerManager p_gameKeyEvent]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_special3_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special3_2)
 
     
 (defn jm_special4_2 [this p_layerManager p_gameKeyEvent]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_special4_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special4_2)
 
     
 (defn jm_special5_2 [this p_layerManager p_gameKeyEvent]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_special5_2 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;" 'jm_special5_2)
 
     
 (defn jm_upAnalog_1 [this p_yAnalogValue]
   (let [ l_yAnalogValue (volatile! p_yAnalogValue)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_upAnalog_1 "I" 'jm_upAnalog_1)
 
     
 (defn jm_downAnalog_1 [this p_yAnalogValue]
   (let [ l_yAnalogValue (volatile! p_yAnalogValue)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_downAnalog_1 "I" 'jm_downAnalog_1)
 
     
 (defn jm_rightAnalog_1 [this p_xAnalogValue]
   (let [ l_xAnalogValue (volatile! p_xAnalogValue)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_rightAnalog_1 "I" 'jm_rightAnalog_1)
 
     
 (defn jm_leftAnalog_1 [this p_xAnalogValue]
   (let [ l_xAnalogValue (volatile! p_xAnalogValue)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_leftAnalog_1 "I" 'jm_leftAnalog_1)
 
     
 (defn jm_rightTrigger_3 [this p_layerManager p_gameKeyEvent p_xAnalogValue]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent) l_xAnalogValue (volatile! p_xAnalogValue)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_rightTrigger_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;I" 'jm_rightTrigger_3)
 
     
 (defn jm_leftTrigger_3 [this p_layerManager p_gameKeyEvent p_xAnalogValue]
   (let [ l_layerManager (volatile! p_layerManager) l_gameKeyEvent (volatile! p_gameKeyEvent) l_xAnalogValue (volatile! p_xAnalogValue)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_leftTrigger_3 "Lorg/allbinary/layer/AllBinaryLayerManager;Lorg/allbinary/game/input/event/GameKeyEvent;I" 'jm_leftTrigger_3)
 
     
 (defn jm_onDestroyed_1 [this p_destroyedEvent]
   (let [ l_destroyedEvent (volatile! p_destroyedEvent)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_onDestroyed_1 "Lorg/allbinary/game/combat/destroy/event/DestroyedEvent;" 'jm_onDestroyed_1)
 
     
 (defn jm_getPickupBehavior_0 [this]
@@ -260,16 +280,19 @@
 (defn jm_setPickupBehavior_1 [this p_pickupBehavior]
   (let [ l_pickupBehavior (volatile! p_pickupBehavior)]
         (JR/fset this :pickupBehavior @l_pickupBehavior)))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_setPickupBehavior_1 "Lorg/allbinary/game/layer/pickup/PickupBehavior;" 'jm_setPickupBehavior_1)
 
     
 (defn jm_addPart_1 [this p_pickedUpLayerInterfaceFactoryInterface]
   (let [ l_pickedUpLayerInterfaceFactoryInterface (volatile! p_pickedUpLayerInterfaceFactoryInterface)]
         nil))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_addPart_1 "Lorg/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface;" 'jm_addPart_1)
 
     
 (defn jm_setPartInterfaceArray_1 [this p_partInterfaceArray]
   (let [ l_partInterfaceArray (volatile! p_partInterfaceArray)]
         (JR/fset this :partInterfaceArrayP @l_partInterfaceArray)))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_setPartInterfaceArray_1 "[Lorg/allbinary/game/part/PartInterface;" 'jm_setPartInterfaceArray_1)
 
     
 (defn jm_getPartInterfaceArray_0 [this]
@@ -306,6 +329,7 @@
         (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget this :initX))
         (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget @l_positionStrings :Z_LABEL))
         (JR/invoke @l_stringBuffer :jm_appendint_1 (JR/fget this :initZ))))
+(JR/signature 'CollidableDestroyableDamageableLayer :jm_toStringAppend_1 "Lorg/allbinary/logic/string/StringMaker;" 'jm_toStringAppend_1)
 
     
 (defn jm_toString_0 [this]

@@ -85,7 +85,7 @@
     
 (defn jm_runAPriorityTask_0 [this]
   (let []
-        (JR/jthrow (new java.lang.RuntimeException))))
+        (JR/jthrow (JR/jvm-new java.lang.RuntimeException))))
 
     
 (defn jm_runTaskWithPriority_1 [this p_task]
@@ -113,6 +113,7 @@
                     (vreset! l_index (JR/invoke (JR/fget this :taskQueue) :jm_indexOf_1 @l_lowerPriorityRunnable))
                     (JR/invoke (JR/fget this :taskQueue) :jm_addAt_2 @l_index @l_task)))
                 (JR/invoke this :jm_notify_0))))))
+(JR/signature 'ThreadPool :jm_runTaskWithPriority_1 "Lorg/allbinary/thread/PriorityRunnable;" 'jm_runTaskWithPriority_1)
 
     
 (defn jm_runTask_1 [this p_task]
@@ -125,6 +126,7 @@
                 (do
                 (JR/invoke (JR/fget this :taskQueue) :jm_add_1 @l_task)
                 (JR/invoke this :jm_notify_0))))))
+(JR/signature 'ThreadPool :jm_runTask_1 "Ljava/lang/Runnable;" 'jm_runTask_1)
 
     
 (defn jm_getTask_0 [this]
@@ -194,11 +196,13 @@
 (defn jm_startTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         nil))
+(JR/signature 'ThreadPool :jm_startTask_1 "Ljava/lang/Runnable;" 'jm_startTask_1)
 
     
 (defn jm_completedTask_1 [this p_task]
   (let [ l_task (volatile! p_task)]
         nil))
+(JR/signature 'ThreadPool :jm_completedTask_1 "Ljava/lang/Runnable;" 'jm_completedTask_1)
 
     
 (defn jm_createName_0 [this]

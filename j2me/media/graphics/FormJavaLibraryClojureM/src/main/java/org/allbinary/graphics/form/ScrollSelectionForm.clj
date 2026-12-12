@@ -131,44 +131,52 @@
             (do
             nil)
             (do
-            (JR/jthrow (new java.lang.Exception (JR/fget @l_formTypeFactory :UNK))))))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget @l_formTypeFactory :UNK))))))))))
+(JR/signature 'ScrollSelectionForm :jm_init_2 "Lorg/allbinary/graphics/Rectangle;Lorg/allbinary/graphics/form/FormType;" 'jm_init_2)
 
     
 (defn jm_paintItemHorizontal_5 [this p_graphics p_index p_item p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_x (volatile! p_x) l_y (volatile! p_y) l_width (volatile! nil)]
         (vreset! l_width (JR/invoke @l_item :jm_getMinimumWidth_0))
         (unchecked-int (unchecked-add (unchecked-int (unchecked-add @l_x @l_width)) (JR/fget this :border)))))
+(JR/signature 'ScrollSelectionForm :jm_paintItemHorizontal_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paintItemHorizontal_5)
 
     
 (defn jm_paintItemVertical_5 [this p_graphics p_index p_item p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_x (volatile! p_x) l_y (volatile! p_y) l_height (volatile! nil)]
         (vreset! l_height (JR/invoke @l_item :jm_getMinimumHeight_0))
         (unchecked-int (unchecked-add (unchecked-int (unchecked-add @l_y @l_height)) (JR/fget this :border)))))
+(JR/signature 'ScrollSelectionForm :jm_paintItemVertical_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paintItemVertical_5)
 
     
 (defn jm_paintItemTempHorizontal_5 [this p_graphics p_index p_item p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_x (volatile! p_x) l_y (volatile! p_y)]
         0))
+(JR/signature 'ScrollSelectionForm :jm_paintItemTempHorizontal_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paintItemTempHorizontal_5)
 
     
 (defn jm_getSelectedIndexForPointHorizontalDx_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (unchecked-int (unchecked-subtract @l_dx (JR/fget this :halfBorder)))))
+(JR/signature 'ScrollSelectionForm :jm_getSelectedIndexForPointHorizontalDx_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getSelectedIndexForPointHorizontalDx_4)
 
     
 (defn jm_getSelectedIndexForPointVerticalDx_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (unchecked-int (unchecked-add @l_dx (JR/invoke this :jm_getDiffX_1 @l_item)))))
+(JR/signature 'ScrollSelectionForm :jm_getSelectedIndexForPointVerticalDx_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getSelectedIndexForPointVerticalDx_4)
 
     
 (defn jm_getSelectedIndexForPointTempHorizontalDx_4 [this p_index p_item p_dx p_dy]
   (let [ l_index (volatile! p_index) l_item (volatile! p_item) l_dx (volatile! p_dx) l_dy (volatile! p_dy)]
         (unchecked-int (unchecked-add @l_dx (JR/invoke this :jm_getDiffX_1 @l_item)))))
+(JR/signature 'ScrollSelectionForm :jm_getSelectedIndexForPointTempHorizontalDx_4 "ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_getSelectedIndexForPointTempHorizontalDx_4)
 
     
 (defn jm_append_1 [this p_item]
   (let [ l_item (volatile! p_item)]
         (JR/invoke-super 'PaintableForm this :jm_append_1 @l_item)))
+(JR/signature 'ScrollSelectionForm :jm_append_1 "Lorg/allbinary/graphics/form/item/ABCustomItem;" 'jm_append_1)
 
     
 (defn jm_getSelectedItem_1 [this p_point]
@@ -179,6 +187,7 @@
             (JR/invoke this :jm_get_1 @l_index))
             (do
             (JR/scall 'ABCustomItem :jm_getNullInstance_0)))))
+(JR/signature 'ScrollSelectionForm :jm_getSelectedItem_1 "Lorg/allbinary/graphics/GPoint;" 'jm_getSelectedItem_1)
 
     
 (defn jm_getItemIndex_1 [this p_item]
@@ -192,6 +201,7 @@
                 (do
                 (JR/jreturn @l_index)))))
         (unchecked-int (unchecked-negate (JR/c2i 1))))))
+(JR/signature 'ScrollSelectionForm :jm_getItemIndex_1 "Lorg/allbinary/graphics/form/item/ABCustomItem;" 'jm_getItemIndex_1)
 
     
 (defn jm_getStartIndex_0 [this]
@@ -250,8 +260,9 @@
                 (do
                 nil)
                 (do
-                (JR/jthrow (new java.lang.Exception (JR/fget @l_formTypeFactory :UNK)))))))))
+                (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget @l_formTypeFactory :UNK)))))))))
         (unchecked-int (unchecked-negate (JR/c2i 1))))))
+(JR/signature 'ScrollSelectionForm :jm_getSelectedIndexForPoint_1 "Lorg/allbinary/graphics/GPoint;" 'jm_getSelectedIndexForPoint_1)
 
     
 (defn jm_processInputKey_1 [this p_gameKeyCode]
@@ -281,7 +292,7 @@
             (do
             nil)
             (do
-            (JR/jthrow (new java.lang.Exception (JR/fget @l_formTypeFactory :UNK)))))))
+            (JR/jthrow (JR/jvm-new java.lang.Exception (JR/fget @l_formTypeFactory :UNK)))))))
         (vreset! l_max (unchecked-int (unchecked-subtract (JR/invoke this :jm_size_0) 1)))
         (if (< @l_index 0)
             (do
@@ -292,6 +303,7 @@
             (do
             (JR/invoke this :jm_setSelectedIndex_1 @l_index))))
         (unchecked-int (unchecked-negate (JR/c2i 1))))))
+(JR/signature 'ScrollSelectionForm :jm_processInputKey_1 "I" 'jm_processInputKey_1)
 
     
 (defn jm_isInForm_1 [this p_point]
@@ -301,6 +313,7 @@
             (JR/invoke (JR/fget this :logUtil) :jm_putF_3 (JR/to-string-of (JR/invoke (JR/invoke (StringMaker/jnew_0) :jm_append_1 (JR/invoke (JR/scall 'StringUtil :jm_getInstance_0) :jm_toString_1 @l_point)) :jm_append_1 (ScrollSelectionForm/jstatic_INSIDE_FORM))) this (ScrollSelectionForm/jstatic_IS_IN_FORM))
             (JR/jreturn true)))
         false)))
+(JR/signature 'ScrollSelectionForm :jm_isInForm_1 "Lorg/allbinary/graphics/GPoint;" 'jm_isInForm_1)
 
     
 (defn jm_paintItem_5 [this p_graphics p_index p_item p_x p_y]
@@ -308,22 +321,25 @@
         (JR/invoke @l_item :jm_paintXY_3 @l_graphics @l_x @l_y)
         (vreset! l_width (JR/invoke @l_item :jm_getMinimumWidth_0))
         (vreset! l_height (JR/invoke @l_item :jm_getMinimumHeight_0))
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/invoke this :jm_getButtonBasicColor_0) :jm_intValue_0))
+        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (ScrollSelectionForm/jm_getButtonBasicColor_0 this) :jm_intValue_0))
         (vreset! l_adjustedBorder 3)
         (JR/invoke @l_graphics :jm_drawRect_4 (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract @l_x (JR/fget this :halfBorder))) @l_adjustedBorder)) (unchecked-int (unchecked-subtract (unchecked-int (unchecked-subtract @l_y (JR/fget this :halfBorder))) @l_adjustedBorder)) (unchecked-int (unchecked-add (unchecked-int (unchecked-add @l_width (JR/fget this :border))) (JR/fget this :adjustedExtraBorder))) (unchecked-int (unchecked-add (unchecked-int (unchecked-add @l_height (JR/fget this :border))) (JR/fget this :adjustedExtraBorder))))
         (JR/invoke (JR/fget this :scrollSelectionFormFormTypeItemIndexPaintable) :jm_paint_5 @l_graphics @l_index @l_item @l_x @l_y)))
+(JR/signature 'ScrollSelectionForm :jm_paintItem_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paintItem_5)
 
     
 (defn jm_paintUnselectedItem_5 [this p_graphics p_index p_item p_x p_y]
   (let [ l_graphics (volatile! p_graphics) l_index (volatile! p_index) l_item (volatile! p_item) l_x (volatile! p_x) l_y (volatile! p_y)]
-        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (JR/invoke this :jm_getButtonBasicColor_0) :jm_intValue_0))
+        (JR/invoke @l_graphics :jm_setColor_1 (JR/invoke (ScrollSelectionForm/jm_getButtonBasicColor_0 this) :jm_intValue_0))
         (JR/invoke @l_item :jm_paintUnselected_3 @l_graphics @l_x @l_y)
         (JR/invoke (JR/fget this :scrollSelectionFormFormTypeItemIndexPaintable) :jm_paint_5 @l_graphics @l_index @l_item @l_x @l_y)))
+(JR/signature 'ScrollSelectionForm :jm_paintUnselectedItem_5 "Ljavax/microedition/lcdui/Graphics;ILorg/allbinary/graphics/form/item/ABCustomItem;II" 'jm_paintUnselectedItem_5)
 
     
 (defn jm_getDiffX_1 [this p_item]
   (let [ l_item (volatile! p_item)]
         0))
+(JR/signature 'ScrollSelectionForm :jm_getDiffX_1 "Lorg/allbinary/graphics/form/item/ABCustomItem;" 'jm_getDiffX_1)
 
     
 (defn jm_getDx_0 [this]
@@ -339,6 +355,7 @@
 (defn jm_setButtonBasicColor_1 [this p_buttonBasicColor]
   (let [ l_buttonBasicColor (volatile! p_buttonBasicColor)]
         (JR/fset this :buttonBasicColor @l_buttonBasicColor)))
+(JR/signature 'ScrollSelectionForm :jm_setButtonBasicColor_1 "Lorg/allbinary/graphics/color/BasicColor;" 'jm_setButtonBasicColor_1)
 
     
 (defn jm_getButtonBasicColor_0 [this]

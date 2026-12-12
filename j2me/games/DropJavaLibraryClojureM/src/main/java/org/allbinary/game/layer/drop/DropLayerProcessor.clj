@@ -62,6 +62,7 @@
             (vreset! l_layerInterface (JR/invoke @l_dropLayerInterface :jm_getDroppedLayer_0))
             (JR/invoke @l_allBinaryLayerManager :jm_append_1 @l_layerInterface)))
         (JR/invoke @l_list :jm_clear_0)))
+(JR/signature 'DropLayerProcessor :jm_process_1 "Lorg/allbinary/layer/AllBinaryLayerManager;" 'jm_process_1)
 
 
 
