@@ -51,9 +51,9 @@
 
     
 (defn jinit_4 [this p_gameKeyEventList p_playerInputId p_gameCanvas p_form]
-  (let [ l_gameKeyEventList (volatile! p_gameKeyEventList) l_playerInputId (volatile! p_playerInputId) l_gameCanvas (volatile! p_gameCanvas) l_form (volatile! p_form)]
-        (BasicMenuInputProcessor/jinit_3 this @l_gameKeyEventList @l_playerInputId @l_gameCanvas) (jinitfields this)
-        (JR/fset this :form @l_form))
+  (let [ l_gameKeyEventList p_gameKeyEventList l_playerInputId p_playerInputId l_gameCanvas p_gameCanvas l_form p_form]
+        (BasicMenuInputProcessor/jinit_3 this l_gameKeyEventList l_playerInputId l_gameCanvas) (jinitfields this)
+        (JR/fset this :form l_form))
   this)
 
 (defn jnew_4 [p_gameKeyEventList p_playerInputId p_gameCanvas p_form ]
@@ -61,13 +61,13 @@
 
     
 (defn jm_processInput_1 [this p_key]
-  (let [ l_key (volatile! p_key)](JR/method
-        (if (or (or (or (JR/eq @l_key (JR/sget 'Canvas "LEFT")) (JR/eq @l_key (JR/sget 'Canvas "RIGHT"))) (JR/eq @l_key (JR/sget 'Canvas "UP"))) (JR/eq @l_key (JR/sget 'Canvas "DOWN")))
+  (let [ l_key p_key](JR/method
+        (if (or (or (or (JR/eq l_key (JR/sget 'Canvas "LEFT")) (JR/eq l_key (JR/sget 'Canvas "RIGHT"))) (JR/eq l_key (JR/sget 'Canvas "UP"))) (JR/eq l_key (JR/sget 'Canvas "DOWN")))
             (do
             (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
-            (JR/invoke (JR/fget this :form) :jm_processInputKey_1 @l_key)
+            (JR/invoke (JR/fget this :form) :jm_processInputKey_1 l_key)
             (JR/jreturn 1))
-            (if (== @l_key (JR/sget 'Canvas "FIRE"))
+            (if (== l_key (JR/sget 'Canvas "FIRE"))
             (do
             (JR/invoke (JR/scall 'PrimaryPlayerQueueFactory :jm_getInstance_0) :jm_add_1 (JR/scall 'SelectSound :jm_getInstance_0))
             (JR/jreturn (CommandFormInputProcessor/jm_processCommand_0 this)))))
@@ -135,12 +135,12 @@
 
     
 (defn jm_processMotionInput_1 [this p_motionGestureEvent]
-  (let [ l_motionGestureEvent (volatile! p_motionGestureEvent) l_touchMotionGestureFactory (volatile! nil) l_motionGestureInput (volatile! nil) l_point (volatile! nil) l_index (volatile! nil)]
+  (let [ l_motionGestureEvent p_motionGestureEvent l_touchMotionGestureFactory (volatile! nil) l_motionGestureInput (volatile! nil) l_point (volatile! nil) l_index (volatile! nil)]
         (vreset! l_touchMotionGestureFactory (JR/scall 'TouchMotionGestureFactory :jm_getInstance_0))
-        (vreset! l_motionGestureInput (JR/invoke @l_motionGestureEvent :jm_getMotionGesture_0))
+        (vreset! l_motionGestureInput (JR/invoke l_motionGestureEvent :jm_getMotionGesture_0))
         (if (JR/eq @l_motionGestureInput (JR/fget @l_touchMotionGestureFactory :RELEASED))
             (do
-            (vreset! l_point (JR/invoke @l_motionGestureEvent :jm_getCurrentPoint_0))
+            (vreset! l_point (JR/invoke l_motionGestureEvent :jm_getCurrentPoint_0))
             (if (JR/invoke (JR/fget this :form) :jm_isInForm_1 @l_point)
                 (do
                 (vreset! l_index (JR/invoke (JR/fget this :form) :jm_getSelectedIndexForPoint_1 @l_point))

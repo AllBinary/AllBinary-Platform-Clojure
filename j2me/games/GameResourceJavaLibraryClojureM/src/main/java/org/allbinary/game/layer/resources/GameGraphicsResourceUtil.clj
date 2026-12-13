@@ -86,7 +86,7 @@
 
     
 (defn jm_getStringForFeature_1 [this p_graphicsFeature]
-  (let [ l_graphicsFeature (volatile! p_graphicsFeature) l_stringBuffer (volatile! nil) l_graphicsFeatureFactory (volatile! nil) l_features (volatile! nil)]
+  (let [ l_graphicsFeature p_graphicsFeature l_stringBuffer (volatile! nil) l_graphicsFeatureFactory (volatile! nil) l_features (volatile! nil)]
         (vreset! l_stringBuffer (StringMaker/jnew_0))
         (vreset! l_graphicsFeatureFactory (JR/scall 'GraphicsFeatureFactory :jm_getInstance_0))
         (JR/invoke @l_stringBuffer :jm_delete_2 0 (JR/invoke @l_stringBuffer :jm_length_0))
@@ -96,13 +96,13 @@
             nil)
             (if (JR/invoke @l_features :jm_isFeature_1 (JR/fget @l_graphicsFeatureFactory :IMAGE_GRAPHICS))
             (do
-            (if (or (JR/eq @l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :IMAGE_TO_ARRAY_GRAPHICS)) (JR/eq @l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :IMAGE_ROTATION_ON_THE_FLY)))
+            (if (or (JR/eq l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :IMAGE_TO_ARRAY_GRAPHICS)) (JR/eq l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :IMAGE_ROTATION_ON_THE_FLY)))
                 (do
                 nil)
-                (if (JR/eq @l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :SPRITE_FULL_GRAPHICS))
+                (if (JR/eq l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :SPRITE_FULL_GRAPHICS))
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPRITE)))
-                (if (JR/eq @l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :SPRITE_QUARTER_ROTATION_GRAPHICS))
+                (if (JR/eq l_graphicsFeature (JR/fget @l_graphicsFeatureFactory :SPRITE_QUARTER_ROTATION_GRAPHICS))
                 (do
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :QUARTER))
                 (JR/invoke @l_stringBuffer :jm_append_1 (JR/fget this :SPRITE)))

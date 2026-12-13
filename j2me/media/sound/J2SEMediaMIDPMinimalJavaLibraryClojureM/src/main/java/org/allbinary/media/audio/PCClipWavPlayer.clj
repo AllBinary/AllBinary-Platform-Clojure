@@ -35,12 +35,12 @@
 
     
 (defn jinit_1 [this p_inputStream]
-  (let [ l_inputStream (volatile! p_inputStream) l_audioInputStream (volatile! nil) l_clip (volatile! nil) l_e (volatile! nil)]
+  (let [ l_inputStream p_inputStream l_audioInputStream (volatile! nil) l_clip (volatile! nil) l_e (volatile! nil)]
     (BasicPlayer/jinit_0 this) (jinitfields this)
         (vreset! l_audioInputStream (JR/jvm-new javax.sound.sampled.AudioInputStream (JR/jvm-new java.io.ByteArrayInputStream (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_BYTE_ARRAY)) (JR/sget 'NullAudioFormat "NULL_AUDIO_FORMAT") 0))
         (vreset! l_clip (NullClip/jnew_0))
         (try (do
-            (vreset! l_audioInputStream (javax.sound.sampled.AudioSystem/getAudioInputStream @l_inputStream))
+            (vreset! l_audioInputStream (javax.sound.sampled.AudioSystem/getAudioInputStream l_inputStream))
             (vreset! l_clip (PCClipWavPlayer/jm_create_1 this @l_audioInputStream))
             (if (nil? @l_clip)
                 (do
@@ -100,10 +100,10 @@
 
     
 (defn jm_create_1 [this p_audioInputStream]
-  (let [ l_audioInputStream (volatile! p_audioInputStream) l_clip (volatile! nil)]
+  (let [ l_audioInputStream p_audioInputStream l_clip (volatile! nil)]
         (vreset! l_clip (javax.sound.sampled.AudioSystem/getClip))
         (JR/invoke @l_clip :jm_addLineListener_1 this)
-        (JR/invoke @l_clip :jm_open_1 @l_audioInputStream)
+        (JR/invoke @l_clip :jm_open_1 l_audioInputStream)
         @l_clip))
 (JR/signature 'PCClipWavPlayer :jm_create_1 "Ljavax/sound/sampled/AudioInputStream;" 'jm_create_1)
 
@@ -126,7 +126,7 @@
 
     
 (defn jm_getControl_1 [this p_controlType]
-  (let [ l_controlType (volatile! p_controlType)]
+  (let [ l_controlType p_controlType]
         (NullControl/jnew_0)))
 (JR/signature 'PCClipWavPlayer :jm_getControl_1 "Ljava/lang/String;" 'jm_getControl_1)
 
@@ -137,8 +137,8 @@
 
     
 (defn jm_setVolume_2 [this p_leftVolume p_rightVolume]
-  (let [ l_leftVolume (volatile! p_leftVolume) l_rightVolume (volatile! p_rightVolume)]
-        (PCClipWavPlayer/jm_setVolumeF_1 this (/ (double (JR/f32 @l_leftVolume)) 100.0))))
+  (let [ l_leftVolume p_leftVolume l_rightVolume p_rightVolume]
+        (PCClipWavPlayer/jm_setVolumeF_1 this (/ (double (JR/f32 l_leftVolume)) 100.0))))
 (JR/signature 'PCClipWavPlayer :jm_setVolume_2 "II" 'jm_setVolume_2)
 
     
@@ -149,12 +149,12 @@
 
     
 (defn jm_setVolumeF_1 [this p_volume]
-  (let [ l_volume (volatile! p_volume) l_masterGainFloatControl (volatile! nil)]
-        (if (or (< @l_volume 0.0) (> @l_volume 1.0))
+  (let [ l_volume p_volume l_masterGainFloatControl (volatile! nil)]
+        (if (or (< l_volume 0.0) (> l_volume 1.0))
             (do
-            (JR/jthrow (JR/jvm-new java.lang.IllegalArgumentException (str (JR/s "Volume: ") (JR/s @l_volume))))))
+            (JR/jthrow (JR/jvm-new java.lang.IllegalArgumentException (str (JR/s "Volume: ") (JR/s l_volume))))))
         (vreset! l_masterGainFloatControl (JR/invoke (JR/fget this :clip) :jm_getControl_1 javax.sound.sampled.FloatControl$Type/MASTER_GAIN))
-        (JR/invoke @l_masterGainFloatControl :jm_setValue_1 (* 20.0 (JR/f32 (java.lang.Math/log10 (double @l_volume)))))))
+        (JR/invoke @l_masterGainFloatControl :jm_setValue_1 (* 20.0 (JR/f32 (java.lang.Math/log10 (double l_volume)))))))
 (JR/signature 'PCClipWavPlayer :jm_setVolumeF_1 "F" 'jm_setVolumeF_1)
 
     
@@ -164,8 +164,8 @@
 
     
 (defn jm_update_1 [this p_event]
-  (let [ l_event (volatile! p_event) l_size (volatile! nil) l_listener (volatile! nil) l_index (volatile! nil)]
-        (if (JR/invoke (JR/invoke @l_event :jm_getType_0) :jm_equals_1 javax.sound.sampled.LineEvent$Type/STOP)
+  (let [ l_event p_event l_size (volatile! nil) l_listener (volatile! nil) l_index (volatile! nil)]
+        (if (JR/invoke (JR/invoke l_event :jm_getType_0) :jm_equals_1 javax.sound.sampled.LineEvent$Type/STOP)
             (do
             (vreset! l_size (JR/invoke (JR/fget this :listenersList) :jm_size_0))
             (do (vreset! l_index 0)

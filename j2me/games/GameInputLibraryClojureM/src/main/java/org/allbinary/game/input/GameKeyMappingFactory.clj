@@ -79,14 +79,14 @@
 
     
 (defn jm_getGameKey_1 [this p_key]
-  (let [ l_key (volatile! p_key)]
-        (JR/aget* (JR/fget this :intKeyToGameKey) @l_key)))
+  (let [ l_key p_key]
+        (JR/aget* (JR/fget this :intKeyToGameKey) l_key)))
 (JR/signature 'GameKeyMappingFactory :jm_getGameKey_1 "I" 'jm_getGameKey_1)
 
     
 (defn jm_setGameKey_1 [this p_gameKey]
-  (let [ l_gameKey (volatile! p_gameKey)]
-        (JR/aset* (JR/fget this :intKeyToGameKey) (JR/invoke @l_gameKey :jm_getId_0) @l_gameKey)))
+  (let [ l_gameKey p_gameKey]
+        (JR/aset* (JR/fget this :intKeyToGameKey) (JR/invoke l_gameKey :jm_getId_0) l_gameKey)))
 (JR/signature 'GameKeyMappingFactory :jm_setGameKey_1 "Lorg/allbinary/game/input/GameKey;" 'jm_setGameKey_1)
 
 
