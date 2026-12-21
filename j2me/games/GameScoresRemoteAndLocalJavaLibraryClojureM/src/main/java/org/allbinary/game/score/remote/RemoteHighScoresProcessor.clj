@@ -60,7 +60,7 @@
         (if (JR/sget 'XmlRpcAbeClient "isOnline")
             (do
             (vreset! l_resultHashtable (JR/invoke (XmlRpcRemoteHighScoresClient/jnew_3 l_abeClientInformation "highscoresservicessl.php" "HighScoresService.process") :jm_get_2 @l_hashtable (JR/fget this :noCrypt)))
-            (JR/invoke l_remoteHighScores :jm_update_1 @l_resultHashtable))))))
+            (when-not (identical? @l_resultHashtable (JR/fget (JR/scall 'NullUtil :jm_getInstance_0) :NULL_OBJECT)) (JR/invoke l_remoteHighScores :jm_update_1 @l_resultHashtable)))))))
 (JR/signature 'RemoteHighScoresProcessor :jm_process_3 "Lorg/allbinary/game/score/remote/RemoteHighScores;Lorg/allbinary/logic/system/security/licensing/AbeClientInformationInterface;Lorg/allbinary/game/GameInfo;" 'jm_process_3)
 
 

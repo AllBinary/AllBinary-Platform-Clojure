@@ -101,7 +101,7 @@
     
 (defn jm_processTick_1 [this p_allBinaryLayerManager]
   (let [ l_allBinaryLayerManager (volatile! p_allBinaryLayerManager) l_index (volatile! nil)]
-        (if (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTime_1 (JR/fget (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0) :startTime))
+        (if (and (pos? (JR/invoke (JR/fget this :list) :jm_size_0)) (JR/invoke (JR/fget this :timeDelayHelper) :jm_isTime_1 (JR/fget (JR/scall 'GameTickTimeDelayHelperFactory :jm_getInstance_0) :startTime)))
             (do
             (vreset! l_index (JR/invoke (JR/fget this :basicArrayListUtil) :jm_getRandomIndex_1 (JR/fget this :list)))
             (JR/invoke this :jm_drop_2 @l_allBinaryLayerManager @l_index)))))

@@ -34,11 +34,11 @@
   (JR/fdefault this :tiledLayer nil)
   (JR/fdefault this :foregroundBasicColor nil)
   (JR/fdefault this :backgroundBasicColor nil)
-  (JR/fdefault this :geographicMapCellTypeFactory nil)
+  (JR/fdefault this :simpleMapCellTypeRegistry nil)
     (JR/fset this :commonStrings (JR/scall 'CommonStrings :jm_getInstance_0))
     (JR/fset this :foregroundBasicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :NULL_COLOR))
     (JR/fset this :backgroundBasicColor (JR/fget (JR/scall 'BasicColorFactory :jm_getInstance_0) :NULL_COLOR))
-    (JR/fset this :geographicMapCellTypeFactory (JR/scall 'GeographicMapCellTypeFactory :jm_getInstance_0))
+    (JR/fset this :simpleMapCellTypeRegistry (JR/scall 'GeographicMapCellTypeFactory :jm_getInstance_0))
   this)
 
     
@@ -85,7 +85,7 @@
         (if (< @l_cellTypeId 0)
             (do
             (vreset! l_cellTypeId (JR/invoke (JR/fget this :tiledLayer) :jm_getAnimatedTile_1 @l_cellTypeId))))
-        (JR/invoke (JR/fget this :geographicMapCellTypeFactory) :jm_get_1 (JR/aget* (JR/fget this :cellTypeIdToGeographicMapCellType) @l_cellTypeId))))
+        (JR/invoke (JR/fget this :simpleMapCellTypeRegistry) :jm_get_1 (JR/aget* (JR/fget this :cellTypeIdToGeographicMapCellType) @l_cellTypeId))))
 
     
 (defn jm_getCellTypeFromMapCellTypeInt_1 [this p_cellTypeId]
